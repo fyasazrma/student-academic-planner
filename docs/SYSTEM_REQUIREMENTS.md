@@ -392,7 +392,7 @@ Batch E menyatukan fitur Batch A–D, menutup dua gap Batch D (notifikasi nilai 
 - Ringkasan tugas dosen dan agregasi progres mahasiswa kini memakai query/agregasi yang sama dengan halaman detail terkait.
 
 ### Integrasi dan UI/UX
-- Rute `/` mengarahkan guest ke `login`, serta admin/dosen/mahasiswa ke dashboard masing-masing.
+- Rute `/` menampilkan landing page publik untuk guest; tautan "Masuk" menuju halaman login. Admin/dosen/mahasiswa yang sudah login dan membuka `/` diarahkan ke dashboard masing-masing.
 - CTA diseragamkan di 43 file Blade ke token `bg-primary`, `text-primary-text`, `hover:bg-primary-hover`, dan focus ring primary. Seluruh view menggunakan LF.
 - Timeline kalender membedakan titik publikasi (lingkaran hollow) dan titik deadline (diamond `rotate-45`); label teks tetap disertakan.
 - Dashboard mahasiswa: kalender dan panel notifikasi berada di area utama, diikuti ringkasan Target Belajar dan Progres Materi Otomatis. Angka progres memakai `$progresOtomatis` yang sama dengan halaman progres.

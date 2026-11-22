@@ -63,13 +63,16 @@ class LandingPageTest extends TestCase
     {
         $this->get(route('landing.index'))
             ->assertOk()
-            ->assertSee('Atur Aktivitas Kuliah. Kendalikan Progres Akademik.')
+            ->assertSee('Atur Aktivitas Kuliah.')
+            ->assertSee('Kendalikan Progres Akademik.')
             ->assertSee('Satu tempat untuk mengelola tugas, jadwal akademik, materi pembelajaran, ujian, dan progres kuliah agar aktivitas perkuliahan lebih terorganisir.')
             ->assertSee('Masuk ke Aplikasi')
             ->assertSee('Jelajahi Fitur')
-            ->assertSee('Mulai Kelola Aktivitas Akademik dengan Lebih Terarah.')
+            ->assertSee('Mulai Kelola Aktivitas Akademik dengan')
+            ->assertSee('Lebih Terarah.')
             ->assertSee('Masuk ke Akun Anda')
-            ->assertSee('Akun pengguna disiapkan oleh administrator.');
+            ->assertSee('Akun pengguna disiapkan oleh administrator.')
+            ->assertSee('landing-highlight', false);
     }
 
     public function test_landing_integrates_original_editorial_images(): void

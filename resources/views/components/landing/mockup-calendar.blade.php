@@ -35,13 +35,20 @@
 @endphp
 
 <div {{ $attributes->merge(['class' => 'rounded-panel bg-card p-4 shadow-card sm:p-6 '.$class]) }}>
-    <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-1.5 border-b border-border pb-3" aria-hidden="true">
+        <span class="size-2 rounded-full bg-danger"></span>
+        <span class="size-2 rounded-full bg-warning"></span>
+        <span class="size-2 rounded-full bg-success"></span>
+        <span class="ml-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Kalender akademik</span>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div>
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-muted">Calendar View</p>
-            <p class="mt-1 text-lg font-bold text-text">Oktober 2026</p>
+            <p class="mt-1 text-xl font-bold text-text">Oktober 2026</p>
         </div>
         <div class="flex items-center gap-2">
-            <span class="rounded-full bg-soft px-3 py-1.5 text-[11px] font-semibold text-muted">Contoh tampilan</span>
+            <span class="rounded-full bg-tile-lime px-3 py-1.5 text-[11px] font-bold text-primary-text">Contoh tampilan</span>
             <span class="grid size-8 place-items-center rounded-full bg-soft text-text" aria-hidden="true"><x-icon name="chevron-left" class="size-4" /></span>
             <span class="grid size-8 place-items-center rounded-full bg-soft text-text" aria-hidden="true"><x-icon name="chevron-right" class="size-4" /></span>
         </div>

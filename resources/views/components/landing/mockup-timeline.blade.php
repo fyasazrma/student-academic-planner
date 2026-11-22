@@ -11,12 +11,19 @@
 @endphp
 
 <div {{ $attributes->merge(['class' => 'rounded-panel bg-card p-4 shadow-card sm:p-6 '.$class]) }}>
-    <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-1.5 border-b border-border pb-3" aria-hidden="true">
+        <span class="size-2 rounded-full bg-danger"></span>
+        <span class="size-2 rounded-full bg-warning"></span>
+        <span class="size-2 rounded-full bg-success"></span>
+        <span class="ml-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Kalender akademik</span>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div>
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-muted">Timeline View</p>
-            <p class="mt-1 text-lg font-bold text-text">Rentang tugas &amp; ujian</p>
+            <p class="mt-1 text-xl font-bold text-text">Rentang tugas &amp; ujian</p>
         </div>
-        <span class="rounded-full bg-soft px-3 py-1.5 text-[11px] font-semibold text-muted">Contoh tampilan</span>
+        <span class="rounded-full bg-tile-lime px-3 py-1.5 text-[11px] font-bold text-primary-text">Contoh tampilan</span>
     </div>
 
     <div class="mt-6 hidden sm:block">
@@ -27,10 +34,10 @@
             <span class="absolute right-0">28 Okt</span>
         </div>
 
-        <div class="relative mt-2 border-t border-border pt-3">
+        <div class="landing-timeline-grid relative mt-2 rounded-panel border border-border/70 pt-3">
             @foreach ($tasks as $task)
-                <div class="relative mb-3 h-12 rounded-control bg-soft/60">
-                    <div @class(['absolute top-1.5 flex h-9 items-center rounded-full px-3', $task['tone']]) style="left: {{ $task['left'] }}; width: {{ $task['width'] }}">
+                <div class="relative mb-3 h-12 rounded-control bg-soft/70">
+                    <div @class(['absolute top-1.5 flex h-9 items-center rounded-full px-3 shadow-card', $task['tone']]) style="left: {{ $task['left'] }}; width: {{ $task['width'] }}">
                         <span class="truncate text-[11px] font-bold text-text">{{ $task['title'] }}</span>
                     </div>
                     <span class="absolute top-[15px] size-3 rounded-full border-2 border-primary bg-card" style="left: {{ $task['left'] }}" title="Dipublikasikan {{ $task['pub'] }}"></span>

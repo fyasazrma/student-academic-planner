@@ -5,9 +5,15 @@
 ])
 
 <div {{ $attributes->merge(['class' => 'rounded-panel bg-card p-4 shadow-card sm:p-5 '.$class]) }}>
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center gap-1.5 border-b border-border pb-3" aria-hidden="true">
+        <span class="size-2 rounded-full bg-danger"></span>
+        <span class="size-2 rounded-full bg-warning"></span>
+        <span class="size-2 rounded-full bg-success"></span>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between gap-2">
         <p class="text-sm font-bold text-text">{{ $title }}</p>
-        <span class="rounded-full bg-soft px-2.5 py-1 text-[10px] font-semibold text-muted">Contoh tampilan</span>
+        <span class="rounded-full bg-soft px-2.5 py-1 text-[10px] font-bold text-muted">Contoh tampilan</span>
     </div>
 
     <div class="mt-4">

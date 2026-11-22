@@ -7,8 +7,15 @@ alwaysApply: true
 
 For every UI task in this repository:
 
+## Scope — dashboard vs landing page
+- **These rules apply to the dashboard and application shell** (mahasiswa, dosen, admin) and other in-app pages, including the login flow.
+- **The public landing page is explicitly excluded.** Do not apply the dashboard visual direction, application-shell layout, sidebar rules, calendar-dominance rule, or dashboard fidelity checklist to the landing page.
+- For any landing page work, read `docs/LANDING_PAGE.md` in full and inspect `docs/reference/landing-reference.png`. That document and image are the visual source of truth **for the landing page only**.
+- `docs/SYSTEM_REQUIREMENTS.md` stays the feature source of truth, and the security and boundary rules in `AGENTS.md` apply to every page, including the landing page.
+- Do not delete or weaken any existing dashboard rule below; this section only limits where those rules apply.
+
 ## Visual direction
-- The approved visual direction is **Lavender Floating Dashboard**, matching the reference image `docs/reference/eduplex-dashboard.png` (approved by the user on 21 Nov 2026). It replaces the earlier "Light Lavender" theme and must never revert to the old dark charcoal + indigo theme.
+- The approved visual direction **for the dashboard** is **Lavender Floating Dashboard**, matching the reference image `docs/reference/eduplex-dashboard.png` (approved by the user on 21 Nov 2026). It replaces the earlier "Light Lavender" theme and must never revert to the old dark charcoal + indigo theme.
 - Core look: saturated lavender page background (`#C2A5F9`), floating off-white application frame (`#F8F8F8`, 32px radius, soft shadow), floating dark navy sidebar (`#201F31`, 24px radius), lime accent (`#DAF17C`, dark text `#1A2200`), borderless white cards (20px radius, very soft shadow), pastel icon tiles and status pills, `rounded-full` buttons/pills/tabs/avatars, Plus Jakarta Sans.
 - **Match the reference closely.** After any UI work, check the result against the fidelity checklist in `docs/DESIGN_SYSTEM.md` §9 at 1440px and 390px widths.
 - **Copy the style, not the content.** Never show the reference's fake content (star ratings, "Go Premium", "Download our mobile app", study-hour numbers, course names). Use the real-data mapping in `docs/DESIGN_SYSTEM.md` §7; if no real data exists, omit the widget.
@@ -51,4 +58,5 @@ For every UI task in this repository:
 - Do not redesign approved components or change the theme beyond this reference-based direction without explaining why and obtaining user approval.
 - Do not alter backend/database behavior when the request is UI-only unless necessary and approved.
 - Verify the page at desktop and mobile widths and report what was actually tested.
-- Read `AGENTS.md`, `docs/UI_UX_GUIDELINES.md`, and `docs/DESIGN_SYSTEM.md` before starting any UI work, and look at `docs/reference/eduplex-dashboard.png`.
+- Read `AGENTS.md`, `docs/UI_UX_GUIDELINES.md`, and `docs/DESIGN_SYSTEM.md` before starting dashboard/UI work, and look at `docs/reference/eduplex-dashboard.png`.
+- For landing page work, also read `docs/LANDING_PAGE.md` and look at `docs/reference/landing-reference.png`, as required by the Scope section above.

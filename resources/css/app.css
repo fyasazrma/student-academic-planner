@@ -164,6 +164,100 @@
 }
 
 /* --------------------------------------------------------------------------
+   Landing visual composition.
+   Aturan dekoratif khusus landing; tidak memengaruhi dashboard atau login.
+   -------------------------------------------------------------------------- */
+
+[data-landing] .landing-display {
+    text-wrap: balance;
+}
+
+[data-landing] .landing-highlight {
+    color: var(--color-primary-text);
+    background-color: var(--color-primary);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    border-radius: 0.28em;
+    padding: 0.04em 0.22em 0.1em;
+}
+
+[data-landing] .landing-hero-stage {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--radius-panel);
+    background:
+        radial-gradient(circle at 72% 22%, rgb(223 221 243 / 0.9), transparent 58%),
+        radial-gradient(circle at 18% 82%, rgb(255 229 222 / 0.9), transparent 55%);
+}
+
+[data-landing] .landing-hero-stage::before {
+    content: '';
+    position: absolute;
+    inset: 12% 10% 14%;
+    z-index: -1;
+    border: 1px dashed rgb(32 31 49 / 0.12);
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+[data-landing] .landing-hero-grid {
+    background-image: radial-gradient(rgb(32 31 49 / 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.35;
+}
+
+[data-landing] .landing-soft-frame {
+    box-shadow: 0 0 0 1px rgb(32 31 49 / 0.06), var(--shadow-card);
+}
+
+[data-landing] .landing-device {
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    box-shadow: 0 18px 45px rgb(32 31 49 / 0.12);
+}
+
+[data-landing] .landing-device-bar {
+    background-color: var(--color-sidebar);
+}
+
+[data-landing] .landing-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    bottom: -32px;
+    left: 19px;
+    width: 2px;
+    background-color: var(--color-border);
+}
+
+[data-landing] .landing-step-dot {
+    box-shadow: 0 0 0 6px var(--color-surface);
+}
+
+[data-landing] .landing-cta-orbit::before,
+[data-landing] .landing-cta-orbit::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgb(218 241 124 / 0.28);
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+[data-landing] .landing-cta-orbit::before {
+    inset: 8% 4%;
+}
+
+[data-landing] .landing-cta-orbit::after {
+    inset: 20% 16%;
+    border-color: rgb(255 255 255 / 0.12);
+}
+
+[data-landing] .landing-timeline-grid {
+    background-image: linear-gradient(to right, rgb(32 31 49 / 0.05) 1px, transparent 1px);
+    background-size: 14.28% 100%;
+}
+
+/* --------------------------------------------------------------------------
    Landing motion foundation.
    Semua aturan memakai data attribute khusus motion agar tidak terikat pada
    warna, ilustrasi, atau struktur visual landing tertentu.
