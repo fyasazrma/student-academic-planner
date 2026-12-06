@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\JenisAgenda;
 use App\Enums\JenisUjian;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -58,6 +59,20 @@ class AgendaAkademik extends Model
     {
         return $query->whereNotNull('dipublikasikan_pada')
             ->where('dipublikasikan_pada', '<=', now());
+    }
+
+    /**
+     * Agenda aktif untuk kalender: tanggal akhir efektif belum lewat.
+     *
+     * Tanggal akhir efektif = tanggal_selesai ?? tanggal_mulai.
+     * Kedaluwarsa hanya jika tanggal akhir efektif < hari ini (Asia/Jakarta).
+     * Agenda hari ini tetap tampil sampai akhir hari (perbandingan tanggal, bukan jam).
+     */
+    public function scopeBelumKedaluwarsa(Builder $query): Builder
+    {
+        $hariIni = Carbon::today('Asia/Jakarta')->toDateString();
+
+        return $query->whereRaw('COALESCE(tanggal_selesai, tanggal_mulai) >= ?', [$hariIni]);
     }
 
     public function scopeInstitusi(Builder $query): Builder

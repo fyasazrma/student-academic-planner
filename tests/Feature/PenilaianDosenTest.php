@@ -283,4 +283,206 @@ class PenilaianDosenTest extends TestCase
             ->assertSee('Belum lengkap')
             ->assertSee('Belum ditentukan');
     }
+
+    public function test_dosen_pemilik_kelas_dapat_mengunduh_pdf_rekap_nilai(): void
+    {
+        $dosen = User::factory()->dosen()->create([
+            'name' => 'Dosen Ekspor PDF',
+            'nidn' => '9988776655',
+        ]);
+        $tahun = $this->tahunNilai(2026);
+        $mataKuliah = $this->mataKuliahNilai('IF101');
+        $kelas = $this->kelasNilai($dosen, $mataKuliah, $tahun, 'A1', true);
+        $peserta = $this->pesertaNilai($kelas, $this->mahasiswaNilai('Budi Mahasiswa', '1234567890'));
+        $this->nilaiKomponen($peserta, KomponenNilai::Uts, '80', $dosen);
+        $this->nilaiKomponen($peserta, KomponenNilai::Uas, '90', $dosen);
+        $tugas = $this->tugasNilai($kelas, $dosen);
+        $this->kumpulkanNilai($tugas, $peserta, '100', $dosen);
+
+        $response = $this->actingAs($dosen)
+            ->get(route('dosen.nilai.export-pdf', $kelas->getKey()));
+
+        $response->assertOk();
+        $response->assertHeader('content-type', 'application/pdf');
+        $response->assertDownload('rekap-nilai-if101-a1.pdf');
+    }
+
+    public function test_export_pdf_nilai_ditolak_untuk_guest_dan_role_bukan_dosen(): void
+    {
+        $dosen = $this->dosenNilai();
+        $tahun = $this->tahunNilai(2026);
+        $kelas = $this->kelasNilai($dosen, $this->mataKuliahNilai(), $tahun, 'PDF1', false);
+        $mahasiswa = $this->mahasiswaNilai();
+        $admin = User::factory()->admin()->create();
+
+        $this->get(route('dosen.nilai.export-pdf', $kelas->getKey()))
+            ->assertRedirect(route('login'));
+
+        $this->actingAs($mahasiswa)
+            ->get(route('dosen.nilai.export-pdf', $kelas->getKey()))
+            ->assertForbidden();
+
+        $this->actingAs($admin)
+            ->get(route('dosen.nilai.export-pdf', $kelas->getKey()))
+            ->assertForbidden();
+    }
+
+    public function test_dosen_tidak_dapat_mengunduh_pdf_kelas_milik_dosen_lain(): void
+    {
+        $dosen = $this->dosenNilai('Dosen Pemilik');
+        $dosenLain = $this->dosenNilai('Dosen Penyusup');
+        $tahun = $this->tahunNilai(2026);
+        $kelasLain = $this->kelasNilai($dosenLain, $this->mataKuliahNilai(), $tahun, 'PDFX', false);
+
+        $this->actingAs($dosen)
+            ->get(route('dosen.nilai.export-pdf', $kelasLain->getKey()))
+            ->assertNotFound();
+    }
+
+    public function test_export_pdf_mencerminkan_data_rekap_dan_konsisten_dengan_service(): void
+    {
+        $dosen = User::factory()->dosen()->create([
+            'name' => 'Dosen Konsistensi',
+            'nidn' => '1122334455',
+        ]);
+        $tahun = $this->tahunNilai(2026);
+        $mataKuliah = $this->mataKuliahNilai('SI202');
+        $mataKuliah->forceFill(['nama' => 'Sistem Informasi Lanjut'])->save();
+        $kelas = $this->kelasNilai($dosen, $mataKuliah, $tahun, 'B2', true);
+        $kelas->forceFill(['nama_kelas' => 'Kelas Pagi'])->save();
+        $mahasiswa = $this->mahasiswaNilai('Mahasiswa Nol Valid', 'NIM00077');
+        $peserta = $this->pesertaNilai($kelas, $mahasiswa);
+        $this->nilaiKomponen($peserta, KomponenNilai::Uts, '0', $dosen);
+        $this->nilaiKomponen($peserta, KomponenNilai::Uas, '80', $dosen);
+        $tugas = $this->tugasNilai($kelas, $dosen);
+        $this->kumpulkanNilai($tugas, $peserta, '100', $dosen);
+
+        $rekap = app(PenilaianService::class)->rekapKelas($kelas->refresh());
+        $baris = $rekap['baris']->first();
+
+        $this->assertSame('0.00', $baris['uts_label']);
+        $this->assertSame('80.00', $baris['uas_label']);
+        $this->assertSame('100.00', $baris['tugas_label']);
+        $this->assertSame('54.00', $baris['akhir_label']);
+        $this->assertNotSame('-', $baris['huruf']);
+        $this->assertNotNull($baris['huruf']);
+
+        $html = view('dosen.nilai.pdf', [
+            'dosen' => $dosen,
+            'kelas' => $rekap['kelas'],
+            'baris' => $rekap['baris'],
+            'total' => $rekap['total'],
+            'lengkap' => $rekap['lengkap'],
+            'belumLengkap' => $rekap['belum_lengkap'],
+            'dicetakPada' => now(),
+        ])->render();
+
+        $this->assertStringContainsString('Student Academic Planner', $html);
+        $this->assertStringContainsString('REKAP NILAI MAHASISWA', $html);
+        $this->assertStringContainsString('Dosen Konsistensi', $html);
+        $this->assertStringContainsString('1122334455', $html);
+        $this->assertStringContainsString('Sistem Informasi Lanjut', $html);
+        $this->assertStringContainsString('SI202', $html);
+        $this->assertStringContainsString('B2', $html);
+        $this->assertStringContainsString('2026/2027', $html);
+        $this->assertStringContainsString('Ganjil', $html);
+        $this->assertStringContainsString('Mahasiswa Nol Valid', $html);
+        $this->assertStringContainsString('NIM00077', $html);
+        $this->assertStringContainsString('>0.00<', $html);
+        $this->assertStringContainsString('>80.00<', $html);
+        $this->assertStringContainsString('>100.00<', $html);
+        $this->assertStringContainsString('>'.$baris['akhir_label'].'<', $html);
+        $this->assertStringContainsString('>'.$baris['huruf'].'<', $html);
+        $this->assertStringContainsString('>Tugas<', $html);
+
+        $response = $this->actingAs($dosen)
+            ->get(route('dosen.nilai.export-pdf', $kelas->getKey()));
+
+        $response->assertOk();
+        $response->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_export_pdf_menyembunyikan_tugas_saat_tidak_digunakan_dan_menampilkan_keterangan_saat_null(): void
+    {
+        $dosen = User::factory()->dosen()->create(['name' => 'Dosen Mode Tugas', 'nidn' => '5566778899']);
+
+        $tahun = $this->tahunNilai(2026);
+        $kelasTanpaTugas = $this->kelasNilai($dosen, $this->mataKuliahNilai('MT100'), $tahun, 'NT1', false);
+        $pesertaTanpaTugas = $this->pesertaNilai($kelasTanpaTugas, $this->mahasiswaNilai('Tanpa Tugas', 'NIM-NT1'));
+        $this->nilaiKomponen($pesertaTanpaTugas, KomponenNilai::Uts, '80', $dosen);
+        $this->nilaiKomponen($pesertaTanpaTugas, KomponenNilai::Uas, '90', $dosen);
+
+        $rekapTanpaTugas = app(PenilaianService::class)->rekapKelas($kelasTanpaTugas->refresh());
+        $htmlTanpaTugas = view('dosen.nilai.pdf', [
+            'dosen' => $dosen,
+            'kelas' => $rekapTanpaTugas['kelas'],
+            'baris' => $rekapTanpaTugas['baris'],
+            'total' => $rekapTanpaTugas['total'],
+            'lengkap' => $rekapTanpaTugas['lengkap'],
+            'belumLengkap' => $rekapTanpaTugas['belum_lengkap'],
+            'dicetakPada' => now(),
+        ])->render();
+
+        $this->assertStringNotContainsString('>Tugas<', $htmlTanpaTugas);
+        $this->assertStringContainsString('Tidak digunakan', $htmlTanpaTugas);
+        $this->assertStringContainsString('>86.11<', $htmlTanpaTugas);
+
+        $tahun2 = $this->tahunNilai(2027);
+        $kelasNull = $this->kelasNilai($dosen, $this->mataKuliahNilai('MT200'), $tahun2, 'NT2', null);
+        $pesertaNull = $this->pesertaNilai($kelasNull, $this->mahasiswaNilai('Belum Konfigurasi', 'NIM-NT2'));
+        $this->nilaiKomponen($pesertaNull, KomponenNilai::Uts, '80', $dosen);
+        $this->nilaiKomponen($pesertaNull, KomponenNilai::Uas, '90', $dosen);
+
+        $rekapNull = app(PenilaianService::class)->rekapKelas($kelasNull->refresh());
+        $htmlNull = view('dosen.nilai.pdf', [
+            'dosen' => $dosen,
+            'kelas' => $rekapNull['kelas'],
+            'baris' => $rekapNull['baris'],
+            'total' => $rekapNull['total'],
+            'lengkap' => $rekapNull['lengkap'],
+            'belumLengkap' => $rekapNull['belum_lengkap'],
+            'dicetakPada' => now(),
+        ])->render();
+
+        $this->assertStringContainsString('Konfigurasi komponen tugas belum ditentukan', $htmlNull);
+        $this->assertStringContainsString('Belum ditentukan', $htmlNull);
+        $this->assertStringNotContainsString('>86.11<', $htmlNull);
+        $this->assertStringContainsString('Penggunaan komponen tugas belum ditentukan dosen', $htmlNull);
+        $barisNull = $rekapNull['baris']->first();
+        $this->assertSame('-', $barisNull['akhir_label']);
+        $this->assertNull($barisNull['huruf']);
+        $this->assertSame('belum_lengkap', $barisNull['status']);
+    }
+
+    public function test_export_pdf_tidak_menyimpan_file_publik_dan_nama_file_aman(): void
+    {
+        $dosen = User::factory()->dosen()->create(['name' => 'Dosen Aman']);
+        $tahun = $this->tahunNilai(2026);
+        $mataKuliah = $this->mataKuliahNilai('IF/../ 100');
+        $kelas = $this->kelasNilai($dosen, $mataKuliah, $tahun, 'A / 1', false);
+        $this->pesertaNilai($kelas, $this->mahasiswaNilai());
+
+        $publicBefore = glob(public_path('*rekap-nilai*.pdf')) ?: [];
+        $storageBefore = glob(storage_path('app/public/*rekap-nilai*.pdf')) ?: [];
+
+        $response = $this->actingAs($dosen)
+            ->get(route('dosen.nilai.export-pdf', $kelas->getKey()));
+
+        $response->assertOk();
+        $response->assertHeader('content-type', 'application/pdf');
+
+        $disposition = $response->headers->get('content-disposition', '');
+        $this->assertStringContainsString('attachment;', $disposition);
+        $this->assertStringContainsString('rekap-nilai-', $disposition);
+        $this->assertStringContainsString('.pdf', $disposition);
+        $this->assertStringNotContainsString('..', $disposition);
+        $this->assertStringNotContainsString('/', $disposition);
+        $this->assertStringNotContainsString('\\', $disposition);
+
+        $publicAfter = glob(public_path('*rekap-nilai*.pdf')) ?: [];
+        $storageAfter = glob(storage_path('app/public/*rekap-nilai*.pdf')) ?: [];
+
+        $this->assertSame($publicBefore, $publicAfter);
+        $this->assertSame($storageBefore, $storageAfter);
+    }
 }

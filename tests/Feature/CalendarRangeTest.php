@@ -147,7 +147,7 @@ class CalendarRangeTest extends TestCase
             null,
             'Agenda Satu Hari',
             JenisAgenda::Pengumuman,
-            Carbon::parse('2026-11-12'),
+            Carbon::parse('2026-11-20'),
             null,
             true,
             $admin,
@@ -167,7 +167,7 @@ class CalendarRangeTest extends TestCase
         $this->assertNull($event['end']);
         $this->assertSame('Tanggal agenda', $event['akhir_label_name']);
         $this->assertCount(1, $segments);
-        $this->assertSame('2026-11-12', $segments->first()['tanggal']);
+        $this->assertSame('2026-11-20', $segments->first()['tanggal']);
     }
 
     public function test_jadwal_kuliah_berulang_hanya_muncul_pada_hari_dan_jendela_tahun_akademiknya(): void
@@ -420,8 +420,8 @@ class CalendarRangeTest extends TestCase
         $inactiveYear = $this->academicYear(false, '2025-09-01', '2025-12-31', 2025);
         $dosen = User::factory()->dosen()->create();
 
-        $this->agenda(null, 'Agenda Institusi Aktif', JenisAgenda::Akademik, Carbon::parse('2026-11-12'), null, true, $admin);
-        $this->agenda(null, 'Agenda Institusi Belum Terbit', JenisAgenda::Pengumuman, Carbon::parse('2026-11-13'), null, false, $admin);
+        $this->agenda(null, 'Agenda Institusi Aktif', JenisAgenda::Akademik, Carbon::parse('2026-11-20'), null, true, $admin);
+        $this->agenda(null, 'Agenda Institusi Belum Terbit', JenisAgenda::Pengumuman, Carbon::parse('2026-11-20'), null, false, $admin);
         $activeClass = $this->courseClass($dosen, $activeYear, 'A');
         $inactiveClass = $this->courseClass($dosen, $inactiveYear, 'B');
         $this->agenda($activeClass, 'Agenda Khusus Kelas', JenisAgenda::Ujian, Carbon::parse('2026-11-19'));
@@ -601,5 +601,109 @@ class CalendarRangeTest extends TestCase
         ])->save();
 
         return $material;
+    }
+
+    public function test_kalender_mahasiswa_menyembunyikan_agenda_kedaluwarsa_tapi_tetap_menampilkan_yang_aktif_dan_tugas_terlambat(): void
+    {
+        $student = $this->studentWithClass();
+
+        $lewatSatuHari = $this->agenda($student['class'], 'Agenda Kelas Lewat', JenisAgenda::Akademik, Carbon::parse('2026-11-10'), null, true, $student['dosen']);
+        $lewatRentang = $this->agenda($student['class'], 'Agenda Rentang Lewat', JenisAgenda::Ujian, Carbon::parse('2026-11-10'), Carbon::parse('2026-11-17'), true, $student['dosen']);
+        $berakhirHariIni = $this->agenda($student['class'], 'Agenda Berakhir Hari Ini', JenisAgenda::Akademik, Carbon::parse('2026-11-16'), Carbon::parse('2026-11-18'), true, $student['dosen']);
+        $satuHariHariIni = $this->agenda(null, 'Agenda Institusi Hari Ini', JenisAgenda::Pengumuman, Carbon::parse('2026-11-18'), null, true, $student['dosen']);
+        $masaDepan = $this->agenda(null, 'Agenda Institusi Masa Depan', JenisAgenda::Akademik, Carbon::parse('2026-11-20'), Carbon::parse('2026-11-22'), true, $student['dosen']);
+        $tanpaSelesaiLewat = $this->agenda(null, 'Agenda Tanpa Selesai Lewat', JenisAgenda::Pengumuman, Carbon::parse('2026-11-17'), null, true, $student['dosen']);
+
+        $taskTerlambat = $this->task($student['class'], 'Tugas Sudah Lewat', Carbon::parse('2026-11-01 08:00:00'), Carbon::parse('2026-11-10 18:00:00'));
+
+        $response = $this->dashboard('mahasiswa', $student['user'], [
+            'view' => 'month',
+            'date' => '2026-11-01',
+        ]);
+
+        $events = $response->viewData('calendar')['events'];
+        $judul = $events->pluck('judul');
+
+        $this->assertFalse($judul->contains('Agenda Kelas Lewat'));
+        $this->assertFalse($judul->contains('Agenda Rentang Lewat'));
+        $this->assertFalse($judul->contains('Agenda Tanpa Selesai Lewat'));
+        $this->assertTrue($judul->contains('Agenda Berakhir Hari Ini'));
+        $this->assertTrue($judul->contains('Agenda Institusi Hari Ini'));
+        $this->assertTrue($judul->contains('Agenda Institusi Masa Depan'));
+        $this->assertTrue($judul->contains('Tugas Sudah Lewat'));
+
+        $response->assertOk()
+            ->assertDontSee('Agenda Kelas Lewat')
+            ->assertDontSee('Agenda Rentang Lewat')
+            ->assertDontSee('Agenda Tanpa Selesai Lewat')
+            ->assertSee('Agenda Berakhir Hari Ini')
+            ->assertSee('Agenda Institusi Hari Ini')
+            ->assertSee('Agenda Institusi Masa Depan')
+            ->assertSee('Tugas Sudah Lewat');
+
+        $this->assertDatabaseHas('agenda_akademik', ['id' => $lewatSatuHari->id, 'judul' => 'Agenda Kelas Lewat']);
+        $this->assertDatabaseHas('agenda_akademik', ['id' => $lewatRentang->id, 'judul' => 'Agenda Rentang Lewat']);
+        $this->assertDatabaseHas('agenda_akademik', ['id' => $tanpaSelesaiLewat->id, 'judul' => 'Agenda Tanpa Selesai Lewat']);
+        $this->assertNotNull($taskTerlambat->fresh());
+    }
+
+    public function test_kalender_dosen_menyembunyikan_agenda_kedaluwarsa_dan_tetap_mempertahankan_otorisasi_serta_tugas_terlambat(): void
+    {
+        $dosen = User::factory()->dosen()->create();
+        $tahun = $this->academicYear();
+        $ownClass = $this->courseClass($dosen, $tahun, 'A');
+
+        $otherDosen = User::factory()->dosen()->create();
+        $otherClass = $this->courseClass($otherDosen, $tahun, 'B');
+
+        $this->agenda($ownClass, 'Agenda Dosen Aktif', JenisAgenda::Ujian, Carbon::parse('2026-11-18'), Carbon::parse('2026-11-18'), true, $dosen);
+        $this->agenda($ownClass, 'Agenda Dosen Lewat', JenisAgenda::Ujian, Carbon::parse('2026-11-10'), Carbon::parse('2026-11-17'), true, $dosen);
+        $this->agenda($otherClass, 'Agenda Kelas Dosen Lain Aktif', JenisAgenda::Ujian, Carbon::parse('2026-11-19'), Carbon::parse('2026-11-19'), true, $otherDosen);
+        $this->agenda(null, 'Agenda Institusi Lewat', JenisAgenda::Pengumuman, Carbon::parse('2026-11-01'), null, true, $dosen);
+        $this->agenda(null, 'Agenda Institusi Aktif', JenisAgenda::Pengumuman, Carbon::parse('2026-11-19'), null, true, $dosen);
+        $this->task($ownClass, 'Tugas Dosen Terlambat', Carbon::parse('2026-11-01 08:00:00'), Carbon::parse('2026-11-10 18:00:00'));
+
+        $response = $this->dashboard('dosen', $dosen, [
+            'view' => 'month',
+            'date' => '2026-11-01',
+        ]);
+
+        $judul = $response->viewData('calendar')['events']->pluck('judul');
+
+        $this->assertTrue($judul->contains('Agenda Dosen Aktif'));
+        $this->assertTrue($judul->contains('Agenda Institusi Aktif'));
+        $this->assertTrue($judul->contains('Tugas Dosen Terlambat'));
+        $this->assertFalse($judul->contains('Agenda Dosen Lewat'));
+        $this->assertFalse($judul->contains('Agenda Institusi Lewat'));
+        $this->assertFalse($judul->contains('Agenda Kelas Dosen Lain Aktif'));
+    }
+
+    public function test_kalender_admin_menyembunyikan_agenda_kedaluwarsa_tanpa_menghapus_data_dan_tetap_menjaga_batas_akses(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $dosen = User::factory()->dosen()->create();
+        $activeYear = $this->academicYear();
+        $activeClass = $this->courseClass($dosen, $activeYear, 'A');
+
+        $lewat = $this->agenda(null, 'Agenda Admin Lewat', JenisAgenda::Akademik, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-17'), true, $admin);
+        $aktif = $this->agenda(null, 'Agenda Admin Aktif', JenisAgenda::Akademik, Carbon::parse('2026-11-18'), Carbon::parse('2026-11-18'), true, $admin);
+        $kelasLewat = $this->agenda($activeClass, 'Agenda Ujian Kelas Lewat', JenisAgenda::Ujian, Carbon::parse('2026-11-10'), Carbon::parse('2026-11-10'), true, $dosen);
+        $draft = $this->agenda(null, 'Agenda Admin Draft', JenisAgenda::Pengumuman, Carbon::parse('2026-11-18'), null, false, $admin);
+
+        $response = $this->dashboard('admin', $admin, [
+            'view' => 'month',
+            'date' => '2026-11-01',
+        ]);
+
+        $judul = $response->viewData('calendar')['events']->pluck('judul');
+
+        $this->assertTrue($judul->contains('Agenda Admin Aktif'));
+        $this->assertFalse($judul->contains('Agenda Admin Lewat'));
+        $this->assertFalse($judul->contains('Agenda Ujian Kelas Lewat'));
+        $this->assertFalse($judul->contains('Agenda Admin Draft'));
+
+        $this->assertDatabaseHas('agenda_akademik', ['id' => $lewat->id]);
+        $this->assertDatabaseHas('agenda_akademik', ['id' => $kelasLewat->id]);
+        $this->assertDatabaseHas('agenda_akademik', ['id' => $draft->id]);
     }
 }

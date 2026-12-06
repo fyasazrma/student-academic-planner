@@ -228,6 +228,7 @@ class DashboardDataService
     private function agendas(array $classIds): Collection
     {
         $query = AgendaAkademik::dipublikasikan()
+            ->belumKedaluwarsa()
             ->with(['tahunAkademik', 'kelasMataKuliah.mataKuliah', 'kelasMataKuliah.tahunAkademik']);
 
         $query->where(function ($query) use ($classIds): void {

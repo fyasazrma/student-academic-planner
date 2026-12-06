@@ -16,6 +16,13 @@
         >
             <x-slot:actions>
                 <a
+                    href="{{ route('dosen.nilai.export-pdf', $kelas->getKey()) }}"
+                    class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                >
+                    <x-icon name="file" class="h-4 w-4" />
+                    Unduh PDF
+                </a>
+                <a
                     href="{{ route('dosen.nilai.index') }}"
                     class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
                 >

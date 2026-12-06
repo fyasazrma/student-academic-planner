@@ -9,8 +9,11 @@ use App\Http\Requests\Dosen\PerbaruiKonfigurasiNilaiRequest;
 use App\Http\Requests\Dosen\RiwayatNilaiRequest;
 use App\Http\Requests\Dosen\SimpanNilaiRequest;
 use App\Services\Akademik\PenilaianService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class NilaiController extends Controller
@@ -101,5 +104,41 @@ class NilaiController extends Controller
             'peserta' => $pesertaMilik,
             'riwayat' => $this->service->riwayat($milik, $pesertaMilik),
         ]);
+    }
+
+    public function exportPdf(NilaiKelasRequest $request, mixed $kelas): Response
+    {
+        $milik = $this->service->kelasMilikDosen((int) $request->user()->getAuthIdentifier(), $kelas);
+        $rekap = $this->service->rekapKelas($milik);
+
+        $namaBerkas = $this->namaBerkasPdf($milik);
+
+        $pdf = Pdf::loadView('dosen.nilai.pdf', [
+            'dosen' => $request->user(),
+            'kelas' => $rekap['kelas'],
+            'baris' => $rekap['baris'],
+            'total' => $rekap['total'],
+            'lengkap' => $rekap['lengkap'],
+            'belumLengkap' => $rekap['belum_lengkap'],
+            'dicetakPada' => now(),
+        ])->setPaper('a4', 'portrait');
+
+        $pdf->render();
+        $dompdf = $pdf->getDomPDF();
+        $font = $dompdf->getFontMetrics()->getFont('DejaVu Sans', 'normal');
+        $dompdf->getCanvas()->page_text(430, 820, 'Halaman {PAGE_NUM} dari {PAGE_COUNT}', $font, 8, [0.39, 0.45, 0.55]);
+
+        return $pdf->download($namaBerkas);
+    }
+
+    private function namaBerkasPdf(\App\Models\KelasMataKuliah $kelas): string
+    {
+        $kode = $kelas->mataKuliah?->kode ?? 'mata-kuliah';
+        $kelasLabel = $kelas->kode_kelas ?? 'kelas';
+
+        $nama = Str::slug($kode.'-'.$kelasLabel);
+        $nama = $nama !== '' ? $nama : 'kelas';
+
+        return 'rekap-nilai-'.$nama.'.pdf';
     }
 }

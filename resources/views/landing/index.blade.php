@@ -150,7 +150,7 @@
                                 width="2160"
                                 height="2160"
                                 alt="Ilustrasi mahasiswa mengatur tugas dan kalender akademik di laptop"
-                                class="mx-auto w-full max-w-[640px] object-contain"
+                                class="mx-auto w-full max-w-160 object-contain"
                                 loading="eager"
                                 decoding="async"
                             >

@@ -4,7 +4,17 @@
             title="Nilai Akademik"
             eyebrow="Penilaian"
             description="Lihat nilai UTS, UAS, tugas, nilai akhir, huruf dan bobot mutu, serta IP dan IPK Anda."
-        />
+        >
+            <x-slot:actions>
+                <a
+                    href="{{ route('mahasiswa.nilai.export-pdf', $dipilih ? ['tahun_akademik_id' => $dipilih->getKey()] : []) }}"
+                    class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                >
+                    <x-icon name="file" class="h-4 w-4" />
+                    Unduh PDF
+                </a>
+            </x-slot:actions>
+        </x-page-header>
 
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Ringkasan indeks prestasi">
             <div class="flex flex-wrap items-start justify-between gap-4">

@@ -60,6 +60,7 @@ class AdminDashboardDataService
 
         $agendaMendatang = AgendaAkademik::institusi()
             ->dipublikasikan()
+            ->belumKedaluwarsa()
             ->where('tanggal_mulai', '>=', $today->toDateString())
             ->orderBy('tanggal_mulai')
             ->orderBy('waktu_mulai')
@@ -97,6 +98,7 @@ class AdminDashboardDataService
                     });
             })
             ->dipublikasikan()
+            ->belumKedaluwarsa()
             ->where('tanggal_mulai', '<=', $end->toDateString())
             ->with(['tahunAkademik', 'kelasMataKuliah.mataKuliah', 'kelasMataKuliah.tahunAkademik'])
             ->orderBy('tanggal_mulai')

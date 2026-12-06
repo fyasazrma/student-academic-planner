@@ -284,6 +284,9 @@ Route::middleware(['auth', 'active', 'role:dosen'])->group(function (): void {
     Route::get('/dosen/nilai/{kelas}/peserta/{peserta}/riwayat', [DosenNilaiController::class, 'riwayat'])
         ->whereNumber(['kelas', 'peserta'])
         ->name('dosen.nilai.riwayat');
+    Route::get('/dosen/nilai/{kelas}/export-pdf', [DosenNilaiController::class, 'exportPdf'])
+        ->whereNumber('kelas')
+        ->name('dosen.nilai.export-pdf');
 
     Route::get('/dosen/absensi', [DosenAbsensiController::class, 'index'])->name('dosen.absensi.index');
     Route::get('/dosen/absensi/rekap/{kelas}', [DosenAbsensiController::class, 'rekap'])
@@ -419,6 +422,8 @@ Route::middleware(['auth', 'active', 'role:mahasiswa'])->group(function (): void
         ->whereNumber('pengumuman')
         ->name('mahasiswa.pengumuman.show');
     Route::get('/mahasiswa/nilai', [MahasiswaNilaiController::class, 'index'])->name('mahasiswa.nilai');
+    Route::get('/mahasiswa/nilai/export-pdf', [MahasiswaNilaiController::class, 'exportPdf'])
+        ->name('mahasiswa.nilai.export-pdf');
     Route::get('/mahasiswa/nilai/{mata_kuliah}', [MahasiswaNilaiController::class, 'show'])
         ->whereNumber('mata_kuliah')
         ->name('mahasiswa.nilai.show');
