@@ -83,33 +83,33 @@
 
             @if ($pengumpulan)
                 <section class="rounded-card bg-card p-5 shadow-card sm:p-6">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">Pengumpulan Anda</p>
+                    <p class="text-xs font-semibold text-link">Pengumpulan Anda</p>
                     <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
                         <div>
-                            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Dikumpulkan</dt>
-                            <dd class="mt-1 font-medium text-text">
+                            <dt class="text-xs font-medium text-muted">Dikumpulkan</dt>
+                            <dd class="mt-1 font-medium tabular-nums text-text">
                                 {{ $pengumpulan->dikumpulkan_pada?->translatedFormat('d M Y H:i') ?? '-' }}
                             </dd>
                         </div>
                         <div>
-                            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">File</dt>
+                            <dt class="text-xs font-medium text-muted">File</dt>
                             <dd class="mt-1 break-all font-medium text-text">{{ $pengumpulan->file_name ?: '-' }}</dd>
                         </div>
                         @if ($pengumpulan->catatan)
                             <div class="sm:col-span-2">
-                                <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Catatan Anda</dt>
+                                <dt class="text-xs font-medium text-muted">Catatan Anda</dt>
                                 <dd class="mt-1 leading-6 text-text">{{ $pengumpulan->catatan }}</dd>
                             </div>
                         @endif
                         @if ($pengumpulan->nilai !== null)
                             <div>
-                                <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Nilai</dt>
-                                <dd class="mt-1 font-bold text-text">{{ $pengumpulan->nilai }}</dd>
+                                <dt class="text-xs font-medium text-muted">Nilai</dt>
+                                <dd class="mt-1 font-bold tabular-nums text-text">{{ $pengumpulan->nilai }}</dd>
                             </div>
                         @endif
                         @if ($pengumpulan->umpan_balik)
                             <div class="sm:col-span-2">
-                                <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Umpan balik dosen</dt>
+                                <dt class="text-xs font-medium text-muted">Umpan balik dosen</dt>
                                 <dd class="mt-1 leading-6 text-text">{{ $pengumpulan->umpan_balik }}</dd>
                             </div>
                         @endif
@@ -141,10 +141,10 @@
 
             @if ($bisa_dikumpulkan)
                 <section class="rounded-card bg-card p-5 shadow-card sm:p-6">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">
+                    <p class="text-xs font-semibold text-link">
                         {{ $pengumpulan ? 'Kirim ulang jawaban' : 'Unggah jawaban' }}
                     </p>
-                    <h3 class="mt-2 text-lg font-bold text-text">Lampiran pengumpulan</h3>
+                    <h2 class="mt-2 text-lg font-bold text-text">Lampiran pengumpulan</h2>
 
                     @if ($pengumpulan)
                         <p class="mt-2 text-sm leading-6 text-muted">
@@ -152,7 +152,7 @@
                         </p>
                     @endif
 
-                    <form class="mt-5 space-y-5" method="POST" enctype="multipart/form-data" action="{{ route('mahasiswa.tugas.pengumpulan.simpan', $tugas->id) }}">
+                    <form class="mt-5 space-y-5" method="POST" enctype="multipart/form-data" action="{{ route('mahasiswa.tugas.pengumpulan.simpan', $tugas->id) }}" data-loading-form data-loading-label="Mengunggah...">
                         @csrf
 
                         <div>
@@ -165,7 +165,7 @@
                                 type="file"
                                 accept="{{ $accept }}"
                                 required
-                                class="mt-2 block w-full cursor-pointer rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text transition focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/25"
+                                class="mt-2 block w-full cursor-pointer rounded-control border border-border bg-card px-3 py-2.5 text-sm text-text transition focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20"
                             >
                             <p class="mt-2 text-xs leading-5 text-muted">
                                 Format: {{ strtoupper(implode(', ', $ekstensiDiizinkan)) }}. Maksimal 10 MB.
@@ -183,7 +183,7 @@
                                 rows="4"
                                 maxlength="5000"
                                 placeholder="Tulis catatan singkat jika diperlukan"
-                                class="mt-2 w-full resize-y rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text transition placeholder:text-muted focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/25"
+                                class="mt-2 w-full resize-y rounded-control border border-border bg-card px-3 py-2.5 text-sm text-text transition placeholder:text-muted focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20"
                             >{{ old('catatan', $pengumpulan?->catatan) }}</textarea>
                             @error('catatan')
                                 <p role="alert" aria-live="assertive" class="mt-1.5 text-xs font-medium text-danger">{{ $message }}</p>
@@ -193,10 +193,12 @@
                         <div class="flex flex-wrap items-center gap-3 border-t border-border pt-4">
                             <button
                                 type="submit"
-                                class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-primary-text transition hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                data-loading-button
+                                class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-primary-text transition hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-70"
                             >
-                                <x-icon name="check" class="h-4 w-4" />
-                                {{ $pengumpulan ? 'Kirim ulang pengumpulan' : 'Kumpulkan tugas' }}
+                                <x-loading-spinner data-loading-spinner size="size-4" class="hidden" />
+                                <x-icon name="check" data-loading-icon class="h-4 w-4" />
+                                <span data-loading-label>{{ $pengumpulan ? 'Kirim ulang pengumpulan' : 'Kumpulkan tugas' }}</span>
                             </button>
                             <a
                                 href="{{ route('mahasiswa.tugas') }}"
@@ -211,7 +213,7 @@
         </div>
 
         <aside class="h-fit rounded-card bg-card p-5 shadow-card">
-            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">Informasi pengumpulan</p>
+            <p class="text-xs font-semibold text-link">Informasi pengumpulan</p>
             <ul class="mt-4 space-y-3 text-sm leading-6 text-muted">
                 <li class="flex gap-2">
                     <x-icon name="clipboard" class="mt-1 h-4 w-4 shrink-0 text-agenda-tugas" />

@@ -30,13 +30,15 @@
 
     <div class="min-w-0 flex-1">
         @unless ($isDashboard)
-            <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-2 text-xs text-muted">
-                <span class="shrink-0">Akademik</span>
-                <span aria-hidden="true">/</span>
-                <a href="{{ route($dashboardRoute) }}" class="shrink-0 transition hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">{{ $dashboardLabel }}</a>
+            <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-2 overflow-hidden text-xs text-muted">
+                <span class="hidden shrink-0 sm:inline">Akademik</span>
+                <span class="hidden shrink-0 sm:inline" aria-hidden="true">/</span>
                 @if ($title !== '' && $title !== $dashboardLabel)
-                    <span aria-hidden="true">/</span>
+                    <a href="{{ route($dashboardRoute) }}" class="hidden shrink-0 transition hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:inline">{{ $dashboardLabel }}</a>
+                    <span class="hidden shrink-0 sm:inline" aria-hidden="true">/</span>
                     <span class="truncate font-semibold text-text" aria-current="page">{{ $title }}</span>
+                @else
+                    <a href="{{ route($dashboardRoute) }}" class="truncate font-semibold text-text transition hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:font-normal sm:text-muted">{{ $dashboardLabel }}</a>
                 @endif
             </nav>
         @endunless

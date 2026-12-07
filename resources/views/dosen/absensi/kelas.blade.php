@@ -56,7 +56,7 @@
             <section aria-label="Daftar sesi (tabel)" class="hidden overflow-hidden rounded-card bg-card shadow-card md:block">
                 <div class="overflow-x-auto">
                     <table class="w-full border-collapse text-left text-sm">
-                        <thead class="bg-soft text-[11px] font-bold uppercase tracking-wide text-muted">
+                        <thead class="bg-soft text-xs font-semibold text-muted">
                             <tr>
                                 <th scope="col" class="px-4 py-3">Pertemuan</th>
                                 <th scope="col" class="px-4 py-3">Tanggal & waktu</th>
@@ -79,17 +79,17 @@
                                     <td class="px-4 py-3"><x-status-badge :label="$item['status_label']" :tone="$item['status']" /></td>
                                     <td class="px-4 py-3">
                                         <div class="flex flex-wrap justify-end gap-1.5">
-                                            <a href="{{ $item['detail_url'] }}" class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Detail</a>
-                                            <a href="{{ $item['edit_url'] }}" class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Ubah</a>
+                                            <a href="{{ $item['detail_url'] }}" class="inline-flex min-h-8.5 items-center rounded-control border border-border bg-card px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Detail</a>
+                                            <a href="{{ $item['edit_url'] }}" class="inline-flex min-h-8.5 items-center rounded-control border border-border bg-card px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Ubah</a>
                                             @if ($item['status'] === 'dibuka')
                                                 <form method="POST" action="{{ $item['tutup_url'] }}">
                                                     @csrf
-                                                    <button type="submit" class="rounded-lg border border-danger/30 bg-danger/10 px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-danger/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Tutup</button>
+                                                    <button type="submit" class="inline-flex min-h-8.5 items-center rounded-control border border-danger/30 bg-danger/10 px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-danger/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">Tutup</button>
                                                 </form>
                                             @else
                                                 <form method="POST" action="{{ $item['buka_url'] }}">
                                                     @csrf
-                                                    <button type="submit" class="rounded-control border border-border bg-soft px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Buka</button>
+                                                    <button type="submit" class="inline-flex min-h-8.5 items-center rounded-control border border-border bg-soft px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Buka</button>
                                                 </form>
                                             @endif
                                             @if ($item['jumlah_absensi'] === 0)
@@ -97,6 +97,8 @@
                                                     method="POST"
                                                     action="{{ route('dosen.absensi.sesi.destroy', [$kelas->getKey(), $item['id']]) }}"
                                                     data-confirm-dialog
+                                                    data-loading-form
+                                                    data-loading-label="Menghapus..."
                                                     data-confirm-title="Hapus sesi absensi?"
                                                     data-confirm-message="Sesi absensi yang dihapus tidak dapat dikembalikan."
                                                     data-confirm-target="Pertemuan ke-{{ $item['pertemuan_ke'] }} · {{ $item['tanggal_label'] }}"
@@ -104,7 +106,7 @@
                                                 >
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Hapus</button>
+                                                    <button type="submit" class="inline-flex min-h-8.5 items-center rounded-control border border-danger/30 bg-card px-3 py-1.5 text-xs font-semibold text-danger transition hover:bg-danger/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">Hapus</button>
                                                 </form>
                                             @endif
                                         </div>
@@ -129,17 +131,34 @@
                         <p class="mt-3 text-xs text-text">{{ $item['topik'] }}</p>
                         <p class="mt-1 text-[11px] text-muted">{{ $item['jumlah_absensi'] }} catatan absensi</p>
                         <div class="mt-4 flex flex-wrap gap-2">
-                            <a href="{{ $item['detail_url'] }}" class="rounded-xl border border-border bg-soft px-3 py-2 text-xs font-semibold text-text">Detail</a>
-                            <a href="{{ $item['edit_url'] }}" class="rounded-xl border border-border bg-soft px-3 py-2 text-xs font-semibold text-text">Ubah</a>
+                            <a href="{{ $item['detail_url'] }}" class="inline-flex min-h-8.5 items-center rounded-control border border-border bg-soft px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Detail</a>
+                            <a href="{{ $item['edit_url'] }}" class="inline-flex min-h-8.5 items-center rounded-control border border-border bg-soft px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Ubah</a>
                             @if ($item['status'] === 'dibuka')
                                 <form method="POST" action="{{ $item['tutup_url'] }}">
                                     @csrf
-                                    <button type="submit" class="rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-xs font-semibold text-text">Tutup</button>
+                                    <button type="submit" class="inline-flex min-h-8.5 items-center rounded-control border border-danger/30 bg-danger/10 px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-danger/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">Tutup</button>
                                 </form>
                             @else
                                 <form method="POST" action="{{ $item['buka_url'] }}">
                                     @csrf
-                                    <button type="submit" class="rounded-xl border border-border bg-soft px-3 py-2 text-xs font-semibold text-text">Buka</button>
+                                    <button type="submit" class="inline-flex min-h-8.5 items-center rounded-control border border-border bg-soft px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Buka</button>
+                                </form>
+                            @endif
+                            @if ($item['jumlah_absensi'] === 0)
+                                <form
+                                    method="POST"
+                                    action="{{ route('dosen.absensi.sesi.destroy', [$kelas->getKey(), $item['id']]) }}"
+                                    data-confirm-dialog
+                                    data-loading-form
+                                    data-loading-label="Menghapus..."
+                                    data-confirm-title="Hapus sesi absensi?"
+                                    data-confirm-message="Sesi absensi yang dihapus tidak dapat dikembalikan."
+                                    data-confirm-target="Pertemuan ke-{{ $item['pertemuan_ke'] }} · {{ $item['tanggal_label'] }}"
+                                    data-confirm-submit="Hapus"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="inline-flex min-h-8.5 items-center rounded-control border border-danger/30 bg-card px-3 py-1.5 text-xs font-semibold text-danger transition hover:bg-danger/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">Hapus</button>
                                 </form>
                             @endif
                         </div>

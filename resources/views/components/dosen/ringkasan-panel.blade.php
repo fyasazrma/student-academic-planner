@@ -70,17 +70,17 @@
             @endif
         </div>
         <div class="mt-4 grid grid-cols-3 gap-2 text-center">
-            <div class="rounded-control bg-soft px-2 py-3">
+            <div class="min-w-0 rounded-control bg-soft px-1.5 py-3">
                 <p class="text-base font-bold tabular-nums text-text">{{ $absensiRingkasan['sesi_dibuka'] }}</p>
-                <p class="mt-1 text-xs leading-4 text-muted">Sesi dibuka</p>
+                <p class="mt-1 break-words text-[11px] leading-4 text-muted">Sesi dibuka</p>
             </div>
-            <div class="rounded-control bg-soft px-2 py-3">
+            <div class="min-w-0 rounded-control bg-soft px-1.5 py-3">
                 <p class="text-base font-bold tabular-nums text-text">{{ $absensiRingkasan['sesi_hari_ini'] }}</p>
-                <p class="mt-1 text-xs leading-4 text-muted">Sesi hari ini</p>
+                <p class="mt-1 break-words text-[11px] leading-4 text-muted">Sesi hari ini</p>
             </div>
-            <div class="rounded-control bg-soft px-2 py-3">
+            <div class="min-w-0 rounded-control bg-soft px-1.5 py-3">
                 <p class="text-base font-bold tabular-nums text-text">{{ $absensiRingkasan['belum_mengisi'] }}</p>
-                <p class="mt-1 text-xs leading-4 text-muted">Belum mengisi</p>
+                <p class="mt-1 break-words text-[11px] leading-4 text-muted">Belum mengisi</p>
             </div>
         </div>
     </section>
@@ -96,17 +96,17 @@
             @endif
         </div>
         <div class="mt-4 grid grid-cols-3 gap-2 text-center">
-            <div class="rounded-control bg-soft px-2 py-3">
+            <div class="min-w-0 rounded-control bg-soft px-1.5 py-3">
                 <p class="text-base font-bold tabular-nums text-text">{{ $tugasRingkasan['dibuat'] }}</p>
-                <p class="mt-1 text-xs leading-4 text-muted">Tugas terbit</p>
+                <p class="mt-1 break-words text-[11px] leading-4 text-muted">Tugas terbit</p>
             </div>
-            <div class="rounded-control bg-soft px-2 py-3">
+            <div class="min-w-0 rounded-control bg-soft px-1.5 py-3">
                 <p class="text-base font-bold tabular-nums text-text">{{ $tugasRingkasan['masuk'] }}</p>
-                <p class="mt-1 text-xs leading-4 text-muted">Pengumpulan masuk</p>
+                <p class="mt-1 break-words text-[11px] leading-4 text-muted">Pengumpulan masuk</p>
             </div>
-            <div class="rounded-control bg-soft px-2 py-3">
+            <div class="min-w-0 rounded-control bg-soft px-1.5 py-3">
                 <p class="text-base font-bold tabular-nums text-text">{{ $tugasRingkasan['belum_dinilai'] }}</p>
-                <p class="mt-1 text-xs leading-4 text-muted">Belum dinilai</p>
+                <p class="mt-1 break-words text-[11px] leading-4 text-muted">Belum dinilai</p>
             </div>
         </div>
         <div class="mt-2 grid grid-cols-2 gap-2 text-center">

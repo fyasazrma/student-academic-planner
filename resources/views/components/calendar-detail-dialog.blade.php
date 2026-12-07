@@ -8,7 +8,7 @@
     {{-- Dialog detail agenda ringkas terinspirasi kartu detail referensi --}}
     <dialog
         id="agenda-detail"
-        class="ui-dialog max-w-md overflow-hidden"
+        class="ui-dialog max-w-md overflow-x-hidden overflow-y-auto"
         aria-labelledby="agenda-detail-title"
     >
         <div id="agenda-detail-accent" class="h-1.5 w-full bg-agenda-tugas" aria-hidden="true"></div>
@@ -96,7 +96,7 @@
     {{-- Dialog daftar agenda per tanggal (saat klik tombol +N overflow) --}}
     <dialog
         id="agenda-day-dialog"
-        class="ui-dialog max-w-md overflow-hidden"
+        class="ui-dialog max-w-md overflow-x-hidden overflow-y-auto"
         aria-labelledby="agenda-day-title"
     >
         <div class="flex items-start justify-between gap-3 border-b border-border px-5 py-4 dark:border-white/12">

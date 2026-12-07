@@ -25,7 +25,7 @@
             <select
                 id="jenis_ujian"
                 name="jenis_ujian"
-                class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-uts focus:outline-none focus:ring-2 focus:ring-agenda-uts/30"
+                class="mt-2 w-full rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20"
             >
                 <option value="">Semua jenis</option>
                 @foreach ($jenisUjianOptions as $value => $label)
@@ -39,7 +39,7 @@
             <select
                 id="tahun_akademik"
                 name="tahun_akademik"
-                class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-uts focus:outline-none focus:ring-2 focus:ring-agenda-uts/30"
+                class="mt-2 w-full rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20"
             >
                 <option value="">Semua tahun akademik</option>
                 @foreach ($tahunOptions as $value => $label)
@@ -58,7 +58,7 @@
             @if ($adaFilter)
                 <a
                     href="{{ route($routeName) }}"
-                    class="rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-uts"
+                    class="inline-flex min-h-9 items-center rounded-control border border-border bg-card px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                     Reset
                 </a>
@@ -75,9 +75,9 @@
             />
         </div>
     @else
-        <div class="mt-5 hidden overflow-x-auto rounded-xl border border-border md:block">
+        <div class="mt-5 hidden overflow-x-auto rounded-control border border-border md:block">
             <table class="w-full min-w-[760px] border-collapse text-left text-sm">
-                <thead class="bg-soft text-[11px] font-bold uppercase tracking-wide text-muted">
+                <thead class="bg-soft text-xs font-semibold text-muted">
                     <tr>
                         <th scope="col" class="px-4 py-3">Jenis</th>
                         <th scope="col" class="px-4 py-3">Judul</th>

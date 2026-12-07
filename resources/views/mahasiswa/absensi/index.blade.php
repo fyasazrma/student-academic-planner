@@ -60,7 +60,7 @@
                                 <p class="text-sm font-bold text-text">{{ $item['mata_kuliah'] }}</p>
                                 <p class="mt-1 text-xs text-muted">{{ $item['kode_kelas'] }} · {{ $item['periode'] }}</p>
                             </div>
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <x-status-badge :label="$item['status_sesi_label']" :tone="$item['status_sesi']" />
                                 <x-status-badge :label="$item['status_label']" :tone="$tone($item['status'])" />
                             </div>
@@ -74,11 +74,12 @@
                         </div>
 
                         @if ($item['boleh_isi'])
-                            <form method="POST" action="{{ $item['url'] }}" class="mt-4 border-t border-border pt-4">
+                            <form method="POST" action="{{ $item['url'] }}" class="mt-4 border-t border-border pt-4" data-loading-form data-loading-label="Menyimpan...">
                                 @csrf
-                                <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-bold text-primary-text transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                                    <x-icon name="check" class="h-4 w-4" />
-                                    Isi absensi hadir
+                                <button type="submit" data-loading-button class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-bold text-primary-text transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-70">
+                                    <x-loading-spinner data-loading-spinner size="size-4" class="hidden" />
+                                    <x-icon name="check" data-loading-icon class="h-4 w-4" />
+                                    <span data-loading-label>Isi absensi hadir</span>
                                 </button>
                             </form>
                         @elseif ($item['status'] !== null)

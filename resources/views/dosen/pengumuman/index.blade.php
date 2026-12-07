@@ -29,7 +29,7 @@
     </x-page-header>
 
     @if (session('status'))
-        <div role="status" class="mt-5 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">
+        <div role="status" class="mt-5 rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">
             {{ session('status') }}
         </div>
     @endif
@@ -40,19 +40,19 @@
                 <label for="q" class="block text-xs font-semibold text-text">Cari pengumuman</label>
                 <div class="relative mt-2">
                     <x-icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-                    <input id="q" type="search" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Judul atau isi pengumuman" autocomplete="off" class="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3 text-sm text-text placeholder:text-muted focus:border-agenda-pengumuman focus:outline-none focus:ring-2 focus:ring-agenda-pengumuman/30">
+                    <input id="q" type="search" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Judul atau isi pengumuman" autocomplete="off" class="w-full rounded-control border border-border bg-surface py-2.5 pl-10 pr-3 text-sm text-text placeholder:text-muted focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20">
                 </div>
             </div>
             <div>
                 <label for="status" class="block text-xs font-semibold text-text">Status</label>
-                <select id="status" name="status" class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-pengumuman focus:outline-none focus:ring-2 focus:ring-agenda-pengumuman/30">
+                <select id="status" name="status" class="mt-2 w-full rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20">
                     @foreach ($statusOptions as $value => $label)
                         <option value="{{ $value }}" @selected($filters['status'] === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
             </div>
             <div class="sm:col-span-3 flex justify-end">
-                <button type="submit" class="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-pengumuman">Terapkan filter</button>
+                <button type="submit" class="inline-flex min-h-9 items-center rounded-control border border-border bg-surface px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Terapkan filter</button>
             </div>
         </form>
 
@@ -65,33 +65,35 @@
                 />
             </div>
         @else
-            <div class="mt-6 overflow-x-auto">
-                <table class="w-full min-w-[680px] text-left text-sm">
-                    <thead class="border-b border-border text-xs uppercase tracking-wide text-muted">
+            <div class="mt-6 overflow-x-auto rounded-control border border-border">
+                <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+                    <thead class="bg-soft text-xs font-semibold text-muted">
                         <tr>
-                            <th class="pb-3 font-semibold">Judul</th>
-                            <th class="pb-3 font-semibold">Kelas</th>
-                            <th class="pb-3 font-semibold">Status</th>
-                            <th class="pb-3 text-right font-semibold">Aksi</th>
+                            <th scope="col" class="px-4 py-3">Judul</th>
+                            <th scope="col" class="px-4 py-3">Kelas</th>
+                            <th scope="col" class="px-4 py-3">Status</th>
+                            <th scope="col" class="px-4 py-3 text-right">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-border">
+                    <tbody class="divide-y divide-border bg-card">
                         @foreach ($pengumuman as $item)
                             @php $status = $statusInfo($item); @endphp
-                            <tr>
-                                <td class="py-3 pr-4">
-                                    <a href="{{ route('dosen.pengumuman.show', $item) }}" class="font-semibold text-text hover:text-agenda-pengumuman focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-pengumuman">{{ $item->judul }}</a>
+                            <tr class="align-middle transition hover:bg-soft/60">
+                                <td class="px-4 py-3">
+                                    <a href="{{ route('dosen.pengumuman.show', $item) }}" class="font-semibold text-text transition hover:text-link focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">{{ $item->judul }}</a>
                                     <p class="mt-1 line-clamp-1 text-xs text-muted">{{ \Illuminate\Support\Str::limit($item->deskripsi ?? '', 90) }}</p>
                                 </td>
-                                <td class="py-3 pr-4 text-xs text-muted">{{ $item->kelasMataKuliah?->mataKuliah?->nama ?? '-' }}</td>
-                                <td class="py-3 pr-4"><x-status-badge :label="$status['label']" :tone="$status['tone']" /></td>
-                                <td class="py-3 text-right text-xs">
+                                <td class="px-4 py-3 text-xs text-muted">{{ $item->kelasMataKuliah?->mataKuliah?->nama ?? '-' }}</td>
+                                <td class="px-4 py-3"><x-status-badge :label="$status['label']" :tone="$status['tone']" /></td>
+                                <td class="px-4 py-3 text-right text-xs">
                                     <div class="flex flex-wrap justify-end gap-2">
-                                        <a href="{{ route('dosen.pengumuman.edit', $item) }}" class="rounded-lg border border-border px-2.5 py-1.5 font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-pengumuman">Ubah</a>
+                                        <a href="{{ route('dosen.pengumuman.edit', $item) }}" class="inline-flex min-h-8.5 items-center rounded-control border border-border bg-card px-3 py-1.5 font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Ubah</a>
                                         <form
                                             method="POST"
                                             action="{{ route('dosen.pengumuman.destroy', $item) }}"
                                             data-confirm-dialog
+                                            data-loading-form
+                                            data-loading-label="Menghapus..."
                                             data-confirm-title="Hapus pengumuman?"
                                             data-confirm-message="Pengumuman kelas yang dihapus tidak dapat dikembalikan."
                                             data-confirm-target="{{ $item->judul }}"
@@ -99,7 +101,7 @@
                                         >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded-lg border border-danger/30 px-2.5 py-1.5 font-semibold text-agenda-terlambat transition hover:bg-danger/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">Hapus</button>
+                                            <button type="submit" class="inline-flex min-h-8.5 items-center rounded-control border border-danger/30 bg-card px-3 py-1.5 font-semibold text-danger transition hover:bg-danger/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">Hapus</button>
                                         </form>
                                     </div>
                                 </td>

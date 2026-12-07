@@ -127,6 +127,8 @@
                             method="POST"
                             action="{{ route('mahasiswa.target.batalkan', $target['id']) }}"
                             data-confirm-dialog
+                            data-loading-form
+                            data-loading-label="Membatalkan..."
                             data-confirm-title="Batalkan target belajar?"
                             data-confirm-message="Status target akan diubah menjadi dibatalkan."
                             data-confirm-target="{{ $target['judul'] }}"
@@ -143,6 +145,8 @@
                         method="POST"
                         action="{{ route('mahasiswa.target.destroy', $target['id']) }}"
                         data-confirm-dialog
+                        data-loading-form
+                        data-loading-label="Menghapus..."
                         data-confirm-title="Hapus target belajar?"
                         data-confirm-message="Target belajar beserta riwayat capaiannya akan dihapus secara permanen."
                         data-confirm-target="{{ $target['judul'] }}"

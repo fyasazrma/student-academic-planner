@@ -56,9 +56,9 @@
                     Menampilkan {{ $tahunAkademik->firstItem() }}–{{ $tahunAkademik->lastItem() }} dari {{ $tahunAkademik->total() }} tahun akademik
                 </p>
 
-                <div class="mt-3 overflow-x-auto rounded-xl border border-border">
+                <div class="mt-3 overflow-x-auto rounded-control border border-border">
                     <table class="w-full min-w-[820px] border-collapse text-left text-sm">
-                        <thead class="bg-soft text-[11px] font-bold uppercase tracking-wide text-muted">
+                        <thead class="bg-soft text-xs font-semibold text-muted">
                             <tr>
                                 <th scope="col" class="px-4 py-3">Periode</th>
                                 <th scope="col" class="px-4 py-3">Semester</th>
@@ -71,11 +71,11 @@
                         </thead>
                         <tbody class="divide-y divide-border bg-card">
                             @foreach ($tahunAkademik as $item)
-                                <tr class="align-middle">
+                                <tr class="align-middle transition hover:bg-soft/60">
                                     <td class="px-4 py-3 font-bold text-text">{{ $item['label'] }}</td>
                                     <td class="px-4 py-3 text-muted">{{ $item['semester_label'] }}</td>
-                                    <td class="px-4 py-3 text-muted">{{ $item['tanggal_mulai_label'] }}</td>
-                                    <td class="px-4 py-3 text-muted">{{ $item['tanggal_selesai_label'] }}</td>
+                                    <td class="px-4 py-3 tabular-nums text-muted">{{ $item['tanggal_mulai_label'] }}</td>
+                                    <td class="px-4 py-3 tabular-nums text-muted">{{ $item['tanggal_selesai_label'] }}</td>
                                     <td class="px-4 py-3">
                                         <x-status-badge
                                             :label="$item['status_label']"

@@ -42,14 +42,14 @@
                             maxlength="100"
                             placeholder="Judul atau deskripsi pengumuman"
                             autocomplete="off"
-                            class="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-3 text-sm text-text placeholder:text-muted focus:border-agenda-uts focus:outline-none focus:ring-2 focus:ring-agenda-uts/30"
+                            class="w-full rounded-control border border-border bg-surface py-2.5 pl-10 pr-3 text-sm text-text placeholder:text-muted focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20"
                         >
                     </div>
                 </div>
 
                 <div>
                     <label for="jenis_ujian" class="block text-xs font-semibold text-text">Jenis ujian</label>
-                    <select id="jenis_ujian" name="jenis_ujian" class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-uts focus:outline-none focus:ring-2 focus:ring-agenda-uts/30">
+                    <select id="jenis_ujian" name="jenis_ujian" class="mt-2 w-full rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20">
                         <option value="">Semua jenis</option>
                         @foreach ($jenisUjianOptions as $value => $label)
                             <option value="{{ $value }}" @selected($filters['jenis_ujian'] === $value)>{{ $label }}</option>
@@ -59,7 +59,7 @@
 
                 <div>
                     <label for="tahun_akademik" class="block text-xs font-semibold text-text">Tahun akademik</label>
-                    <select id="tahun_akademik" name="tahun_akademik" class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-uts focus:outline-none focus:ring-2 focus:ring-agenda-uts/30">
+                    <select id="tahun_akademik" name="tahun_akademik" class="mt-2 w-full rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20">
                         <option value="">Semua tahun akademik</option>
                         @foreach ($tahunOptions as $value => $label)
                             <option value="{{ $value }}" @selected((string) $filters['tahun_akademik'] === (string) $value)>{{ $label }}</option>
@@ -69,7 +69,7 @@
 
                 <div>
                     <label for="semester" class="block text-xs font-semibold text-text">Semester</label>
-                    <select id="semester" name="semester" class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-uts focus:outline-none focus:ring-2 focus:ring-agenda-uts/30">
+                    <select id="semester" name="semester" class="mt-2 w-full rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20">
                         <option value="">Semua semester</option>
                         @foreach ($semesterOptions as $value => $label)
                             <option value="{{ $value }}" @selected($filters['semester'] === $value)>{{ $label }}</option>
@@ -84,7 +84,7 @@
                         type="date"
                         name="tanggal"
                         value="{{ $filters['tanggal'] }}"
-                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-uts focus:outline-none focus:ring-2 focus:ring-agenda-uts/30"
+                        class="mt-2 w-full rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20"
                     >
                 </div>
 
@@ -98,7 +98,7 @@
                     @if (array_filter($filters) !== [])
                         <a
                             href="{{ route('admin.jadwal-ujian.index') }}"
-                            class="rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-uts"
+                            class="rounded-control border border-border bg-card px-4 py-2.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             Reset
                         </a>
@@ -123,7 +123,7 @@
                         @else
                             <a
                                 href="{{ route('admin.jadwal-ujian.index') }}"
-                                class="inline-flex items-center justify-center rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-uts"
+                                class="inline-flex items-center justify-center rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
                                 Lihat semua jadwal
                             </a>

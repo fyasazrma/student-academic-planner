@@ -5,7 +5,7 @@
         description="Akses dan unduh berkas materi perkuliahan dari kelas yang Anda ikuti."
     >
         <x-slot:actions>
-            <span class="inline-flex items-center gap-2 inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text shadow-card">
+            <span class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text shadow-card">
                 <x-icon name="file" class="h-4 w-4 text-agenda-tugas" />
                 {{ $stats['total'] }} materi tersedia
             </span>
@@ -45,14 +45,14 @@
                 <p class="text-xs text-muted">Pilih kelas untuk melihat materi spesifik atau tampilkan semua kelas.</p>
             </div>
 
-            <form method="GET" action="{{ route('mahasiswa.materi.index') }}" class="flex flex-wrap items-center gap-2">
+            <form method="GET" action="{{ route('mahasiswa.materi.index') }}" class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                 <label for="kelas-filter" class="sr-only">Pilih kelas</label>
-                <div class="relative min-w-[240px]">
+                <div class="relative w-full min-w-0 flex-1 sm:w-auto sm:min-w-[240px] sm:flex-none">
                     <select
                         id="kelas-filter"
                         name="kelas"
                         onchange="this.form.submit()"
-                        class="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-text focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15"
+                        class="w-full rounded-control border border-border bg-surface px-3 py-2 text-xs font-medium text-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20"
                     >
                         <option value="">Semua Kelas ({{ count($kelasAktif) }} kelas)</option>
                         @foreach ($kelasAktif as $k)

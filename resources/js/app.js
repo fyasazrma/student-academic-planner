@@ -86,7 +86,11 @@ onReady(() => {
     });
 
     document.querySelectorAll('form[data-auth-form]').forEach((form) => {
-        form.addEventListener('submit', () => {
+        form.addEventListener('submit', (event) => {
+            if (event.defaultPrevented) {
+                return;
+            }
+
             const button = form.querySelector('[data-submit-button]');
             const label = form.querySelector('[data-submit-label]');
             const spinner = form.querySelector('[data-submit-spinner]');
@@ -1050,6 +1054,170 @@ onReady(() => {
             } else {
                 formToSubmit.submit();
             }
+        });
+    }
+
+    // Opt-in loading state untuk form (terintegrasi penuh dengan dialog konfirmasi B1.1).
+    if (! document.documentElement.dataset.loadingFormBound) {
+        document.documentElement.dataset.loadingFormBound = 'true';
+
+        const createInlineSpinner = () => {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('aria-hidden', 'true');
+            svg.setAttribute('data-loading-dynamic-spinner', 'true');
+            svg.setAttribute('class', 'size-3.5 shrink-0 motion-safe:animate-spin');
+
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', '12');
+            circle.setAttribute('cy', '12');
+            circle.setAttribute('r', '9');
+            circle.setAttribute('stroke', 'currentColor');
+            circle.setAttribute('stroke-width', '3');
+            circle.setAttribute('class', 'opacity-25');
+
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('fill', 'currentColor');
+            path.setAttribute('d', 'M12 3a9 9 0 0 1 9 9h-3a6 6 0 0 0-6-6V3Z');
+            path.setAttribute('class', 'opacity-90');
+
+            svg.appendChild(circle);
+            svg.appendChild(path);
+
+            return svg;
+        };
+
+        document.addEventListener('submit', (event) => {
+            const form = event.target;
+
+            if (! (form instanceof HTMLFormElement) || ! form.hasAttribute('data-loading-form')) {
+                return;
+            }
+
+            if (event.defaultPrevented) {
+                return;
+            }
+
+            if (form.dataset.loadingActive === 'true') {
+                event.preventDefault();
+                return;
+            }
+
+            form.dataset.loadingActive = 'true';
+            form.setAttribute('aria-busy', 'true');
+
+            const submitter = event.submitter instanceof HTMLButtonElement && event.submitter.form === form
+                ? event.submitter
+                : form.querySelector('[data-loading-button], button[type="submit"]');
+
+            if (submitter instanceof HTMLButtonElement) {
+                const loadingLabel = submitter.dataset.loadingLabel
+                    || form.dataset.loadingLabel
+                    || 'Memproses...';
+
+                submitter.setAttribute('aria-busy', 'true');
+
+                const spinnerEl = submitter.querySelector('[data-loading-spinner]');
+                const iconEl = submitter.querySelector('[data-loading-icon]');
+                const labelEl = submitter.querySelector('[data-loading-label]');
+
+                if (spinnerEl) {
+                    spinnerEl.classList.remove('hidden');
+                    iconEl?.classList.add('hidden');
+                    if (labelEl) {
+                        labelEl.dataset.originalLabel = labelEl.dataset.originalLabel || labelEl.textContent || '';
+                        labelEl.textContent = loadingLabel;
+                    }
+                } else {
+                    if (! submitter.dataset.originalHtml) {
+                        submitter.dataset.originalHtml = submitter.innerHTML;
+                    }
+                    submitter.classList.add('inline-flex', 'items-center', 'justify-center', 'gap-1.5');
+                    const textSpan = document.createElement('span');
+                    textSpan.textContent = loadingLabel;
+                    submitter.replaceChildren(createInlineSpinner(), textSpan);
+                }
+            }
+
+            // Tunda disable 1 tick agar pasangan name=value tombol submitter tetap ikut terkirim.
+            const buttons = Array.from(form.querySelectorAll('button[type="submit"], input[type="submit"]'));
+            setTimeout(() => {
+                buttons.forEach((btn) => {
+                    btn.disabled = true;
+                });
+            }, 0);
+        });
+
+        // Reset state loading saat halaman dipulihkan dari bfcache (tombol Back browser).
+        window.addEventListener('pageshow', () => {
+            document.querySelectorAll('form[data-loading-form][data-loading-active="true"]').forEach((form) => {
+                delete form.dataset.loadingActive;
+                form.removeAttribute('aria-busy');
+
+                form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach((btn) => {
+                    btn.disabled = false;
+                    btn.removeAttribute('aria-busy');
+
+                    const spinnerEl = btn.querySelector('[data-loading-spinner]');
+                    const iconEl = btn.querySelector('[data-loading-icon]');
+                    const labelEl = btn.querySelector('[data-loading-label]');
+
+                    if (spinnerEl) {
+                        spinnerEl.classList.add('hidden');
+                        iconEl?.classList.remove('hidden');
+                        if (labelEl && labelEl.dataset.originalLabel) {
+                            labelEl.textContent = labelEl.dataset.originalLabel;
+                        }
+                    } else if (btn.dataset.originalHtml) {
+                        btn.innerHTML = btn.dataset.originalHtml;
+                    }
+                });
+            });
+        });
+
+        // Feedback sementara non-permanen untuk tautan ekspor PDF.
+        document.addEventListener('click', (event) => {
+            const link = event.target instanceof Element
+                ? event.target.closest('a[data-pdf-export]')
+                : null;
+
+            if (! (link instanceof HTMLAnchorElement)) {
+                return;
+            }
+
+            if (link.dataset.pdfBusy === 'true') {
+                return;
+            }
+
+            link.dataset.pdfBusy = 'true';
+            link.setAttribute('aria-busy', 'true');
+            link.classList.add('opacity-80');
+
+            const spinnerEl = link.querySelector('[data-pdf-spinner]');
+            const iconEl = link.querySelector('[data-pdf-icon]');
+            const labelEl = link.querySelector('[data-pdf-label-text]');
+            const originalLabel = labelEl ? (labelEl.dataset.originalLabel || labelEl.textContent || '') : '';
+
+            if (labelEl) {
+                labelEl.dataset.originalLabel = originalLabel;
+                labelEl.textContent = link.dataset.pdfLabel || 'Menyiapkan PDF...';
+            }
+            spinnerEl?.classList.remove('hidden');
+            iconEl?.classList.add('hidden');
+
+            const resetPdfLink = () => {
+                delete link.dataset.pdfBusy;
+                link.removeAttribute('aria-busy');
+                link.classList.remove('opacity-80');
+                spinnerEl?.classList.add('hidden');
+                iconEl?.classList.remove('hidden');
+                if (labelEl && labelEl.dataset.originalLabel) {
+                    labelEl.textContent = labelEl.dataset.originalLabel;
+                }
+            };
+
+            window.setTimeout(resetPdfLink, 3500);
         });
     }
 });

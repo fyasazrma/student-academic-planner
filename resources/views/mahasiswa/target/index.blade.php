@@ -31,29 +31,31 @@
         </section>
 
         <section class="rounded-card bg-card p-4 shadow-card sm:p-5" aria-label="Daftar target belajar">
-            <form method="GET" action="{{ route('mahasiswa.target.index') }}" class="flex flex-wrap items-end gap-3">
-                <div class="min-w-[180px] flex-1">
-                    <label for="status" class="mb-1.5 block text-[11px] font-semibold text-muted">Status</label>
-                    <select id="status" name="status" class="w-full rounded-xl border border-border bg-card px-3 py-2 text-xs text-text outline-none focus:border-link/40 focus:ring-2 focus:ring-link/15">
+            <form method="GET" action="{{ route('mahasiswa.target.index') }}" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end">
+                <div class="min-w-0 lg:min-w-[180px] lg:flex-1">
+                    <label for="status" class="mb-1.5 block text-xs font-semibold text-muted">Status</label>
+                    <select id="status" name="status" class="w-full rounded-control border border-border bg-card px-3 py-2 text-xs text-text outline-none focus:border-link focus:ring-2 focus:ring-link/20">
                         <option value="">Semua status</option>
                         @foreach ($statuses as $status)
                             <option value="{{ $status['value'] }}" @selected($selectedStatus === $status['value'])>{{ $status['label'] }}</option>
                         @endforeach
                     </select>
                 </div>
-                <div class="min-w-[200px] flex-1">
-                    <label for="mata_kuliah" class="mb-1.5 block text-[11px] font-semibold text-muted">Mata kuliah</label>
-                    <select id="mata_kuliah" name="mata_kuliah" class="w-full rounded-xl border border-border bg-card px-3 py-2 text-xs text-text outline-none focus:border-link/40 focus:ring-2 focus:ring-link/15">
+                <div class="min-w-0 lg:min-w-[200px] lg:flex-1">
+                    <label for="mata_kuliah" class="mb-1.5 block text-xs font-semibold text-muted">Mata kuliah</label>
+                    <select id="mata_kuliah" name="mata_kuliah" class="w-full rounded-control border border-border bg-card px-3 py-2 text-xs text-text outline-none focus:border-link focus:ring-2 focus:ring-link/20">
                         <option value="">Semua mata kuliah</option>
                         @foreach ($mataKuliah as $item)
                             <option value="{{ $item['id'] }}" @selected($selectedMataKuliahId === $item['id'])>{{ $item['label'] }}</option>
                         @endforeach
                     </select>
                 </div>
-                <button type="submit" class="inline-flex items-center gap-2 rounded-control border border-border bg-soft px-3 py-2 text-xs font-semibold text-text transition hover:bg-border/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                    <x-icon name="filter" class="h-4 w-4" />
-                    Terapkan
-                </button>
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <button type="submit" class="inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-control border border-border bg-soft px-3.5 py-2 text-xs font-semibold text-text transition hover:bg-border/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto">
+                        <x-icon name="filter" class="h-4 w-4" />
+                        Terapkan
+                    </button>
+                </div>
             </form>
 
             <div class="mt-5 space-y-3">

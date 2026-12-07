@@ -8,10 +8,13 @@
             <x-slot:actions>
                 <a
                     href="{{ route('mahasiswa.nilai.export-pdf', $dipilih ? ['tahun_akademik_id' => $dipilih->getKey()] : []) }}"
+                    data-pdf-export
+                    data-pdf-label="Menyiapkan PDF..."
                     class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                    <x-icon name="file" class="h-4 w-4" />
-                    Unduh PDF
+                    <x-loading-spinner data-pdf-spinner size="size-4" class="hidden" />
+                    <x-icon name="file" data-pdf-icon class="h-4 w-4" />
+                    <span data-pdf-label-text>Unduh PDF</span>
                 </a>
             </x-slot:actions>
         </x-page-header>
@@ -19,7 +22,7 @@
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Ringkasan indeks prestasi">
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">Indeks prestasi</p>
+                    <p class="text-xs font-semibold text-link">Indeks prestasi</p>
                     <p class="mt-2 text-xs leading-5 text-muted">
                         IP dihitung dari nilai pengambilan pada semester dipilih. IPK memakai nilai terbaik per mata kuliah
                         dari seluruh riwayat, sehingga SKS tidak dihitung dua kali.
@@ -88,11 +91,11 @@
             <section class="rounded-card bg-card p-4 shadow-card sm:p-5" aria-label="Filter semester">
                 <form method="GET" action="{{ route('mahasiswa.nilai') }}" class="flex flex-wrap items-end gap-3">
                     <div class="min-w-0 flex-1">
-                        <label for="tahun_akademik_id" class="block text-[11px] font-semibold text-muted">Semester</label>
+                        <label for="tahun_akademik_id" class="block text-xs font-semibold text-muted">Semester</label>
                         <select
                             id="tahun_akademik_id"
                             name="tahun_akademik_id"
-                            class="mt-1.5 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            class="mt-1.5 w-full rounded-control border border-border bg-card px-3 py-2 text-sm text-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20"
                         >
                             @foreach ($periode as $item)
                                 <option
@@ -120,9 +123,9 @@
             />
         @else
             <section aria-label="Daftar nilai (tabel)" class="hidden rounded-card bg-card p-5 shadow-card lg:block">
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto rounded-control border border-border">
                     <table class="w-full border-collapse text-left text-sm">
-                        <thead class="bg-soft text-[11px] font-bold uppercase tracking-wide text-muted">
+                        <thead class="bg-soft text-xs font-semibold text-muted">
                             <tr>
                                 <th scope="col" class="px-4 py-3">Mata kuliah</th>
                                 <th scope="col" class="px-4 py-3">Semester</th>
@@ -157,7 +160,7 @@
                                         <div class="flex justify-end">
                                             <a
                                                 href="{{ $item['detail_url'] }}"
-                                                class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                                class="inline-flex min-h-8.5 items-center rounded-control border border-border bg-card px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                             >
                                                 Riwayat
                                             </a>
@@ -204,10 +207,10 @@
         @endif
 
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Konversi nilai">
-            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">Konversi nilai</p>
+            <p class="text-xs font-semibold text-link">Konversi nilai</p>
             <div class="mt-4 grid gap-2 sm:grid-cols-5">
                 @foreach ([['A', '80–100', '4.00'], ['B', '70–<80', '3.00'], ['C', '60–<70', '2.00'], ['D', '50–<60', '1.00'], ['E', '0–<50', '0.00']] as $skala)
-                    <div class="rounded-xl border border-border bg-soft px-3 py-2 text-center">
+                    <div class="rounded-control border border-border bg-soft px-3 py-2 text-center">
                         <p class="text-sm font-bold text-text">{{ $skala[0] }}</p>
                         <p class="mt-1 text-[10px] tabular-nums text-muted">{{ $skala[1] }}</p>
                         <p class="mt-1 text-xs font-semibold tabular-nums text-text">{{ $skala[2] }}</p>

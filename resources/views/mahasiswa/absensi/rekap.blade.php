@@ -31,26 +31,26 @@
                             <x-status-badge :label="$item['persentase_label']" :tone="$item['persentase'] >= 75 ? 'hadir' : ($item['persentase'] >= 50 ? 'peringatan' : 'alfa')" />
                         </div>
 
-                        <div class="mt-4 grid grid-cols-5 gap-2 rounded-xl bg-soft p-3 text-center">
+                        <div class="mt-4 grid grid-cols-3 gap-2 rounded-control bg-soft p-3 text-center sm:grid-cols-5">
                             <div>
                                 <p class="text-[11px] text-muted">Sesi</p>
-                                <p class="mt-1 text-sm font-bold text-text">{{ $item['total_sesi_ditutup'] }}</p>
+                                <p class="mt-1 text-sm font-bold tabular-nums text-text">{{ $item['total_sesi_ditutup'] }}</p>
                             </div>
                             <div>
                                 <p class="text-[11px] text-muted">Hadir</p>
-                                <p class="mt-1 text-sm font-bold text-text">{{ $item['hadir'] }}</p>
+                                <p class="mt-1 text-sm font-bold tabular-nums text-text">{{ $item['hadir'] }}</p>
                             </div>
                             <div>
                                 <p class="text-[11px] text-muted">Izin</p>
-                                <p class="mt-1 text-sm font-bold text-text">{{ $item['izin'] }}</p>
+                                <p class="mt-1 text-sm font-bold tabular-nums text-text">{{ $item['izin'] }}</p>
                             </div>
                             <div>
                                 <p class="text-[11px] text-muted">Sakit</p>
-                                <p class="mt-1 text-sm font-bold text-text">{{ $item['sakit'] }}</p>
+                                <p class="mt-1 text-sm font-bold tabular-nums text-text">{{ $item['sakit'] }}</p>
                             </div>
                             <div>
                                 <p class="text-[11px] text-muted">Alfa</p>
-                                <p class="mt-1 text-sm font-bold text-text">{{ $item['alfa'] }}</p>
+                                <p class="mt-1 text-sm font-bold tabular-nums text-text">{{ $item['alfa'] }}</p>
                             </div>
                         </div>
                     </article>

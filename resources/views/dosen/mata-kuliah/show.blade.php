@@ -9,28 +9,28 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <a
                         href="{{ route('dosen.mata-kuliah.index') }}"
-                        class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="inline-flex min-h-9 items-center gap-2 rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         <x-icon name="chevron-left" class="h-4 w-4" />
                         Kembali ke daftar
                     </a>
                     <a
                         href="{{ route('dosen.mata-kuliah.jadwal.index', $kelas->id) }}"
-                        class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="inline-flex min-h-9 items-center gap-2 rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         <x-icon name="calendar" class="h-4 w-4" />
                         Kelola jadwal
                     </a>
                     <a
                         href="{{ route('dosen.mata-kuliah.tugas.index', $kelas->id) }}"
-                        class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="inline-flex min-h-9 items-center gap-2 rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         <x-icon name="clipboard" class="h-4 w-4" />
                         Kelola tugas
                     </a>
                     <a
                         href="{{ route('dosen.mata-kuliah.materi.index', $kelas->id) }}"
-                        class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="inline-flex min-h-9 items-center gap-2 rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         <x-icon name="file" class="h-4 w-4" />
                         Kelola materi
@@ -47,13 +47,13 @@
         </x-page-header>
 
         @if (session('status'))
-            <div role="status" class="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">
+            <div role="status" class="rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">
                 {{ session('status') }}
             </div>
         @endif
 
         @if (session('error'))
-            <div role="alert" class="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">
+            <div role="alert" class="rounded-control border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">
                 {{ session('error') }}
             </div>
         @endif
@@ -90,12 +90,12 @@
                     <h2 class="text-sm font-bold text-text">Identitas kelas</h2>
                     <dl class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
-                            <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Mata kuliah</dt>
+                            <dt class="text-xs font-medium text-muted">Mata kuliah</dt>
                             <dd class="mt-1 text-sm font-semibold text-text">{{ $detail['kode_mata_kuliah'] }} — {{ $detail['nama_mata_kuliah'] }}</dd>
                             <dd class="mt-1 text-[11px] text-muted">SKS: {{ $detail['sks'] ?? '-' }}</dd>
                         </div>
                         <div>
-                            <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Tahun akademik</dt>
+                            <dt class="text-xs font-medium text-muted">Tahun akademik</dt>
                             <dd class="mt-1 text-sm font-semibold text-text">{{ $detail['tahun_akademik'] }}</dd>
                             <x-status-badge
                                 class="mt-1"
@@ -104,19 +104,19 @@
                             />
                         </div>
                         <div>
-                            <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Kode kelas</dt>
+                            <dt class="text-xs font-medium text-muted">Kode kelas</dt>
                             <dd class="mt-1 font-mono text-sm font-bold text-text">{{ $detail['kode_kelas'] }}</dd>
                         </div>
                         <div>
-                            <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Nama kelas</dt>
+                            <dt class="text-xs font-medium text-muted">Nama kelas</dt>
                             <dd class="mt-1 text-sm text-text">{{ $detail['nama_kelas'] ?: '-' }}</dd>
                         </div>
                         <div>
-                            <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Dosen pengampu</dt>
+                            <dt class="text-xs font-medium text-muted">Dosen pengampu</dt>
                             <dd class="mt-1 text-sm text-text">{{ $detail['nama_dosen'] }}</dd>
                         </div>
                         <div>
-                            <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Kapasitas</dt>
+                            <dt class="text-xs font-medium text-muted">Kapasitas</dt>
                             <dd class="mt-1 text-sm text-text">{{ $detail['kapasitas_label'] }}</dd>
                             <dd class="mt-1 text-[11px] text-muted">{{ $detail['jumlah_peserta_aktif'] }} peserta aktif</dd>
                         </div>
@@ -133,7 +133,7 @@
                         </div>
                         <a
                             href="{{ route('dosen.mata-kuliah.materi.index', $kelas->id) }}"
-                            class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                            class="inline-flex min-h-9 items-center gap-2 rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             <x-icon name="file" class="h-4 w-4" />
                             Lihat semua materi

@@ -28,11 +28,11 @@
             <div class="border-b border-border/70 bg-soft/60 px-5 py-5 sm:px-6">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div class="flex items-center gap-4">
-                        <div class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-sidebar text-2xl font-bold text-primary ring-4 ring-card">
+                        <div class="grid h-16 w-16 shrink-0 place-items-center rounded-tile bg-sidebar text-2xl font-bold text-primary ring-4 ring-card">
                             {{ strtoupper(mb_substr($profil['name'], 0, 1)) }}
                         </div>
                         <div class="min-w-0">
-                            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Profil akademik</p>
+                            <p class="text-xs font-semibold text-link">Profil akademik</p>
                             <h2 class="mt-1 truncate text-xl font-bold text-text">{{ $profil['name'] }}</h2>
                             <p class="mt-1 text-sm text-muted">{{ $profil['email'] }}</p>
                         </div>
@@ -45,16 +45,16 @@
             </div>
             <div class="grid gap-4 px-5 py-4 sm:grid-cols-3 sm:px-6">
                 <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">Identitas</p>
-                    <p class="mt-1 text-sm font-semibold text-text">{{ $identitas }}</p>
+                    <p class="text-xs font-medium text-muted">Identitas</p>
+                    <p class="mt-1 text-sm font-semibold tabular-nums text-text">{{ $identitas }}</p>
                 </div>
                 <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">Program studi</p>
+                    <p class="text-xs font-medium text-muted">Program studi</p>
                     <p class="mt-1 text-sm font-medium text-text">{{ $profil['program_studi'] ?? '-' }}</p>
                 </div>
                 <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">Terakhir terdaftar</p>
-                    <p class="mt-1 text-sm font-medium text-text">{{ $profil['created_at'] }}</p>
+                    <p class="text-xs font-medium text-muted">Terakhir terdaftar</p>
+                    <p class="mt-1 text-sm font-medium tabular-nums text-text">{{ $profil['created_at'] }}</p>
                 </div>
             </div>
         </section>
@@ -66,19 +66,19 @@
             </div>
             <dl class="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2">
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Nama lengkap</dt>
+                    <dt class="text-xs font-medium text-muted">Nama lengkap</dt>
                     <dd class="mt-1 text-sm font-semibold text-text">{{ $profil['name'] }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Email</dt>
+                    <dt class="text-xs font-medium text-muted">Email</dt>
                     <dd class="mt-1 text-sm text-text">{{ $profil['email'] }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Nomor telepon</dt>
+                    <dt class="text-xs font-medium text-muted">Nomor telepon</dt>
                     <dd class="mt-1 text-sm text-text">{{ $profil['no_telepon'] ?? '-' }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Email terverifikasi</dt>
+                    <dt class="text-xs font-medium text-muted">Email terverifikasi</dt>
                     <dd class="mt-1 text-sm text-text">{{ $profil['email_verified_at'] }}</dd>
                 </div>
             </dl>
@@ -91,21 +91,21 @@
             </div>
             <dl class="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2">
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Identitas</dt>
+                    <dt class="text-xs font-medium text-muted">Identitas</dt>
                     <dd class="mt-1 text-sm font-semibold text-text">{{ $identitas }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Program studi</dt>
+                    <dt class="text-xs font-medium text-muted">Program studi</dt>
                     <dd class="mt-1 text-sm text-text">{{ $profil['program_studi'] ?? '-' }}</dd>
                 </div>
                 @if ($profil['nim'])
                     <div>
-                        <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Angkatan</dt>
+                        <dt class="text-xs font-medium text-muted">Angkatan</dt>
                         <dd class="mt-1 text-sm text-text">{{ $profil['angkatan'] ?? '-' }}</dd>
                     </div>
                 @endif
                 <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Akun dibuat</dt>
+                    <dt class="text-xs font-medium text-muted">Akun dibuat</dt>
                     <dd class="mt-1 text-sm text-text">{{ $profil['created_at'] }}</dd>
                 </div>
             </dl>

@@ -103,7 +103,7 @@
             @else
                 <div class="mt-6 rounded-control bg-soft p-4">
                     <p class="text-xs font-bold text-text">Penanda penting</p>
-                    <div class="relative mt-5 h-8 border-b border-border">
+                    <div class="relative mt-5 hidden h-8 border-b border-border sm:block">
                         @foreach ($timeline['ticks'] as $tick)
                             <span class="absolute -translate-x-1/2 text-[10px] text-muted" style="left: {{ $tick['posisi'] }}%;">{{ $tick['label'] }}</span>
                         @endforeach
@@ -121,10 +121,15 @@
                     </div>
                     <div class="mt-3 space-y-1.5">
                         @foreach ($timeline['markers'] as $marker)
-                            <p class="text-xs text-text">
+                            <button
+                                type="button"
+                                data-agenda-trigger="{{ $marker['event_id'] }}"
+                                class="block w-full rounded-control px-2.5 py-2 text-left text-xs text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                aria-label="Lihat detail {{ $marker['label'] }} {{ $marker['judul'] }}"
+                            >
                                 <span class="font-bold {{ $markerTones[$marker['jenis']]['text'] ?? $markerTones['ujian']['text'] }}">◆ {{ $marker['label'] }}</span>
-                                — {{ $marker['judul'] }} · {{ $marker['mata_kuliah'] }} · {{ $marker['tanggal_label'] }}
-                            </p>
+                                — {{ $marker['judul'] }} · {{ $marker['mata_kuliah'] }} · <span class="tabular-nums">{{ $marker['tanggal_label'] }}</span>
+                            </button>
                         @endforeach
                     </div>
                 </div>

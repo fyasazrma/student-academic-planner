@@ -74,14 +74,14 @@
                     </div>
 
                     <div class="mt-4 grid gap-3 sm:grid-cols-2">
-                        <div class="rounded-xl border border-border bg-soft p-3">
-                            <p class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-muted">
+                        <div class="rounded-control border border-border bg-soft p-3">
+                            <p class="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
                                 <x-icon name="file" class="h-3.5 w-3.5" /> Dipublikasikan
                             </p>
                             <p class="mt-1 text-sm font-semibold tabular-nums text-text">{{ $task['dipublikasikan_label'] }}</p>
                         </div>
-                        <div class="rounded-xl border border-border bg-soft p-3">
-                            <p class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-muted">
+                        <div class="rounded-control border border-border bg-soft p-3">
+                            <p class="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
                                 <x-icon name="clock" class="h-3.5 w-3.5" /> Deadline
                             </p>
                             <p class="mt-1 text-sm font-semibold tabular-nums text-text">{{ $task['deadline_label'] }}</p>
@@ -93,37 +93,37 @@
                     @endif
 
                     @if ($task['pengumpulan'])
-                        <div class="mt-4 rounded-xl border border-success/30 bg-success/5 p-4">
+                        <div class="mt-4 rounded-control border border-success/30 bg-success/5 p-4">
                             <p class="inline-flex items-center gap-2 text-xs font-bold text-text">
                                 <x-icon name="check" class="h-4 w-4 text-success" />
                                 Pengumpulan Anda
                             </p>
                             <dl class="mt-3 grid gap-3 text-xs sm:grid-cols-2">
                                 <div>
-                                    <dt class="font-semibold uppercase tracking-wide text-muted">Dikumpulkan</dt>
-                                    <dd class="mt-0.5 font-medium text-text">{{ $task['pengumpulan']['dikumpulkan_label'] }}</dd>
+                                    <dt class="font-medium text-muted">Dikumpulkan</dt>
+                                    <dd class="mt-0.5 font-medium tabular-nums text-text">{{ $task['pengumpulan']['dikumpulkan_label'] }}</dd>
                                 </div>
                                 @if ($task['pengumpulan']['file_nama'])
                                     <div>
-                                        <dt class="font-semibold uppercase tracking-wide text-muted">File</dt>
+                                        <dt class="font-medium text-muted">File</dt>
                                         <dd class="mt-0.5 break-all font-medium text-text">{{ $task['pengumpulan']['file_nama'] }}</dd>
                                     </div>
                                 @endif
                                 @if ($task['pengumpulan']['nilai'] !== null)
                                     <div>
-                                        <dt class="font-semibold uppercase tracking-wide text-muted">Nilai</dt>
+                                        <dt class="font-medium text-muted">Nilai</dt>
                                         <dd class="mt-0.5 font-semibold tabular-nums text-text">{{ $task['pengumpulan']['nilai'] }}</dd>
                                     </div>
                                 @endif
                                 @if ($task['pengumpulan']['catatan'])
                                     <div class="sm:col-span-2">
-                                        <dt class="font-semibold uppercase tracking-wide text-muted">Catatan Anda</dt>
+                                        <dt class="font-medium text-muted">Catatan Anda</dt>
                                         <dd class="mt-0.5 leading-5 text-text">{{ $task['pengumpulan']['catatan'] }}</dd>
                                     </div>
                                 @endif
                                 @if ($task['pengumpulan']['umpan_balik'])
                                     <div class="sm:col-span-2">
-                                        <dt class="font-semibold uppercase tracking-wide text-muted">Umpan balik dosen</dt>
+                                        <dt class="font-medium text-muted">Umpan balik dosen</dt>
                                         <dd class="mt-0.5 leading-5 text-text">{{ $task['pengumpulan']['umpan_balik'] }}</dd>
                                     </div>
                                 @endif
@@ -155,7 +155,7 @@
                                     Kirim ulang
                                 </a>
                             @else
-                                <span class="inline-flex items-center gap-2 rounded-xl bg-soft px-3 py-2 text-xs font-semibold text-muted">
+                                <span class="inline-flex items-center gap-2 rounded-control bg-soft px-3 py-2 text-xs font-semibold text-muted">
                                     <x-icon name="check" class="h-4 w-4 text-success" />
                                     Terkunci setelah dinilai
                                 </span>
@@ -169,7 +169,7 @@
                                 Kumpulkan tugas
                             </a>
                         @else
-                            <span class="inline-flex items-center gap-2 rounded-xl bg-soft px-3 py-2 text-xs font-semibold text-muted">
+                            <span class="inline-flex items-center gap-2 rounded-control bg-soft px-3 py-2 text-xs font-semibold text-muted">
                                 <x-icon name="clock" class="h-4 w-4" />
                                 Pengumpulan ditutup
                             </span>
