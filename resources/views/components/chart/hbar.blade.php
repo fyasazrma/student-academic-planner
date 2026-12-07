@@ -49,7 +49,7 @@
                             ></div>
                         </div>
                         <div
-                            class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-control bg-sidebar px-3 py-2 text-xs text-white opacity-0 shadow-card transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                            class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-control border border-white/10 bg-sidebar px-3 py-2 text-xs text-white opacity-0 shadow-card transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
                             aria-hidden="true"
                         >
                             <span class="font-bold">{{ $item['display'] ?? number_format($nilai, 2, ',', '.').'%' }}</span>
@@ -59,7 +59,7 @@
                         </div>
                     </div>
 
-                    <span class="text-xs font-bold text-chart-navy sm:text-right">
+                    <span class="text-xs font-bold tabular-nums text-text sm:text-right">
                         {{ $item['display'] ?? number_format($nilai, 2, ',', '.').'%' }}
                     </span>
                 </li>

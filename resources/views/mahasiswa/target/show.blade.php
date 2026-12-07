@@ -1,10 +1,10 @@
 <x-app-layout title="Detail Target Belajar" :user="$user" :unread-count="$unreadCount" role="mahasiswa">
     <div class="space-y-6">
         @if (session('status'))
-            <div role="status" class="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
+            <div role="status" class="rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
         @endif
         @if (session('error'))
-            <div role="alert" class="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-danger">{{ session('error') }}</div>
+            <div role="alert" class="rounded-control border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-danger">{{ session('error') }}</div>
         @endif
 
         <x-page-header
@@ -13,10 +13,10 @@
             :description="$target['deskripsi'] ?: 'Target belajar pribadi mahasiswa.'"
         >
             <x-slot:actions>
-                <a href="{{ route('mahasiswa.target.edit', $target['id']) }}" class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">
+                <a href="{{ route('mahasiswa.target.edit', $target['id']) }}" class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <x-icon name="clipboard" class="h-4 w-4" /> Edit
                 </a>
-                <a href="{{ route('mahasiswa.target.index') }}" class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">
+                <a href="{{ route('mahasiswa.target.index') }}" class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <x-icon name="chevron-left" class="h-4 w-4" /> Daftar
                 </a>
             </x-slot:actions>
@@ -89,7 +89,7 @@
                             step="0.01"
                             required
                             value="{{ old('capaian', $target['capaian']) }}"
-                            class="w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-text outline-none focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+                            class="w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-text outline-none focus:border-link/40 focus:ring-2 focus:ring-link/15"
                         >
                         @error('capaian') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
                     </div>
@@ -107,7 +107,7 @@
                     @if ($target['bisa_dibatalkan_selesai'])
                         <form method="POST" action="{{ route('mahasiswa.target.batalkan-selesai', $target['id']) }}">
                             @csrf
-                            <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-border bg-soft px-3.5 py-2 text-xs font-semibold text-text transition hover:bg-border/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">
+                            <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-border bg-soft px-3.5 py-2 text-xs font-semibold text-text transition hover:bg-border/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                                 <x-icon name="close" class="h-4 w-4" /> Batalkan Status Selesai
                             </button>
                         </form>
@@ -123,7 +123,15 @@
                     @endif
 
                     @if ($target['bisa_dibatalkan'])
-                        <form method="POST" action="{{ route('mahasiswa.target.batalkan', $target['id']) }}" onsubmit="return confirm('Batalkan target ini?')">
+                        <form
+                            method="POST"
+                            action="{{ route('mahasiswa.target.batalkan', $target['id']) }}"
+                            data-confirm-dialog
+                            data-confirm-title="Batalkan target belajar?"
+                            data-confirm-message="Status target akan diubah menjadi dibatalkan."
+                            data-confirm-target="{{ $target['judul'] }}"
+                            data-confirm-submit="Batalkan Target"
+                        >
                             @csrf
                             <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-danger/30 bg-danger/10 px-3.5 py-2 text-xs font-semibold text-danger transition hover:bg-danger/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">
                                 <x-icon name="close" class="h-4 w-4" /> Batalkan Target
@@ -131,7 +139,15 @@
                         </form>
                     @endif
 
-                    <form method="POST" action="{{ route('mahasiswa.target.destroy', $target['id']) }}" onsubmit="return confirm('Hapus target ini secara permanen?')">
+                    <form
+                        method="POST"
+                        action="{{ route('mahasiswa.target.destroy', $target['id']) }}"
+                        data-confirm-dialog
+                        data-confirm-title="Hapus target belajar?"
+                        data-confirm-message="Target belajar beserta riwayat capaiannya akan dihapus secara permanen."
+                        data-confirm-target="{{ $target['judul'] }}"
+                        data-confirm-submit="Hapus"
+                    >
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-danger/30 bg-danger/10 px-3.5 py-2 text-xs font-semibold text-danger transition hover:bg-danger/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">

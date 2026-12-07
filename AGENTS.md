@@ -180,14 +180,14 @@ Semua item harus bersumber dari data aktual. Jangan menampilkan notifikasi conto
 
 ## 9. Aturan UI/UX
 - **Cakupan aturan visual:** `docs/UI_UX_GUIDELINES.md`, `docs/DESIGN_SYSTEM.md`, dan `.agents/rules/ui-ux-consistency.md` mengatur **dashboard dan application shell**. **Landing page dikecualikan** dan mengikuti `docs/LANDING_PAGE.md` serta `docs/reference/landing-reference.png` (lihat §2). Jangan memaksakan satu gaya visual untuk semua halaman.
-- **Arah visual dashboard: Lavender Floating Dashboard, mengikuti gambar referensi `docs/reference/eduplex-dashboard.png`.** Revisi ini disetujui eksplisit oleh pengguna (21 Nov 2026) dan menggantikan tema "Light Lavender" sebelumnya. Ringkasan:
-  - Latar luar lavender jenuh (`#C2A5F9`); bingkai aplikasi off-white (`#F8F8F8`) mengambang, `rounded-frame` (32px), bayangan lembut.
-  - Sidebar navy (`#201F31`) mengambang di dalam bingkai; item aktif pil lime (`#DAF17C`) dengan teks gelap (`#1A2200`).
-  - Tanpa topbar berlatar; sapaan besar di kiri, pencarian (bila nyata)/notifikasi/avatar di kanan.
-  - Card putih tanpa border, radius 20px, bayangan halus; ubin ikon dan pil status pastel; tombol/pil/tab/avatar `rounded-full`.
-  - Grafik batang navy dengan satu batang lime dan tooltip gelap; cincin progres; mini kalender dengan hari ini lime.
+- **Arah visual dashboard & halaman in-app (disetujui Tahap 1–3):** mempertahankan identitas **Student Academic Planner** berbasis token semantik Light Mode dan Dark Mode di `resources/css/app.css` (terinspirasi bentuk dari `docs/reference/eduplex-dashboard.png` dan komposisi Hero + Stat Cards). Ringkasan:
+  - Latar shell `bg-surface` (`#F8F8F8` Light / `#12121C` Dark) dengan padding halaman (`p-4 sm:p-5`) — **tanpa** floating frame luar `--color-canvas` / `--color-frame`.
+  - Sidebar navy (`#201F31` Light / `#161622` Dark) sticky mengambang (`rounded-panel`); item aktif pil lime (`#DAF17C`) dengan teks gelap (`#1A2200`).
+  - Tanpa topbar berlatar; aksi kanan berisi toggle tema Light/Dark (`sap_theme` + anti-FOUC), notifikasi nyata, dan avatar/identitas.
+  - Hero Banner bersama (`x-dashboard-hero`) per role dengan aset **WebP** lokal (`hero-mahasiswa.webp`, `hero-dosen.webp`, `hero-admin.webp`), tinggi ringkas, dan 1 CTA nyata; emoji `👋` hanya pada sapaan.
+  - Tepat 4 stat card (1 anchor navy + 3 secondary card) dari data nyata; card bersih (`bg-card`, `rounded-card`, `shadow-card`) tanpa border tebal; ubin ikon pastel (`rounded-tile`); tombol utama/pil/tab/avatar `rounded-full`.
   - Font Plus Jakarta Sans (tidak berubah).
-- **Kemiripan dengan referensi adalah target utama visual dashboard.** Tiru warna, bentuk, radius, bayangan, tipografi, spasi, dan pola komponen sedekat mungkin, lalu verifikasi dengan daftar periksa di `DESIGN_SYSTEM.md` §9 (bandingkan pada 1440 px dan 390 px). Untuk landing, gunakan daftar periksa di `docs/LANDING_PAGE.md`.
+- **Konsistensi visual dan kualitas UI adalah target utama dashboard.** Ikuti token, bentuk, radius, bayangan, tipografi, spasi, dan pola komponen di `docs/DESIGN_SYSTEM.md`, lalu verifikasi dengan daftar periksa di `DESIGN_SYSTEM.md` §9 (Light & Dark Mode pada desktop, tablet, dan mobile). Untuk landing, gunakan daftar periksa di `docs/LANDING_PAGE.md`.
 - **Tiru gaya, bukan konten.** Jangan menampilkan rating, "Go Premium", "Download mobile app", angka jam, atau nama kursus dari gambar sebagai data. Ganti dengan padanan data nyata sesuai `DESIGN_SYSTEM.md` §7; jika tidak ada data nyata, widget tidak ditampilkan.
 - Widget referensi yang membutuhkan query/service baru (mis. Aktivitas Belajar dari `aktivitas_materi` + `pengumpulan_tugas`) hanya dibuat setelah rencana singkat disampaikan dan disetujui. Jangan mengubah skema database demi widget visual.
 - Gunakan satu application shell untuk ketiga role pada dashboard. Sidebar kiri, area utama dengan header (tanpa latar), dan panel kanan khusus dashboard. Landing page tidak memakai shell ini.

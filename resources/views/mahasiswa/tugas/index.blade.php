@@ -14,7 +14,7 @@
         description="Daftar tugas dari kelas yang Anda ikuti. Tanggal publikasi dan deadline sengaja ditampilkan terpisah."
     >
         <x-slot:actions>
-            <span class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text">
+            <span class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text">
                 <x-icon name="clipboard" class="h-4 w-4 text-agenda-tugas" />
                 {{ $statusCounts['semua'] }} tugas terdaftar
             </span>
@@ -26,16 +26,16 @@
             <a
                 href="{{ route('mahasiswa.tugas', ['status' => $key]) }}"
                 @class([
-                    'inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas',
-                    'border-sidebar bg-sidebar text-white' => $activeStatus === $key,
+                    'inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                    'border-sidebar bg-sidebar text-white dark:border-primary dark:bg-primary dark:text-primary-text' => $activeStatus === $key,
                     'border-border bg-card text-text hover:bg-soft' => $activeStatus !== $key,
                 ])
                 @if ($activeStatus === $key) aria-current="true" @endif
             >
                 {{ $label }}
                 <span @class([
-                    'rounded-md px-1.5 py-0.5 text-[10px]',
-                    'bg-primary text-primary-text' => $activeStatus === $key,
+                    'rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums',
+                    'bg-primary text-primary-text dark:bg-sidebar dark:text-white' => $activeStatus === $key,
                     'bg-soft text-muted' => $activeStatus !== $key,
                 ])>{{ $statusCounts[$key] }}</span>
             </a>
@@ -61,13 +61,13 @@
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <h3 class="text-base font-bold text-text">{{ $task['judul'] }}</h3>
+                                <h2 class="text-base font-bold text-text">{{ $task['judul'] }}</h2>
                                 <x-status-badge :label="$task['status_label']" :tone="$badgeTone($task['status'])" />
                             </div>
                             <p class="mt-1 text-xs font-medium text-muted">
                                 {{ $task['mata_kuliah'] }}
                                 @if ($task['kode_kelas'])
-                                    · Kelas {{ $task['kode_kelas'] }}
+                                   · Kelas {{ $task['kode_kelas'] }}
                                 @endif
                             </p>
                         </div>
@@ -78,13 +78,13 @@
                             <p class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-muted">
                                 <x-icon name="file" class="h-3.5 w-3.5" /> Dipublikasikan
                             </p>
-                            <p class="mt-1 text-sm font-semibold text-text">{{ $task['dipublikasikan_label'] }}</p>
+                            <p class="mt-1 text-sm font-semibold tabular-nums text-text">{{ $task['dipublikasikan_label'] }}</p>
                         </div>
                         <div class="rounded-xl border border-border bg-soft p-3">
                             <p class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-muted">
                                 <x-icon name="clock" class="h-3.5 w-3.5" /> Deadline
                             </p>
-                            <p class="mt-1 text-sm font-semibold text-text">{{ $task['deadline_label'] }}</p>
+                            <p class="mt-1 text-sm font-semibold tabular-nums text-text">{{ $task['deadline_label'] }}</p>
                         </div>
                     </div>
 
@@ -112,7 +112,7 @@
                                 @if ($task['pengumpulan']['nilai'] !== null)
                                     <div>
                                         <dt class="font-semibold uppercase tracking-wide text-muted">Nilai</dt>
-                                        <dd class="mt-0.5 font-semibold text-text">{{ $task['pengumpulan']['nilai'] }}</dd>
+                                        <dd class="mt-0.5 font-semibold tabular-nums text-text">{{ $task['pengumpulan']['nilai'] }}</dd>
                                     </div>
                                 @endif
                                 @if ($task['pengumpulan']['catatan'])
@@ -140,7 +140,7 @@
                         @if ($task['pengumpulan'])
                             <a
                                 href="{{ $task['pengumpulan']['unduh_url'] }}"
-                                class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
                                 <x-icon name="file" class="h-4 w-4 text-agenda-tugas" />
                                 Unduh lampiran saya

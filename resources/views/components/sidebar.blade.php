@@ -85,7 +85,7 @@
     </div>
 
     <nav class="min-h-0 flex-1 overflow-y-auto pr-1">
-        <p class="mb-3 px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-sidebar-text/70">{{ $menuLabel }}</p>
+        <p class="mb-2 px-4 text-xs font-medium text-sidebar-text/80">{{ $menuLabel }}</p>
         <ul class="space-y-1">
             @foreach ($items as $item)
                 <li>
@@ -119,7 +119,7 @@
                         >
                             <x-icon :name="$item['icon']" class="size-5 shrink-0" />
                             <span class="min-w-0 truncate">{{ $item['label'] }}</span>
-                            <span class="ml-auto rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide">Segera</span>
+                            <span class="ml-auto rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-medium">Segera</span>
                         </span>
                     @endif
                 </li>
@@ -144,7 +144,7 @@
         </a>
 
         <div class="flex items-center gap-3 rounded-card bg-white/5 p-3">
-            <div class="grid size-9 shrink-0 place-items-center rounded-full bg-tile-lavender text-xs font-bold text-text">
+            <div class="grid size-9 shrink-0 place-items-center rounded-full bg-tile-lavender text-xs font-bold text-tile-lavender-text">
                 {{ strtoupper(mb_substr($user?->name ?? 'M', 0, 1)) }}
             </div>
             <div class="min-w-0">

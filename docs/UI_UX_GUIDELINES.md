@@ -10,206 +10,191 @@ Antarmuka harus membuat pengguna cepat memahami:
 Desain bukan sekadar dekorasi. Kejelasan informasi, konsistensi, dan kemudahan penggunaan lebih penting daripada efek visual.
 
 ## 2. Arah visual
-Tema utama aplikasi adalah **Lavender Floating Dashboard**, mengikuti gambar referensi Eduplex (`docs/reference/eduplex-dashboard.png`, disetujui pengguna 21 Nov 2026): modern, bersih, ramah, dan berorientasi produktivitas. Nilai warna, radius, dan bayangan final ada di `docs/DESIGN_SYSTEM.md`.
+Aplikasi mempertahankan identitas visual **Student Academic Planner** (terinspirasi bentuk dari referensi `docs/reference/eduplex-dashboard.png` dan komposisi Hero + Stat Cards Tahap 2–3). **Light Mode dan Dark Mode adalah mode resmi** (keputusan Tahap 3) dan wajib dipertahankan.
 
-- **Latar halaman:** lavender jenuh (`#C2A5F9`) sebagai bingkai identitas aplikasi.
-- **Bingkai aplikasi:** off-white (`#F8F8F8`) dengan sudut sangat bulat (32px) dan bayangan lembut, mengambang di atas lavender dengan jarak ke tepi layar.
-- **Sidebar:** navy gelap (`#201F31`) yang juga mengambang di dalam bingkai (sudut 24px), bukan menempel ke tepi layar.
-- **Aksen:** lime (`#DAF17C`) untuk item menu aktif (pil penuh), CTA utama, hari ini di kalender, dan tombol "+" bulat. Teks di atas lime selalu gelap.
-- **Card:** putih, **tanpa border**, radius ±20px, bayangan sangat halus.
-- **Ubin ikon dan pil status:** pastel (peach, lime muda, lavender, sand) agar daftar terasa hangat dan mudah dipindai.
-- **Bentuk kontrol:** tombol, pil, tab, dropdown, dan avatar berbentuk `rounded-full`.
-- **Grafik:** batang navy ber-sudut bulat dengan satu batang lime sebagai sorotan dan tooltip gelap.
-- **Font:** Plus Jakarta Sans (sudah dikonfigurasi via Bunny Fonts di `vite.config.js`); hierarki lewat ukuran dan weight, bukan lewat banyak font.
-- **Ikon:** satu keluarga ikon outline tipis yang sudah ada di proyek.
-- **Bayangan:** halus dan berlapis dua; tanpa glow.
+- **Identitas SAP:** Navy `#201F31`, Lime `#DAF17C`, Off-white `#F8F8F8`, aksen lavender/peach/pastel pendukung, font Plus Jakarta Sans.
+- **Light Mode:** surface off-white (`--color-surface: #F8F8F8`), sidebar navy mengambang (`--color-sidebar: #201F31`), card putih (`--color-card: #FFFFFF`), aksen lime (`--color-primary: #DAF17C`).
+- **Dark Mode:** surface gelap bernuansa navy (`--color-surface: #12121C`), card `#1A1A28`, teks terang `#EEEFF5`, aksen lime tetap menjadi penanda aktif/CTA dengan kontras aman.
+- **Struktur shell:** tetap menggunakan `bg-surface` langsung dengan padding halaman dan sidebar navy mengambang (`rounded-panel`) — **tanpa** floating frame luar (`--color-canvas` / `--color-frame`).
+- **Prinsip:** kedua mode harus terasa sebagai produk yang sama. Gunakan token semantik dari `resources/css/app.css`, bukan hardcoded hex atau `hover:bg-white` pada komponen.
+- **Ciri bentuk utama:** radius konsisten (`rounded-panel`, `rounded-card`, `rounded-tile`, `rounded-control`), tombol utama/pil/avatar `rounded-full`, card tanpa border tebal, shadow halus (Light) / ring halus (Dark).
+- **Hindari:** glassmorphism/blur tebal, glow neon, gradient dekoratif berlebihan, warna aksen baru di luar token, dark mode yang sekadar invert warna tanpa hierarki.
 
-**Tiru gaya, bukan konten.** Rating bintang, "Go Premium", "Download mobile app", dan angka jam dari gambar referensi tidak boleh muncul sebagai data palsu; ganti dengan padanan data nyata (pemetaan di `DESIGN_SYSTEM.md` §7).
+## 3. Layout global
+- Satu application shell untuk mahasiswa, dosen, dan admin.
+- Struktur dashboard: sidebar kiri mengambang + area utama (tanpa topbar berwarna penuh) + panel kanan (dashboard).
+- Sidebar: brand SAP, menu sesuai role, item aktif pil lime, profil singkat di bawah.
+- Header area utama: greeting personal, subteks konteks/tanggal/periode, aksi kanan (search bila nyata, toggle tema, notifikasi, avatar).
+- Panel kanan dashboard: notifikasi, mini kalender, deadline/ujian/agenda penting.
+- Landing page tidak memakai shell dashboard ini dan mengikuti `docs/LANDING_PAGE.md`.
 
-Jangan menetapkan nilai hex final secara terpisah di setiap halaman; semuanya terpusat di `resources/css/app.css`.
+## 4. Aturan Light/Dark Mode
+- Mode awal mengikuti preferensi sistem bila user belum memilih; pilihan user disimpan di `localStorage` key `sap_theme`.
+- Root theme memakai `data-theme="light|dark"`. Implementasi anti-FOUC wajib ada (set tema awal sebelum render utama).
+- Toggle tema berada di area header/topbar dashboard, punya label aksesibel, `aria-pressed`/state sinkron, ikon sun/moon yang sesuai, dan dapat dipakai dengan keyboard.
+- Semua komponen wajib dicek di Light dan Dark: background, surface, text, muted text, border, icon, link, badge, chart, focus, hover, disabled, selected, modal, empty state.
+- Jangan menambah library tema/dependency baru.
 
-## 3. Kerangka aplikasi (Application Shell)
-Gunakan **satu shell aplikasi** untuk ketiga role (mahasiswa, dosen, admin). Perbedaan role hanya pada isi menu dan data yang ditampilkan.
+## 5. Hierarki dashboard
+Prioritas visual:
+1. Sapaan personal + konteks (periode/tanggal/identitas role).
+2. Hero Banner (jika digunakan pada dashboard role).
+3. Ringkasan angka penting (stat cards).
+4. Kalender akademik sebagai fokus utama.
+5. Notifikasi dan agenda mendatang.
+6. Jadwal terdekat.
+7. Informasi pendukung.
 
-### Desktop
-- Bingkai off-white mengambang di atas latar lavender, dengan jarak ke tepi layar dan bayangan lembut.
-- Di dalam bingkai: sidebar navy mengambang (232px) di kiri, area utama di tengah, panel kanan (300px) khusus dashboard.
-- **Tidak ada topbar berlatar.** Baris header berada di dalam area utama: sapaan atau judul halaman di kiri; pencarian (bila nyata), lonceng notifikasi dengan badge, dan avatar di kanan.
-- Konten utama tidak boleh tertutup sidebar atau header.
+### 5.1 Hero Banner per role
+- Hero Banner dipertahankan untuk dashboard mahasiswa, dosen, dan admin melalui komponen bersama `x-dashboard-hero`.
+- Isi wajib: sapaan/nama (dengan emoji `👋` khusus sapaan), konteks akademik nyata, badge identitas/periode nyata, dan 1 CTA yang benar-benar berfungsi.
+- Ilustrasi lokal per role menggunakan aset **WebP** (`public/images/dashboard/hero-mahasiswa.webp`, `hero-dosen.webp`, `hero-admin.webp`) sebagai aset utama — bukan SVG — dengan `loading="eager"` dan `fetchpriority="high"`.
+- Tinggi ringkas (`min-h-[136px] sm:min-h-[172px]`) agar tidak mendorong Kalender Akademik terlalu jauh ke bawah.
+- Hero harus terbaca di Light dan Dark Mode melalui scrim navy dan penyesuaian kecerahan Dark Mode tanpa `backdrop-blur` atau glow dekoratif.
+- Jangan gunakan hero untuk data palsu, promo fiktif, atau CTA mati.
 
-### Sidebar
-- Logo dan nama aplikasi di bagian atas.
-- Kelompok menu berdasarkan role; ikon outline tipis dari satu library.
-- Item aktif: pil lime penuh dengan teks gelap. Item tidak aktif: teks abu-terang pada navy. Hover: navy sedikit lebih terang.
-- Badge hitung notifikasi berwarna peach pada item Notifikasi, hanya bila angka > 0 dari data nyata.
-- Bagian bawah: kartu lime berisi pintasan nyata sesuai role (bila tidak ada pintasan nyata, kartu dihilangkan). Profil dan logout tetap mudah dijangkau.
+### 5.2 Stat Cards
+- Tepat 4 kartu ringkasan utama: **1 anchor card navy + 3 secondary card**.
+- Anchor card menonjolkan metrik paling penting untuk role.
+- Secondary card memakai surface/tile pastel lembut yang konsisten.
+- Semua angka berasal dari data backend nyata. Jika data tidak ada, jangan tampilkan angka palsu.
 
-### Header halaman
-- Dashboard: sapaan besar ("Halo, {nama} 👋") dengan sub-baris NIM/tahun akademik/semester.
-- Halaman dalam: judul halaman + breadcrumb ringkas di atasnya bila membantu orientasi.
-- Menu avatar (dropdown): profil, logout.
+## 6. Pola halaman dashboard
+### 6.1 Dashboard mahasiswa
+- Sapaan dengan nama lengkap.
+- Hero Banner mahasiswa + CTA relevan.
+- Tahun akademik dan semester aktif.
+- 4 stat cards (1 anchor + 3 secondary) dengan data nyata.
+- Kalender akademik besar (Calendar View + Timeline View).
+- Mini kalender navigasi.
+- Panel notifikasi.
+- Jadwal terdekat / progres pembelajaran (hanya data nyata).
 
-### Mobile
-- Bingkai penuh layar tanpa margin luar dan tanpa sudut bulat; sidebar menjadi drawer (buka/tutup via hamburger).
-- Header ringkas; konten satu kolom.
-- Panel kanan berpindah ke aliran konten utama (setelah konten prioritas).
-- Kalender memakai tampilan agenda/list; tabel lebar memakai scroll horizontal atau diubah menjadi card/list.
+### 6.2 Dashboard dosen
+- Hero Banner dosen + CTA relevan.
+- Jadwal mengajar hari ini/minggu ini.
+- Tugas dibuat/pengumpulan/penilaian (data nyata).
+- Kelas yang diampu.
+- Kalender akademik besar.
+- Notifikasi akademik.
 
-## 4. Navigasi
-- Menu disesuaikan dengan role.
-- Menu aktif harus terlihat jelas (lime pada sidebar navy).
-- Label menu menggunakan Bahasa Indonesia yang konsisten.
-- Hindari menu terlalu banyak dalam satu kelompok; kelompokkan secara logis.
-- Jangan menampilkan link yang tidak memiliki halaman/aksi nyata.
-- Berikan judul halaman dan breadcrumb bila membantu orientasi.
+### 6.3 Dashboard admin
+- Hero Banner admin + CTA relevan.
+- Ringkasan institusi (mahasiswa aktif, dosen, mata kuliah, kelas aktif) dari query nyata.
+- Tahun akademik/semester aktif.
+- Kalender akademik institusi.
+- Aktivitas administrasi terbaru.
 
-## 5. Dashboard
-Kalender akademik adalah fokus utama dashboard. Pada desktop, kalender harus mendapat area visual yang dominan dan mudah ditemukan tanpa menggulir terlalu jauh.
+## 7. Aturan kalender UI
+Kalender adalah komponen paling penting.
 
-**Susunan visual (mengikuti referensi, kalender tetap dominan):** header sapaan → 3 kartu ringkas → kalender akademik sebagai card terbesar → baris dua card (Aktivitas Belajar | Jadwal Hari Ini) → Mata Kuliah Diikuti. Panel kanan: kartu fitur gelap → mini kalender (navigator) → Tugas & Deadline → Notifikasi terbaru. Detail ada di `DESIGN_SYSTEM.md` §7.
-
-### Dashboard Mahasiswa — urutan prioritas konten
-1. Greeting dan identitas (nama mahasiswa, NIM, tahun akademik, semester aktif).
-2. Ringkasan cepat: tugas aktif, belum dikumpulkan, deadline terdekat, ujian mendatang — hanya angka yang didukung data nyata.
-3. Kalender akademik berukuran besar (Calendar View dan Timeline View) dengan panel notifikasi di kanan: notifikasi terbaru, deadline terdekat, ujian mendatang, agenda penting, dan jadwal kuliah terdekat.
-4. Ringkasan belajar: Target Belajar dan Progres Materi Otomatis dengan angka yang bersumber dari query yang sama seperti halaman detail.
-
-### Dashboard Dosen — urutan prioritas konten
-1. Jadwal mengajar hari ini dan minggu ini.
-2. Ringkasan pengumpulan tugas (berapa masuk, berapa belum dinilai).
-3. Jadwal ujian yang dikelola.
-4. Ringkasan absensi kelas yang diajar.
-5. Progres mahasiswa secara ringkas.
-6. Notifikasi akademik.
-
-### Dashboard Admin — urutan prioritas konten
-1. Angka statistik sistem (total mahasiswa, dosen, mata kuliah, kelas aktif) — hanya dari query nyata.
-2. Tahun akademik dan semester aktif.
-3. Kalender akademik institusi.
-4. Agenda akademik mendatang.
-5. Aktivitas administrasi terbaru.
-
-Jangan memenuhi dashboard dengan terlalu banyak kartu statistik. Tampilkan angka yang membantu keputusan dan memiliki sumber data nyata. Jangan menampilkan angka palsu.
-
-## 6. Kalender akademik
-
-### 6a. Calendar View
-Kontrol minimum:
-- Tampilan bulanan dan mingguan. Tampilan harian opsional.
-- Navigasi periode sebelumnya dan berikutnya.
+### 7.1 Elemen wajib
+- Navigasi bulan/minggu.
 - Tombol "Hari ini".
-- Filter jenis agenda (Tugas, UTS, UAS, Jadwal Kuliah, Agenda Akademik, Pengumuman).
-- Legenda warna.
-- Detail agenda melalui modal, drawer, atau halaman detail.
-- Empty state saat tidak ada agenda.
+- Toggle Bulanan / Mingguan / Agenda-List (sesuai konteks).
+- Legenda warna/bentuk.
+- Filter jenis agenda.
+- Detail agenda saat item dipilih.
+- Empty state yang jelas.
 
-### 6b. Timeline View
-Kontrol minimum:
-- Bar horizontal mewakili rentang tugas (dari `dipublikasikan_pada` ke `deadline`).
-- Sumbu waktu horizontal dengan label tanggal.
-- Setiap bar: nama tugas, mata kuliah, penanda titik publikasi, penanda titik deadline, status pengumpulan.
-- Ujian (UTS/UAS) tampil sebagai penanda titik (bukan bar), karena tidak memiliki rentang.
-- Status warna bar mencerminkan kondisi: belum dikerjakan, sedang dikerjakan, sudah dikumpulkan, terlambat.
-- Mode mobile: ringkasan list/agenda menggantikan timeline horizontal.
+### 7.2 Tampilan
+- Month view: grid kalender dengan event chip/pill.
+- Week view: distribusi agenda mingguan.
+- Agenda/list view: daftar kronologis, prioritas pada mobile.
+- Timeline view: rentang waktu tugas (`dipublikasikan_pada` sampai `deadline`) dan penanda ujian.
 
-### 6c. Perlakuan jenis agenda
+### 7.3 Pembeda visual agenda
+Warna adalah pembeda utama, tetapi bukan satu-satunya:
+- Tugas: warna agenda tugas + label.
+- Deadline tugas: warna deadline + bentuk marker tegas.
+- UTS: warna UTS + label.
+- UAS: warna UAS + label.
+- Jadwal Kuliah: warna kuliah + label.
+- Agenda Akademik: warna akademik + label.
+- Pengumuman: warna pengumuman + label.
 
-**TUGAS:**
-- `dipublikasikan_pada` dan `deadline` **selalu dibedakan** — jangan tampilkan hanya salah satunya.
-- Tampilkan: judul, mata kuliah/kelas, tanggal publikasi, deadline, status pengumpulan jika relevan.
-- Rentang antara publikasi dan deadline divisualisasikan sebagai bar di Timeline View.
+### 7.4 Aturan tugas
+- Tanggal publikasi tugas dan deadline wajib tampil sebagai dua informasi berbeda.
+- Timeline tugas menunjukkan rentang pengerjaan.
+- Status tugas (belum dikerjakan, sedang dikerjakan, sudah dikumpulkan, terlambat) harus terlihat.
+- Tugas terlambat tetap terlihat sesuai aturan data/akses yang berlaku.
 
-**UTS (Ujian Tengah Semester):**
-- Tanggal, jam mulai, jam selesai, mata kuliah, lokasi/metode jika tersedia.
-- Diberi label "UTS" secara eksplisit; jangan hanya ditulis "Ujian".
-- Tampil sebagai penanda titik pada Timeline View.
+### 7.5 Interaksi kalender
+- Klik/tap item membuka detail.
+- Hover/focus menampilkan state jelas.
+- Navigasi periode tidak kehilangan konteks filter/tab yang relevan.
+- Data selalu berdasarkan role dan sumber data nyata.
+- Jangan ubah perilaku data/service/query hanya untuk merapikan UI.
 
-**UAS (Ujian Akhir Semester):**
-- Tanggal, jam mulai, jam selesai, mata kuliah, lokasi/metode jika tersedia.
-- Diberi label "UAS" secara eksplisit; jangan hanya ditulis "Ujian".
-- Tampil sebagai penanda titik pada Timeline View.
-
-**JADWAL KULIAH:**
-- Hari, jam, mata kuliah, kelas, ruangan atau link.
-
-**AGENDA AKADEMIK:**
-- Judul, keterangan, tanggal mulai, tanggal selesai.
-
-**PENGUMUMAN:**
-- Tanggal publikasi — bukan deadline. Label harus jelas bahwa ini pengumuman, bukan tugas.
-
-Jangan hanya mengandalkan warna untuk membedakan agenda. Sertakan label, ikon yang konsisten, atau teks status agar tetap jelas bagi pengguna dengan gangguan persepsi warna.
-
-Pada tampilan bulanan, jangan menjejalkan terlalu banyak teks ke dalam satu sel. Jika agenda banyak, tampilkan ringkasan jumlah item dan sediakan detail saat dipilih.
-
-## 7. Komponen dan state
-Komponen berulang harus reusable:
-- Button (primary/lime, secondary, danger, ghost).
-- Input, select, textarea, date/time picker.
-- Card dan stat card.
-- Table dan pagination.
-- Badge/status (gunakan label teks eksplisit: "Belum dikumpulkan", "Terkumpul", "Terlambat", "Selesai").
+## 8. Komponen UI
+Gunakan komponen reusable secara konsisten:
+- Button (primary/secondary/ghost/danger).
+- Input/select/textarea/checkbox.
+- Badge status.
+- Card/panel.
+- Table + pagination.
 - Modal/drawer.
-- Dropdown.
-- Tabs (Calendar View / Timeline View).
-- Alert/toast.
+- Notification item.
 - Empty state.
-- Skeleton/loading state.
-- Calendar event dan calendar toolbar.
-- Timeline bar dan timeline marker.
+- Skeleton/loading.
+- Calendar dan timeline.
+- Hero banner dan stat card.
 
-Setiap komponen interaktif harus memiliki state yang jelas:
-- Default.
-- Hover.
-- Focus-visible.
-- Active/pressed.
-- Disabled.
-- Loading.
-- Error/validation jika relevan.
+### 8.1 Button
+- Primary: lime background, teks gelap, radius full/control sesuai komponen.
+- Secondary: surface/card/soft dengan border halus.
+- Danger: merah semantik.
+- Semua state harus ada: default, hover, active, focus-visible, disabled, loading (bila dipakai).
 
-## 8. Form dan feedback
-- Label harus terlihat; jangan hanya mengandalkan placeholder.
-- Validasi ditampilkan dekat field terkait dengan `text-danger`, `role="alert"`, dan `aria-live="assertive"`; ringkasan error memakai `border-danger/30 bg-danger/10`.
-- Field dengan error menambahkan `aria-invalid="true"` dan `aria-describedby` yang mengarah ke pesan terkait.
-- Pertahankan input pengguna ketika validasi gagal.
-- Berikan konfirmasi untuk aksi destruktif.
-- Setelah aksi berhasil, tampilkan feedback yang jelas.
-- Jangan membuat tombol tanpa aksi atau aksi yang tidak memberi feedback.
+### 8.2 Form
+- Label selalu terlihat.
+- Placeholder bukan pengganti label.
+- Error message spesifik dan dekat field.
+- Input tanggal/waktu jelas untuk publikasi, deadline, jadwal, dan ujian.
 
-## 9. Aksesibilitas dan responsivitas
-- Kontras teks harus memadai (WCAG AA minimal). Periksa kontras teks di atas background lavender dan surface putih.
-- Gunakan semantic HTML.
-- Semua kontrol dapat diakses dengan keyboard sejauh memungkinkan.
-- Fokus keyboard harus terlihat.
-- Tombol memiliki label yang jelas (aria-label jika perlu).
-- Jangan menggunakan ukuran teks terlalu kecil untuk informasi penting.
-- Hindari layout yang hanya bekerja pada satu ukuran layar.
-- Uji setidaknya desktop dan ukuran mobile yang umum.
+### 8.3 Tabel, Pagination, Loading & Dialog
+- **Tabel:** kolom mudah dipindai (header sentence case `text-xs`), aksi baris konsisten, `tabular-nums` untuk angka/tanggal, empty state jelas, responsif (`overflow-x-auto` terkontrol di mobile).
+- **Pagination:** memakai custom view `resources/views/vendor/pagination/tailwind.blade.php` yang mengikuti token Light/Dark dan halaman aktif lime.
+- **Loading state:** memakai `<x-loading-spinner>` yang menghormati `prefers-reduced-motion`.
+- **Dialog modal:** memakai native `<dialog class="ui-dialog">` yang terpusat (`margin: auto`), dapat discroll aman (`max-height: calc(100dvh - 2rem)`), dan memiliki backdrop adaptif Light/Dark.
 
-## 10. Hal yang harus dihindari
-- Dashboard penuh kartu tanpa prioritas.
-- Warna aksen berbeda di setiap halaman.
-- Ikon dari banyak gaya yang tidak seragam.
-- Animasi dan gradient yang tidak menambah pemahaman.
-- Teks abu-abu terlalu redup di atas background terang (kontras kurang).
-- Kalender hanya sebagai gambar statis.
-- Tombol dekoratif yang tidak berfungsi.
-- Data dummy yang terlihat seperti data produksi.
-- Mengubah desain yang sudah disepakati tanpa alasan.
-- Menampilkan angka statistik tanpa sumber data nyata.
-- Menyamakan tanggal publikasi tugas dengan deadline.
-- Menyebut UTS/UAS hanya sebagai "Ujian" tanpa label yang jelas.
-- Card ber-border tebal, topbar berlatar, atau sidebar yang menempel ke tepi layar (menyimpang dari referensi).
-- Radius campur-aduk di luar skala token (frame 32 / panel 24 / card 20 / tile 14 / control 12 / full).
-- Menyalin konten palsu dari gambar referensi (rating, premium, download app, angka jam).
-- Library grafik/animasi berat, animasi `infinite` dekoratif, blur, atau glow.
-- Penyorotan yang hanya bergantung pada warna lime di atas putih (kontras rendah); selalu tambah tooltip/label.
-
-## 11. Interaksi dan performa
-Antarmuka harus terasa hidup tetapi tetap ringan di perangkat biasa.
-- Hover/fokus card dan baris: angkat 2px + bayangan sedikit lebih tegas (150–250 ms).
-- Grafik batang dan cincin progres beranimasi sekali saat muat; tooltip chart muncul saat hover **dan** fokus keyboard.
-- Mini kalender mengendalikan kalender utama; tab, dropdown, drawer, dan modal bekerja tanpa reload penuh bila memungkinkan, dengan fallback server-side.
+## 9. Aksesibilitas
+- Kontras teks memenuhi WCAG AA di Light dan Dark Mode.
+- Semua fungsi utama bisa dipakai keyboard.
+- `:focus-visible` jelas.
+- Icon button punya `aria-label`.
+- Modal punya struktur semantik dan dapat ditutup dengan cara yang jelas (termasuk Escape bila didukung komponen).
+- Status tidak hanya mengandalkan warna.
 - Hormati `prefers-reduced-motion`.
-- Tidak menambah library animasi/grafik tanpa persetujuan; CSS dulu, JavaScript seperlunya, server-render dulu.
-- Aturan lengkap, anggaran performa, dan daftar periksa kemiripan: `DESIGN_SYSTEM.md` §8 dan §9.
+
+## 10. Responsivitas
+Target utama:
+- `1440×900` (desktop standar)
+- `1366×768` (laptop)
+- `768×1024` (tablet)
+- `390×844` (mobile modern)
+- `375×812` (mobile kompak)
+- `360×800` (mobile kecil)
+
+Aturan:
+- Mobile: sidebar menjadi slide-over drawer; kalender tetap usable (agenda/list diprioritaskan); tombol dan kontrol punya target sentuh layak; tanpa overflow horizontal.
+- Tablet: panel kanan stack rapi di bawah area utama; kalender tetap dominan.
+- Desktop: sidebar navy sticky mengambang di kiri, area utama + kalender besar di tengah, panel kanan terlihat di `xl+`.
+
+## 11. Performa
+- CSS-first untuk visual.
+- JS hanya untuk state/interaksi nyata.
+- Jangan tambah library animasi/chart/UI tanpa persetujuan.
+- Jangan lazy-load media above-the-fold.
+- Lazy-load media below-the-fold bila relevan.
+- Gambar harus punya ukuran jelas dan tidak berat.
+- Hormati `prefers-reduced-motion`.
+
+## 12. Hal yang harus dihindari
+- Menyalin konten teks dari referensi visual.
+- Data dummy yang tampak seperti data nyata.
+- Dark mode yang merusak kontras/hierarki.
+- Hardcoded warna yang mengabaikan token.
+- Komponen kalender berbeda-beda antar role tanpa alasan.
+- Modal/detail kalender yang tidak konsisten.
+- Mengubah backend/logic demi kebutuhan visual.

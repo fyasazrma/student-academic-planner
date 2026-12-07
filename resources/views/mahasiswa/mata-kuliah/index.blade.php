@@ -14,7 +14,7 @@
         description="Kelola kelas yang Anda ikuti dan temukan kelas lain yang masih menerima peserta."
     >
         <x-slot:actions>
-            <span class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text">
+            <span class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text">
                 <x-icon name="book" class="h-4 w-4 text-agenda-tugas" />
                 {{ count($kelasSaya) }} kelas diikuti
             </span>
@@ -22,7 +22,7 @@
     </x-page-header>
 
     @if (session('status'))
-        <div role="status" class="mt-5 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">
+        <div role="status" class="mt-5 rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">
             {{ session('status') }}
         </div>
     @endif
@@ -93,7 +93,7 @@
                             <div class="mt-4 border-t border-border pt-3">
                                 <a
                                     href="{{ route('mahasiswa.materi.index', ['kelas' => $pendaftaran['kelas_id']]) }}"
-                                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                    class="inline-flex w-full items-center justify-center gap-2 rounded-control border border-border bg-surface px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     <x-icon name="file" class="h-3.5 w-3.5 text-agenda-tugas" />
                                     Lihat Materi
@@ -124,7 +124,7 @@
                         maxlength="100"
                         placeholder="Contoh: Pemrograman atau K001"
                         autocomplete="off"
-                        class="w-full rounded-xl border border-border bg-card py-2.5 pl-10 pr-3 text-sm text-text placeholder:text-muted focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/30"
+                        class="w-full rounded-xl border border-border bg-card py-2.5 pl-10 pr-3 text-sm text-text placeholder:text-muted focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15"
                     >
                 </div>
                 <button
@@ -147,7 +147,7 @@
                     >
                         <a
                             href="{{ route('mahasiswa.mata-kuliah.cari') }}"
-                            class="inline-flex items-center justify-center rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                            class="inline-flex items-center justify-center rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             Lihat semua kelas
                         </a>
@@ -255,13 +255,13 @@
                 @csrf
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-agenda-tugas">Gabung kelas</p>
+                        <p class="text-xs font-semibold text-link">Gabung kelas</p>
                         <h3 id="dialog-gabung-judul" class="mt-1 text-lg font-bold text-text">Masukkan kunci gabung</h3>
                     </div>
                     <button
                         type="button"
                         data-gabung-close
-                        class="rounded-lg border border-border p-1.5 text-muted transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="rounded-control border border-border p-1.5 text-muted transition hover:bg-soft hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         aria-label="Tutup dialog gabung"
                     >
                         <x-icon name="close" class="h-4 w-4" />
@@ -285,7 +285,7 @@
                         autocomplete="off"
                         spellcheck="false"
                         @error('kode_gabung') aria-invalid="true" aria-describedby="kode_gabung_error" @enderror
-                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text placeholder:text-muted focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/30 @error('kode_gabung') border-danger focus:border-danger focus:ring-danger/30 @enderror"
+                        class="mt-2 w-full rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-text placeholder:text-muted focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15 @error('kode_gabung') border-danger focus:border-danger focus:ring-danger/30 @enderror"
                     >
                     @error('kode_gabung')
                         <p id="kode_gabung_error" role="alert" class="mt-2 text-xs font-semibold text-danger">{{ $message }}</p>
@@ -296,7 +296,7 @@
                     <button
                         type="button"
                         data-gabung-close
-                        class="rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="rounded-control border border-border bg-card px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         Batal
                     </button>

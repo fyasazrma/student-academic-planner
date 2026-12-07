@@ -3,8 +3,23 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="light dark">
 
         <title>Masuk — Student Academic Planner</title>
+
+        <script>
+            (() => {
+                try {
+                    const saved = localStorage.getItem('sap_theme');
+                    const theme = saved === 'dark' || saved === 'light'
+                        ? saved
+                        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                    document.documentElement.dataset.theme = theme;
+                } catch (e) {
+                    document.documentElement.dataset.theme = 'light';
+                }
+            })();
+        </script>
 
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -31,7 +46,7 @@
 
                             <div class="mt-9 max-w-lg rounded-card bg-card p-6 shadow-card">
                                 <div class="flex items-center gap-3">
-                                    <span class="grid size-10 place-items-center rounded-tile bg-tile-lime text-text"><x-icon name="clipboard" class="size-5" /></span>
+                                    <span class="grid size-10 place-items-center rounded-tile bg-tile-lime text-tile-lime-text"><x-icon name="clipboard" class="size-5" /></span>
                                     <div>
                                         <p class="text-sm font-bold text-text">Ringkasan kemampuan aplikasi</p>
                                         <p class="text-xs text-muted">Tersedia setelah Anda masuk</p>
@@ -40,21 +55,21 @@
 
                                 <div class="mt-5 divide-y divide-border">
                                     <div class="flex items-center gap-3 py-3">
-                                        <span class="grid size-9 place-items-center rounded-tile bg-tile-sky text-text"><x-icon name="list" class="size-5" /></span>
+                                        <span class="grid size-9 place-items-center rounded-tile bg-tile-sky text-tile-sky-text"><x-icon name="list" class="size-5" /></span>
                                         <div>
                                             <p class="text-sm font-semibold text-text">Tugas dan pengumpulan</p>
                                             <p class="text-xs text-muted">Pantau tugas, publikasi, dan deadline.</p>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-3 py-3">
-                                        <span class="grid size-9 place-items-center rounded-tile bg-tile-peach text-text"><x-icon name="calendar" class="size-5" /></span>
+                                        <span class="grid size-9 place-items-center rounded-tile bg-tile-peach text-tile-peach-text"><x-icon name="calendar" class="size-5" /></span>
                                         <div>
                                             <p class="text-sm font-semibold text-text">Jadwal kuliah</p>
                                             <p class="text-xs text-muted">Lihat jadwal kelas yang diikuti.</p>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-3 py-3">
-                                        <span class="grid size-9 place-items-center rounded-tile bg-tile-lavender text-text"><x-icon name="exam" class="size-5" /></span>
+                                        <span class="grid size-9 place-items-center rounded-tile bg-tile-lavender text-tile-lavender-text"><x-icon name="exam" class="size-5" /></span>
                                         <div>
                                             <p class="text-sm font-semibold text-text">UTS dan UAS</p>
                                             <p class="text-xs text-muted">Jadwal ujian dengan label yang jelas.</p>
@@ -70,7 +85,7 @@
                     {{-- Kolom form: fokus utama halaman --}}
                     <div class="mx-auto w-full max-w-md lg:max-w-none">
                         <section class="rounded-card bg-card p-6 shadow-card sm:p-8 lg:p-9">
-                            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Masuk</p>
+                            <p class="text-xs font-semibold text-link">Masuk</p>
                             <h1 class="mt-2 text-2xl font-bold tracking-tight text-text">Selamat datang kembali</h1>
                             <p class="mt-2 text-sm leading-6 text-muted">Gunakan email akademik dan password yang diberikan administrator.</p>
 
@@ -100,7 +115,7 @@
                                             placeholder="nama@kampus.ac.id"
                                             aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
                                             @if ($errors->has('email')) aria-describedby="email-error" @endif
-                                            class="block h-12 w-full rounded-control border bg-soft py-3 pl-11 pr-4 text-sm text-text placeholder:text-muted/70 transition duration-200 focus:border-sidebar focus:outline-none focus:ring-2 focus:ring-sidebar/15 {{ $errors->has('email') ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-border' }}"
+                                            class="block h-12 w-full rounded-control border bg-soft py-3 pl-11 pr-4 text-sm text-text placeholder:text-muted/70 transition duration-200 focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20 {{ $errors->has('email') ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-border' }}"
                                         >
                                     </div>
                                     @error('email')
@@ -120,7 +135,7 @@
                                             placeholder="Masukkan password"
                                             aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
                                             @if ($errors->has('password')) aria-describedby="password-error" @endif
-                                            class="block h-12 w-full rounded-control border bg-soft py-3 pl-4 pr-12 text-sm text-text placeholder:text-muted/70 transition duration-200 focus:border-sidebar focus:outline-none focus:ring-2 focus:ring-sidebar/15 {{ $errors->has('password') ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-border' }}"
+                                            class="block h-12 w-full rounded-control border bg-soft py-3 pl-4 pr-12 text-sm text-text placeholder:text-muted/70 transition duration-200 focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20 {{ $errors->has('password') ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-border' }}"
                                         >
                                         <button
                                             type="button"
@@ -128,7 +143,7 @@
                                             aria-controls="password"
                                             aria-label="Tampilkan password"
                                             aria-pressed="false"
-                                            class="absolute inset-y-0 right-0 flex items-center rounded-full pr-3.5 text-muted transition duration-200 hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-sidebar focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                                            class="absolute inset-y-0 right-0 flex items-center rounded-full pr-3.5 text-muted transition duration-200 hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                                         >
                                             <svg data-eye-icon class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <path d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12 18 18.75 12 18.75 2.25 12 2.25 12Z" />
@@ -149,12 +164,9 @@
                                 <button
                                     type="submit"
                                     data-submit-button
-                                    class="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-text shadow-card transition duration-200 hover:bg-primary-hover hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-sidebar focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-primary disabled:hover:shadow-card"
+                                    class="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-text shadow-card transition duration-200 hover:bg-primary-hover hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-primary disabled:hover:shadow-card"
                                 >
-                                    <svg data-submit-spinner class="hidden size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" />
-                                        <path class="opacity-90" fill="currentColor" d="M12 3a9 9 0 0 1 9 9h-3a6 6 0 0 0-6-6V3Z" />
-                                    </svg>
+                                    <x-loading-spinner data-submit-spinner class="hidden" />
                                     <span data-submit-label>Masuk</span>
                                     <svg data-submit-arrow class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M5 12h14m-6-6 6 6-6 6" />

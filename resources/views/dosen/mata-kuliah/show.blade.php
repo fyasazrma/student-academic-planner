@@ -217,7 +217,7 @@
                                     data-dosen-label="{{ $detail['kode_kelas'] }} — {{ $detail['nama_mata_kuliah'] }}"
                                     data-dosen-submit="{{ $detail['status_pendaftaran'] === 'buka' ? 'Tutup pendaftaran' : 'Buka pendaftaran' }}"
                                     data-dosen-status="{{ $detail['status_pendaftaran'] === 'buka' ? 'tutup' : 'buka' }}"
-                                    class="mt-4 w-full rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                    class="mt-4 w-full rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     {{ $detail['status_pendaftaran'] === 'buka' ? 'Tutup pendaftaran' : 'Buka pendaftaran' }}
                                 </button>
@@ -244,7 +244,7 @@
                                 data-dosen-label="{{ $detail['kode_kelas'] }} — {{ $detail['nama_mata_kuliah'] }}"
                                 data-dosen-submit="{{ $detail['memiliki_kode_gabung'] ? 'Rotasi kunci' : 'Buat kunci' }}"
                                 data-dosen-status=""
-                                class="mt-4 w-full rounded-xl bg-sidebar px-3 py-2 text-xs font-bold text-white transition hover:bg-sidebar-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                class="mt-4 w-full rounded-control bg-sidebar px-3 py-2 text-xs font-bold text-white transition hover:bg-sidebar-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:bg-primary dark:text-primary-text dark:hover:bg-primary-hover"
                             >
                                 {{ $detail['memiliki_kode_gabung'] ? 'Rotasi kunci gabung' : 'Buat kunci gabung' }}
                             </button>

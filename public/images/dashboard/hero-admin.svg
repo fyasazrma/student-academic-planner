@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" fill="none" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="sky-adm" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#201F31"/>
+      <stop offset="44%" stop-color="#48436E"/>
+      <stop offset="76%" stop-color="#C2A5F9"/>
+      <stop offset="100%" stop-color="#FFE5DE"/>
+    </linearGradient>
+    <linearGradient id="plaza-adm" x1="0" y1="225" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#201F31"/>
+      <stop offset="100%" stop-color="#191828"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Layer 1: Sky & soft campus clouds -->
+  <rect width="1200" height="320" fill="url(#sky-adm)"/>
+  <circle cx="1040" cy="64" r="30" fill="#FCF1D5" fill-opacity="0.8"/>
+  <path d="M580 86c16 0 30-11 34-26 8 4 17 6 26 6 24 0 44-17 46-39 10 3 21 3 31 1 16-3 28-15 28-28H542c0 47 16 86 38 86Z" fill="#DFDDF3" fill-opacity="0.4"/>
+  <path d="M890 104c0-15 14-27 30-27 6 0 12 2 18 5 7-13 21-22 38-22 24 0 43 18 43 40 0 2 0 4-1 4H890Z" fill="#FFE5DE" fill-opacity="0.5"/>
+
+  <!-- Layer 2: University Rectorate Hall & Clock Tower Silhouette -->
+  <path d="M470 245 Q690 198 920 228 T1200 212 L1200 320 L470 320 Z" fill="#353352"/>
+
+  <!-- Clock Tower -->
+  <g transform="translate(650,48)">
+    <rect x="14" y="38" width="44" height="156" rx="3" fill="#46436A"/>
+    <polygon points="36,0 8,38 64,38" fill="#5D5988"/>
+    <circle cx="36" cy="70" r="13" fill="#F8F8F8"/>
+    <line x1="36" y1="70" x2="36" y2="62" stroke="#201F31" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="36" y1="70" x2="43" y2="73" stroke="#201F31" stroke-width="2" stroke-linecap="round"/>
+    <rect x="26" y="102" width="20" height="36" rx="10" fill="#201F31" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Rectorate / Academic Hall Colonnade -->
+  <g transform="translate(734,114)">
+    <rect x="0" y="24" width="320" height="106" rx="4" fill="#3D3A5D"/>
+    <rect x="-10" y="16" width="340" height="12" rx="3" fill="#5A5685"/>
+    <polygon points="160,-10 56,16 264,16" fill="#4E4A76"/>
+    <!-- Symmetrical arched colonnades -->
+    <rect x="22" y="42" width="34" height="82" rx="17" fill="#DFDDF3" fill-opacity="0.55"/>
+    <rect x="74" y="42" width="34" height="82" rx="17" fill="#DFDDF3" fill-opacity="0.55"/>
+    <rect x="134" y="36" width="52" height="94" rx="26" fill="#201F31"/>
+    <rect x="142" y="46" width="36" height="62" rx="18" fill="#DAF17C" fill-opacity="0.42"/>
+    <rect x="212" y="42" width="34" height="82" rx="17" fill="#DFDDF3" fill-opacity="0.55"/>
+    <rect x="264" y="42" width="34" height="82" rx="17" fill="#DFDDF3" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Campus trees -->
+  <g>
+    <rect x="598" y="182" width="8" height="52" rx="3" fill="#3C2F3D"/>
+    <circle cx="602" cy="166" r="28" fill="#58856B"/>
+    <circle cx="585" cy="176" r="20" fill="#6E9C80"/>
+
+    <rect x="1104" y="162" width="10" height="72" rx="4" fill="#3C2F3D"/>
+    <circle cx="1109" cy="138" r="36" fill="#58856B"/>
+    <circle cx="1084" cy="152" r="25" fill="#6E9C80"/>
+    <circle cx="1132" cy="154" r="22" fill="#4A745C"/>
+  </g>
+
+  <!-- Layer 3: Academic plaza foreground & 2 coordinators -->
+  <path d="M0 242 C260 242 460 228 650 234 C840 240 1020 228 1200 236 L1200 320 L0 320 Z" fill="url(#plaza-adm)"/>
+  <path d="M560 264 L1200 258" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
+
+  <!-- Academic Staff Coordinators -->
+  <g transform="translate(808,118)">
+    <!-- Coordinator 1 (left) -->
+    <rect x="24" y="114" width="16" height="66" rx="7" fill="#181726"/>
+    <rect x="46" y="114" width="16" height="66" rx="7" fill="#181726"/>
+    <path d="M18 52 C18 38 30 30 44 30 C58 30 70 38 70 54 L72 118 L16 118 Z" fill="#C2A5F9"/>
+    <circle cx="44" cy="16" r="14" fill="#E8AE8C"/>
+    <path d="M30 14 C31 4 40 0 49 2 C57 4 60 11 58 18 C51 12 40 11 30 14 Z" fill="#201F31"/>
+    <!-- Holding lime academic binder -->
+    <rect x="52" y="68" width="28" height="20" rx="4" transform="rotate(-10 52 68)" fill="#DAF17C"/>
+    <path d="M22 54 L46 76 L62 74" stroke="#A688E6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <!-- Coordinator 2 (right) -->
+    <rect x="130" y="116" width="16" height="64" rx="7" fill="#2E2C45"/>
+    <rect x="152" y="116" width="16" height="64" rx="7" fill="#2E2C45"/>
+    <path d="M124 54 C124 40 136 32 150 32 C164 32 176 42 176 56 L178 120 L122 120 Z" fill="#F8F8F8"/>
+    <path d="M142 33 L150 52 L158 33 Z" fill="#9A78E8"/>
+    <circle cx="150" cy="18" r="14" fill="#F2C6A7"/>
+    <path d="M135 18 C135 4 146 0 158 2 C168 4 170 16 167 28 C160 20 146 18 135 18 Z" fill="#201F31"/>
+    <!-- Tablet -->
+    <rect x="102" y="64" width="26" height="19" rx="3" transform="rotate(8 102 64)" fill="#201F31"/>
+    <rect x="105" y="67" width="20" height="13" rx="2" transform="rotate(8 102 64)" fill="#DFDDF3"/>
+    <path d="M170 56 L148 76 L124 72" stroke="#E5E4F0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <rect x="0" y="0" width="540" height="320" fill="#201F31" fill-opacity="0.55"/>
+</svg>

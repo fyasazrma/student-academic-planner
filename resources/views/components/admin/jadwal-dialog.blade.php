@@ -10,13 +10,13 @@
 
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-agenda-tugas">Konfirmasi jadwal</p>
+                    <p class="text-xs font-semibold text-link">Konfirmasi jadwal</p>
                     <h3 id="dialog-konfirmasi-jadwal-judul" data-jadwal-dialog-judul class="mt-1 text-lg font-bold text-text">Konfirmasi aksi</h3>
                 </div>
                 <button
                     type="button"
                     data-jadwal-dialog-close
-                    class="rounded-lg border border-border p-1.5 text-muted transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                    class="rounded-control border border-border p-1.5 text-muted transition hover:bg-soft hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     aria-label="Tutup dialog konfirmasi"
                 >
                     <x-icon name="close" class="h-4 w-4" />
@@ -26,7 +26,7 @@
             <p data-jadwal-dialog-pesan class="mt-3 text-sm leading-6 text-muted">
                 Konfirmasi aksi pada jadwal terpilih.
             </p>
-            <p data-jadwal-dialog-label class="mt-3 rounded-xl bg-soft px-3 py-2 text-xs font-semibold text-text">
+            <p data-jadwal-dialog-label class="mt-3 rounded-control bg-soft px-3 py-2 text-xs font-semibold text-text">
                 Jadwal terpilih
             </p>
 
@@ -34,7 +34,7 @@
                 <button
                     type="button"
                     data-jadwal-dialog-close
-                    class="rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                    class="rounded-control border border-border bg-card px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                     Batal
                 </button>

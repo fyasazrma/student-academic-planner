@@ -5,14 +5,14 @@
         description="Notifikasi akademik milik Anda. Tandai pesan yang sudah dibaca agar daftar tetap ringkas."
     >
         <x-slot:actions>
-            <span class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text">
+            <span class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text">
                 <x-icon name="bell" class="h-4 w-4 text-agenda-tugas" />
                 {{ $unreadCount }} belum dibaca
             </span>
             @if ($unreadCount > 0)
                 <form method="POST" action="{{ route('mahasiswa.notifikasi.baca-semua') }}">
                     @csrf
-                    <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-sidebar px-4 py-2.5 text-xs font-bold text-white transition hover:bg-sidebar-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas focus-visible:ring-offset-2">
+                    <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-sidebar px-4 py-2.5 text-xs font-bold text-white transition hover:bg-sidebar-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:bg-primary dark:text-primary-text dark:hover:bg-primary-hover">
                         <x-icon name="check" class="h-4 w-4" />
                         Tandai semua dibaca
                     </button>
@@ -22,7 +22,7 @@
     </x-page-header>
 
     @if (session('status'))
-        <div role="status" class="mt-5 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">
+        <div role="status" class="mt-5 rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">
             {{ session('status') }}
         </div>
     @endif
@@ -32,8 +32,8 @@
             <a
                 href="{{ route('mahasiswa.notifikasi', ['status' => $key]) }}"
                 @class([
-                    'inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas',
-                    'border-sidebar bg-sidebar text-white' => $activeStatus === $key,
+                    'inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                    'border-sidebar bg-sidebar text-white dark:border-primary dark:bg-primary dark:text-primary-text' => $activeStatus === $key,
                     'border-border bg-card text-text hover:bg-soft' => $activeStatus !== $key,
                 ])
                 @if ($activeStatus === $key) aria-current="true" @endif
@@ -63,7 +63,7 @@
                                 @if ($link !== null)
                                     <a
                                         href="{{ $link }}"
-                                        class="text-sm font-bold text-text transition hover:text-agenda-tugas hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                        class="text-sm font-bold text-text transition hover:text-agenda-tugas hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                     >{{ $notification->judul }}</a>
                                 @else
                                     <h3 class="text-sm font-bold text-text">{{ $notification->judul }}</h3>
@@ -88,7 +88,7 @@
                                 <input type="hidden" name="status" value="{{ $activeStatus }}">
                                 <button
                                     type="submit"
-                                    class="rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                    class="rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >Tandai dibaca</button>
                             </form>
                         @endif

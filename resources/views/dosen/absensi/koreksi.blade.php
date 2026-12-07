@@ -35,7 +35,7 @@
                 <legend class="text-xs font-bold text-text">Status baru <span class="text-danger">*</span></legend>
                 <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                     @foreach ($statusOptions as $opsi)
-                        <label class="cursor-pointer rounded-xl border border-border bg-soft px-3 py-3 text-center text-xs font-semibold text-text transition hover:bg-white">
+                        <label class="cursor-pointer rounded-control border border-border bg-soft px-3 py-3 text-center text-xs font-semibold text-text transition hover:bg-card">
                             <input
                                 type="radio"
                                 name="status"

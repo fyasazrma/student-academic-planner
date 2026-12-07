@@ -13,13 +13,13 @@
         @endif
 
         @if (session('error'))
-            <div role="alert" class="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">
+            <div role="alert" class="rounded-control border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">
                 {{ session('error') }}
             </div>
         @endif
 
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Ringkasan sesi absensi">
-            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">Ringkasan</p>
+            <p class="text-xs font-semibold text-link">Ringkasan</p>
             <p class="mt-2 text-sm text-muted">
                 <span class="font-bold text-text">{{ $kelas->count() }}</span> kelas yang Anda ampu.
                 <span class="font-bold text-text">{{ $kelas->sum('sesi_dibuka') }}</span> sesi dibuka,
@@ -37,7 +37,7 @@
             <section aria-label="Daftar kelas (tabel)" class="hidden overflow-hidden rounded-card bg-card shadow-card md:block">
                 <div class="overflow-x-auto">
                     <table class="w-full border-collapse text-left text-sm">
-                        <thead class="bg-soft text-[11px] font-bold uppercase tracking-wide text-muted">
+                        <thead class="bg-soft text-xs font-semibold text-muted">
                             <tr>
                                 <th scope="col" class="px-4 py-3">Mata kuliah</th>
                                 <th scope="col" class="px-4 py-3">Periode</th>
@@ -64,7 +64,7 @@
                                     <td class="px-4 py-3">
                                         <div class="flex justify-end gap-2">
                                             <a href="{{ $item['url'] }}" class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Kelola sesi</a>
-                                            <a href="{{ $item['rekap_url'] }}" class="rounded-lg border border-border bg-soft px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Rekap</a>
+                                            <a href="{{ $item['rekap_url'] }}" class="rounded-control border border-border bg-soft px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Rekap</a>
                                         </div>
                                     </td>
                                 </tr>
@@ -89,8 +89,8 @@
                         </div>
                         <p class="mt-3 text-[11px] text-muted">{{ $item['total_sesi'] }} sesi · {{ $item['sesi_ditutup'] }} ditutup</p>
                         <div class="mt-4 grid grid-cols-2 gap-2">
-                            <a href="{{ $item['url'] }}" class="rounded-xl border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Kelola sesi</a>
-                            <a href="{{ $item['rekap_url'] }}" class="rounded-xl border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Rekap</a>
+                            <a href="{{ $item['url'] }}" class="rounded-control border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Kelola sesi</a>
+                            <a href="{{ $item['rekap_url'] }}" class="rounded-control border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Rekap</a>
                         </div>
                     </article>
                 @endforeach

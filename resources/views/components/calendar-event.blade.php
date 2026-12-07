@@ -30,7 +30,7 @@
 <button
     type="button"
     data-agenda-trigger="{{ $event['id'] }}"
-    class="flex w-full items-center gap-1.5 rounded-full bg-soft px-2 py-1 text-left text-[10px] font-semibold leading-tight text-text transition hover:bg-card hover:shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-[11px]"
+    class="flex w-full items-center gap-1.5 rounded-full bg-soft px-2 py-1 text-left text-xs font-semibold leading-tight text-text transition hover:bg-card hover:shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     title="{{ $event['label'] }}: {{ $event['judul'] }} ({{ $event['tanggal_label'] }})"
 >
     @if (($event['kind'] ?? 'point') === 'recurring')

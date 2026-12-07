@@ -8,6 +8,61 @@ const onReady = (callback) => {
 };
 
 onReady(() => {
+    const themeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const syncThemeButtons = (theme) => {
+        const isDark = theme === 'dark';
+
+        document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+            const sunIcon = button.querySelector('[data-theme-icon="sun"]');
+            const moonIcon = button.querySelector('[data-theme-icon="moon"]');
+
+            button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            button.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+            button.setAttribute('title', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+
+            sunIcon?.classList.toggle('hidden', ! isDark);
+            moonIcon?.classList.toggle('hidden', isDark);
+        });
+    };
+
+    const applyTheme = (theme, persist = false) => {
+        const normalized = theme === 'dark' ? 'dark' : 'light';
+
+        document.documentElement.dataset.theme = normalized;
+        syncThemeButtons(normalized);
+
+        if (persist) {
+            try {
+                localStorage.setItem('sap_theme', normalized);
+            } catch (e) {
+                // Abaikan bila penyimpanan lokal tidak tersedia.
+            }
+        }
+    };
+
+    syncThemeButtons(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark', true);
+        });
+    });
+
+    themeMediaQuery.addEventListener?.('change', (event) => {
+        try {
+            const saved = localStorage.getItem('sap_theme');
+            if (saved === 'light' || saved === 'dark') {
+                return;
+            }
+        } catch (e) {
+            return;
+        }
+
+        applyTheme(event.matches ? 'dark' : 'light', false);
+    });
+
     document.querySelectorAll('[data-password-toggle]').forEach((button) => {
         const input = document.getElementById(button.dataset.passwordToggle);
 
@@ -170,10 +225,14 @@ onReady(() => {
     }
 
     const detailFields = {
+        accent: document.getElementById('agenda-detail-accent'),
+        badgeMonth: document.getElementById('agenda-detail-badge-month'),
+        badgeDay: document.getElementById('agenda-detail-badge-day'),
         label: document.getElementById('agenda-detail-label'),
         title: document.getElementById('agenda-detail-title'),
         course: document.getElementById('agenda-detail-course'),
         date: document.getElementById('agenda-detail-date'),
+        timeWrap: document.getElementById('agenda-detail-time-wrap'),
         time: document.getElementById('agenda-detail-time'),
         startLabel: document.getElementById('agenda-detail-start-label'),
         start: document.getElementById('agenda-detail-start'),
@@ -185,6 +244,65 @@ onReady(() => {
         description: document.getElementById('agenda-detail-description'),
     };
 
+    const agendaAccentClasses = {
+        tugas: 'bg-agenda-tugas',
+        deadline: 'bg-agenda-terlambat',
+        ujian: 'bg-agenda-ujian',
+        uts: 'bg-agenda-uts',
+        uas: 'bg-agenda-uas',
+        kuliah: 'bg-agenda-kuliah',
+        akademik: 'bg-agenda-akademik',
+        pengumuman: 'bg-agenda-pengumuman',
+        materi: 'bg-agenda-materi',
+    };
+
+    const isMeaningfulValue = (value) => {
+        if (typeof value !== 'string') {
+            return false;
+        }
+        const trimmed = value.trim();
+
+        return trimmed !== '' && trimmed !== '-' && trimmed.toLowerCase() !== 'tidak tersedia';
+    };
+
+    const parseBadgeDate = (event) => {
+        const candidates = [event.tanggal_label, event.awal_label, event.akhir_label];
+        for (const text of candidates) {
+            if (typeof text !== 'string') {
+                continue;
+            }
+            const match = text.match(/(\d{1,2})\s+([A-Za-z]{3,})/);
+            if (match) {
+                return {
+                    day: match[1].padStart(2, '0'),
+                    month: match[2].slice(0, 3).toUpperCase(),
+                };
+            }
+        }
+
+        if (event.kind === 'recurring' && typeof event.tanggal_label === 'string') {
+            const dayWord = event.tanggal_label.replace(/^Setiap\s+/i, '').trim();
+            return {
+                day: dayWord.slice(0, 3).toUpperCase() || 'RUT',
+                month: 'RUTIN',
+            };
+        }
+
+        return { day: '--', month: 'AGD' };
+    };
+
+    const setDetailRow = (key, element, value) => {
+        const row = detailDialog?.querySelector(`[data-detail-row="${key}"]`);
+        const hasValue = isMeaningfulValue(value);
+
+        if (element) {
+            element.textContent = hasValue ? value : 'Tidak tersedia';
+        }
+        if (row) {
+            row.classList.toggle('hidden', ! hasValue);
+        }
+    };
+
     const openDetail = (id) => {
         const event = agendaEvents[id];
 
@@ -192,19 +310,52 @@ onReady(() => {
             return;
         }
 
-        detailFields.label.textContent = event.label || 'Agenda';
-        detailFields.title.textContent = event.judul || 'Detail agenda';
-        detailFields.course.textContent = event.mata_kuliah || 'Tidak tersedia';
-        detailFields.date.textContent = event.tanggal_label || 'Tidak tersedia';
-        detailFields.time.textContent = event.waktu_label || 'Tidak tersedia';
-        detailFields.startLabel.textContent = event.awal_label_name || 'Tanggal mulai';
-        detailFields.start.textContent = event.awal_label || 'Tidak tersedia';
-        detailFields.endLabel.textContent = event.akhir_label_name || 'Tanggal selesai';
-        detailFields.end.textContent = event.akhir_label || 'Tidak tersedia';
-        detailFields.published.textContent = event.publikasi_label || 'Tidak tersedia';
-        detailFields.location.textContent = event.lokasi || 'Tidak tersedia';
-        detailFields.status.textContent = event.status_label || 'Tidak tersedia';
-        detailFields.description.textContent = event.deskripsi || 'Tidak tersedia';
+        if (detailFields.accent) {
+            Object.values(agendaAccentClasses).forEach((cls) => detailFields.accent.classList.remove(cls));
+            detailFields.accent.classList.add(agendaAccentClasses[event.jenis] || 'bg-agenda-tugas');
+        }
+
+        const badgeDate = parseBadgeDate(event);
+        if (detailFields.badgeMonth) {
+            detailFields.badgeMonth.textContent = badgeDate.month;
+        }
+        if (detailFields.badgeDay) {
+            detailFields.badgeDay.textContent = badgeDate.day;
+        }
+
+        if (detailFields.label) {
+            detailFields.label.textContent = event.label || 'Agenda';
+        }
+        if (detailFields.title) {
+            detailFields.title.textContent = event.judul || 'Detail agenda';
+        }
+
+        const hasTime = isMeaningfulValue(event.waktu_label);
+        if (detailFields.time) {
+            detailFields.time.textContent = hasTime ? event.waktu_label : '';
+        }
+        detailFields.timeWrap?.classList.toggle('hidden', ! hasTime);
+
+        setDetailRow('course', detailFields.course, event.mata_kuliah);
+        setDetailRow('date', detailFields.date, event.tanggal_label);
+
+        if (detailFields.startLabel) {
+            detailFields.startLabel.textContent = event.awal_label_name || 'Tanggal mulai';
+        }
+        if (detailFields.endLabel) {
+            detailFields.endLabel.textContent = event.akhir_label_name || 'Tanggal selesai';
+        }
+
+        const showStartEnd = event.kind === 'range'
+            || (isMeaningfulValue(event.awal_label) && event.awal_label !== event.tanggal_label)
+            || (isMeaningfulValue(event.akhir_label) && event.akhir_label !== event.awal_label && event.akhir_label !== event.tanggal_label);
+
+        setDetailRow('start', detailFields.start, showStartEnd ? event.awal_label : null);
+        setDetailRow('end', detailFields.end, showStartEnd ? event.akhir_label : null);
+        setDetailRow('published', detailFields.published, event.publikasi_label);
+        setDetailRow('location', detailFields.location, event.lokasi);
+        setDetailRow('status', detailFields.status, event.status_label);
+        setDetailRow('description', detailFields.description, event.deskripsi);
 
         if (typeof detailDialog.showModal === 'function') {
             detailDialog.showModal();
@@ -212,6 +363,106 @@ onReady(() => {
             detailDialog.setAttribute('open', '');
         }
     };
+
+    const dayDialog = document.getElementById('agenda-day-dialog');
+    const dayTitle = document.getElementById('agenda-day-title');
+    const dayCount = document.getElementById('agenda-day-count');
+    const dayItems = document.getElementById('agenda-day-items');
+
+    const closeDayDialog = () => {
+        if (typeof dayDialog?.close === 'function') {
+            dayDialog.close();
+        } else {
+            dayDialog?.removeAttribute('open');
+        }
+    };
+
+    const openDayDialog = (dateLabel, ids) => {
+        if (! dayDialog || ! dayItems) {
+            return;
+        }
+
+        const matched = ids
+            .map((id) => agendaEvents[id])
+            .filter(Boolean);
+
+        if (dayTitle) {
+            dayTitle.textContent = dateLabel || 'Agenda tanggal terpilih';
+        }
+        if (dayCount) {
+            dayCount.textContent = `${matched.length} agenda terjadwal`;
+        }
+
+        dayItems.replaceChildren();
+
+        matched.forEach((event) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'flex w-full items-center gap-3 rounded-control border border-border/70 bg-soft/65 p-3 text-left transition hover:border-border hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/10';
+
+            const dot = document.createElement('span');
+            dot.className = `size-2.5 shrink-0 rounded-full ${agendaAccentClasses[event.jenis] || 'bg-agenda-tugas'}`;
+            dot.setAttribute('aria-hidden', 'true');
+
+            const body = document.createElement('span');
+            body.className = 'min-w-0 flex-1';
+
+            const meta = document.createElement('span');
+            meta.className = 'block text-[11px] font-medium text-muted';
+            const metaParts = [event.label || 'Agenda'];
+            if (isMeaningfulValue(event.waktu_label)) {
+                metaParts.push(event.waktu_label);
+            }
+            meta.textContent = metaParts.join(' · ');
+
+            const title = document.createElement('span');
+            title.className = 'mt-0.5 block truncate text-sm font-semibold text-text';
+            title.textContent = event.judul || 'Agenda';
+
+            body.appendChild(meta);
+            body.appendChild(title);
+
+            if (isMeaningfulValue(event.mata_kuliah) && event.mata_kuliah !== event.judul) {
+                const course = document.createElement('span');
+                course.className = 'mt-0.5 block truncate text-xs text-muted';
+                course.textContent = event.mata_kuliah;
+                body.appendChild(course);
+            }
+
+            button.appendChild(dot);
+            button.appendChild(body);
+            button.addEventListener('click', () => {
+                closeDayDialog();
+                openDetail(event.id);
+            });
+
+            dayItems.appendChild(button);
+        });
+
+        if (typeof dayDialog.showModal === 'function') {
+            dayDialog.showModal();
+        } else {
+            dayDialog.setAttribute('open', '');
+        }
+    };
+
+    document.querySelectorAll('[data-agenda-day-trigger]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const rawIds = trigger.dataset.agendaDayIds || '';
+            const ids = rawIds.split(',').map((id) => id.trim()).filter(Boolean);
+            openDayDialog(trigger.dataset.agendaDayLabel || '', ids);
+        });
+    });
+
+    dayDialog?.querySelectorAll('[data-agenda-day-close]').forEach((button) => {
+        button.addEventListener('click', closeDayDialog);
+    });
+
+    dayDialog?.addEventListener('click', (event) => {
+        if (event.target === dayDialog) {
+            closeDayDialog();
+        }
+    });
 
     document.querySelectorAll('[data-agenda-trigger]').forEach((trigger) => {
         trigger.addEventListener('click', () => openDetail(trigger.dataset.agendaTrigger));
@@ -237,6 +488,24 @@ onReady(() => {
         if (event.target === detailDialog) {
             detailDialog.close();
         }
+    });
+
+    document.querySelectorAll('[data-calendar-filter-toggle]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const targetId = button.dataset.calendarFilterToggle;
+            const panel = targetId ? document.getElementById(targetId) : null;
+
+            if (! panel) {
+                return;
+            }
+
+            const willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', ! willOpen);
+
+            document.querySelectorAll(`[data-calendar-filter-toggle="${targetId}"]`).forEach((toggle) => {
+                toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+        });
     });
 
     const gabungDialog = document.getElementById('dialog-gabung');
@@ -633,6 +902,156 @@ onReady(() => {
 
         setDrawer(false);
     });
+
+    const confirmDialog = document.getElementById('dialog-konfirmasi-aksi');
+
+    if (confirmDialog && ! confirmDialog.dataset.confirmBound) {
+        confirmDialog.dataset.confirmBound = 'true';
+
+        const confirmTitle = confirmDialog.querySelector('[data-confirm-dialog-title]');
+        const confirmMessage = confirmDialog.querySelector('[data-confirm-dialog-message]');
+        const confirmTarget = confirmDialog.querySelector('[data-confirm-dialog-target]');
+        const confirmCancel = confirmDialog.querySelector('[data-confirm-dialog-cancel]');
+        const confirmSubmit = confirmDialog.querySelector('[data-confirm-dialog-submit]');
+
+        let pendingConfirmForm = null;
+        let pendingConfirmSubmitter = null;
+        let lastConfirmTrigger = null;
+        let isConfirmSubmitting = false;
+
+        const isValidSubmitter = (form, element) => {
+            if (! element || ! element.isConnected || element.disabled) {
+                return false;
+            }
+
+            if (element instanceof HTMLButtonElement) {
+                return element.form === form && element.type === 'submit';
+            }
+
+            if (element instanceof HTMLInputElement) {
+                return element.form === form && (element.type === 'submit' || element.type === 'image');
+            }
+
+            return false;
+        };
+
+        const closeConfirmDialog = () => {
+            pendingConfirmForm = null;
+            pendingConfirmSubmitter = null;
+            isConfirmSubmitting = false;
+
+            if (confirmSubmit) {
+                confirmSubmit.disabled = false;
+                confirmSubmit.removeAttribute('aria-busy');
+            }
+
+            if (typeof confirmDialog.close === 'function' && confirmDialog.open) {
+                confirmDialog.close();
+            } else {
+                confirmDialog.removeAttribute('open');
+            }
+
+            if (lastConfirmTrigger && typeof lastConfirmTrigger.focus === 'function') {
+                lastConfirmTrigger.focus();
+            }
+            lastConfirmTrigger = null;
+        };
+
+        document.addEventListener('submit', (event) => {
+            const form = event.target;
+
+            if (! (form instanceof HTMLFormElement) || ! form.hasAttribute('data-confirm-dialog')) {
+                return;
+            }
+
+            if (form.dataset.confirmAccepted === 'true') {
+                delete form.dataset.confirmAccepted;
+                return;
+            }
+
+            event.preventDefault();
+
+            pendingConfirmForm = form;
+            pendingConfirmSubmitter = event.submitter instanceof HTMLElement ? event.submitter : null;
+            lastConfirmTrigger = pendingConfirmSubmitter
+                ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+            isConfirmSubmitting = false;
+
+            if (confirmTitle) {
+                confirmTitle.textContent = form.dataset.confirmTitle || 'Konfirmasi tindakan?';
+            }
+            if (confirmMessage) {
+                confirmMessage.textContent = form.dataset.confirmMessage || 'Pastikan Anda yakin sebelum melanjutkan tindakan ini.';
+            }
+            if (confirmTarget) {
+                const targetText = (form.dataset.confirmTarget || '').trim();
+                confirmTarget.textContent = targetText;
+                confirmTarget.classList.toggle('hidden', targetText === '');
+            }
+            if (confirmSubmit) {
+                confirmSubmit.textContent = form.dataset.confirmSubmit || 'Hapus';
+                confirmSubmit.disabled = false;
+                confirmSubmit.removeAttribute('aria-busy');
+            }
+
+            if (typeof confirmDialog.showModal === 'function') {
+                if (! confirmDialog.open) {
+                    confirmDialog.showModal();
+                }
+            } else {
+                confirmDialog.setAttribute('open', '');
+            }
+
+            confirmCancel?.focus();
+        });
+
+        confirmCancel?.addEventListener('click', closeConfirmDialog);
+
+        confirmDialog.querySelectorAll('[data-confirm-dialog-close]').forEach((button) => {
+            button.addEventListener('click', closeConfirmDialog);
+        });
+
+        confirmDialog.addEventListener('cancel', () => {
+            pendingConfirmForm = null;
+            pendingConfirmSubmitter = null;
+            isConfirmSubmitting = false;
+            if (lastConfirmTrigger && typeof lastConfirmTrigger.focus === 'function') {
+                queueMicrotask(() => lastConfirmTrigger?.focus());
+            }
+        });
+
+        confirmSubmit?.addEventListener('click', () => {
+            if (! pendingConfirmForm || isConfirmSubmitting) {
+                return;
+            }
+
+            isConfirmSubmitting = true;
+            confirmSubmit.disabled = true;
+            confirmSubmit.setAttribute('aria-busy', 'true');
+
+            const formToSubmit = pendingConfirmForm;
+            const submitterToUse = pendingConfirmSubmitter;
+            pendingConfirmForm = null;
+            pendingConfirmSubmitter = null;
+            formToSubmit.dataset.confirmAccepted = 'true';
+
+            if (typeof confirmDialog.close === 'function' && confirmDialog.open) {
+                confirmDialog.close();
+            } else {
+                confirmDialog.removeAttribute('open');
+            }
+
+            if (typeof formToSubmit.requestSubmit === 'function') {
+                if (isValidSubmitter(formToSubmit, submitterToUse)) {
+                    formToSubmit.requestSubmit(submitterToUse);
+                } else {
+                    formToSubmit.requestSubmit();
+                }
+            } else {
+                formToSubmit.submit();
+            }
+        });
+    }
 });
 
 /**

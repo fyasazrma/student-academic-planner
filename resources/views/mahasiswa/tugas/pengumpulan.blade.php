@@ -11,7 +11,7 @@
         <x-slot:actions>
             <a
                 href="{{ route('mahasiswa.tugas') }}"
-                class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
                 <x-icon name="chevron-left" class="h-4 w-4" />
                 Kembali ke daftar tugas
@@ -41,7 +41,7 @@
                         <p class="mt-1 text-sm text-muted">
                             {{ $namaMataKuliah }}
                             @if ($kelas?->kode_kelas)
-                                · Kelas {{ $kelas->kode_kelas }}
+                               · Kelas {{ $kelas->kode_kelas }}
                             @endif
                         </p>
                     </div>
@@ -119,7 +119,7 @@
                         <div class="mt-5 border-t border-border pt-4">
                             <a
                                 href="{{ $unduh_url }}"
-                                class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
                                 <x-icon name="file" class="h-4 w-4 text-agenda-tugas" />
                                 Unduh lampiran saya
@@ -200,7 +200,7 @@
                             </button>
                             <a
                                 href="{{ route('mahasiswa.tugas') }}"
-                                class="text-xs font-semibold text-muted transition hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                class="text-xs font-semibold text-muted transition hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
                                 Batal
                             </a>

@@ -135,9 +135,9 @@
                     Menampilkan {{ $ujian->firstItem() }}–{{ $ujian->lastItem() }} dari {{ $ujian->total() }} jadwal ujian
                 </p>
 
-                <div class="mt-3 hidden overflow-x-auto rounded-xl border border-border md:block">
+                <div class="mt-3 hidden overflow-x-auto rounded-control border border-border/80 md:block">
                     <table class="w-full min-w-[900px] border-collapse text-left text-sm">
-                        <thead class="bg-soft text-[11px] font-bold uppercase tracking-wide text-muted">
+                        <thead class="bg-soft text-xs font-semibold text-muted">
                             <tr>
                                 <th scope="col" class="px-4 py-3">Jenis</th>
                                 <th scope="col" class="px-4 py-3">Judul pengumuman</th>

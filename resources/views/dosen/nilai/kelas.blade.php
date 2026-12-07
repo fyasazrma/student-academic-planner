@@ -59,7 +59,7 @@
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div class="min-w-0">
                     <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">Komponen nilai</p>
-                    <h3 class="mt-2 text-lg font-bold text-text">Penggunaan tugas</h3>
+                    <h2 class="mt-2 text-lg font-bold text-text">Penggunaan tugas</h2>
                     <p class="mt-2 max-w-2xl text-xs leading-5 text-muted">
                         UTS bobot 35%, UAS bobot 55%. Jika tugas digunakan, tugas bobot 10% dan diambil sebagai rata-rata
                         pengumpulan yang sudah dinilai. Jika tidak, UTS/UAS dinormalisasi dengan rasio 35/90 dan 55/90.
@@ -145,7 +145,7 @@
                                 <tr class="align-middle transition hover:bg-soft/60">
                                     <td class="px-4 py-3">
                                         <p class="font-semibold text-text">{{ $item['nama'] }}</p>
-                                        <p class="mt-1 text-xs text-muted">NIM {{ $item['nim'] }}</p>
+                                        <p class="mt-1 text-xs tabular-nums text-muted">NIM {{ $item['nim'] }}</p>
                                         @if ($item['arsip'])
                                             <x-status-badge :label="$item['status_peserta']" tone="peringatan" />
                                         @endif
@@ -200,9 +200,9 @@
                                             <button type="submit" class="rounded-lg border border-border bg-soft px-2 py-1.5 text-[11px] font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Simpan</button>
                                         </form>
                                     </td>
-                                    <td class="px-4 py-3 text-xs font-semibold text-text">{{ $item['tugas_label'] }}</td>
-                                    <td class="px-4 py-3 text-sm font-bold text-text">{{ $item['akhir_label'] }}</td>
-                                    <td class="px-4 py-3 text-xs text-text">
+                                    <td class="px-4 py-3 text-xs font-semibold tabular-nums text-text">{{ $item['tugas_label'] }}</td>
+                                    <td class="px-4 py-3 text-sm font-bold tabular-nums text-text">{{ $item['akhir_label'] }}</td>
+                                    <td class="px-4 py-3 text-xs tabular-nums text-text">
                                         {{ $item['huruf'] ?? '-' }}
                                         @if ($item['bobot_mutu_label'] !== '-')
                                             <span class="text-muted">({{ $item['bobot_mutu_label'] }})</span>
@@ -242,7 +242,7 @@
                             <x-status-badge :label="$item['status_label']" :tone="$item['status'] === 'lengkap' ? 'selesai' : 'peringatan'" />
                         </div>
 
-                        <div class="mt-4 grid grid-cols-2 gap-3 text-[11px] text-muted">
+                        <div class="mt-4 grid grid-cols-2 gap-3 text-[11px] tabular-nums text-muted">
                             <p>Tugas: <span class="font-semibold text-text">{{ $item['tugas_label'] }}</span></p>
                             <p>Akhir: <span class="font-semibold text-text">{{ $item['akhir_label'] }}</span></p>
                             <p>Huruf: <span class="font-semibold text-text">{{ $item['huruf'] ?? '-' }}</span></p>
@@ -306,7 +306,7 @@
 
                         <a
                             href="{{ $item['riwayat_url'] }}"
-                            class="mt-4 block rounded-xl border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                            class="mt-4 block rounded-control border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             Lihat riwayat perubahan
                         </a>

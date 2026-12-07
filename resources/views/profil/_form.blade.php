@@ -11,7 +11,7 @@
             description="Perbarui data pribadi yang diizinkan dan ubah password Anda. Role, identitas akademik, dan status akun tidak dapat diubah di sini."
         >
             <x-slot:actions>
-                <a href="{{ route($routePrefix) }}" class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">
+                <a href="{{ route($routePrefix) }}" class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <x-icon name="chevron-left" class="h-4 w-4" />
                     Kembali
                 </a>
@@ -19,10 +19,10 @@
         </x-page-header>
 
         @if (session('status'))
-            <div role="status" class="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
+            <div role="status" class="rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
         @endif
         @if (session('error'))
-            <div role="alert" class="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">{{ session('error') }}</div>
+            <div role="alert" class="rounded-control border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">{{ session('error') }}</div>
         @endif
 
         <form
@@ -61,7 +61,7 @@
                         maxlength="150"
                         autocomplete="name"
                         @error('name') aria-invalid="true" aria-describedby="profil-name-error" @enderror
-                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/30 @error('name') border-danger focus:border-danger focus:ring-danger/30 @enderror"
+                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15 @error('name') border-danger focus:border-danger focus:ring-danger/30 @enderror"
                     >
                     @error('name')
                         <p id="profil-name-error" role="alert" class="mt-2 text-xs font-semibold text-danger">{{ $message }}</p>
@@ -79,7 +79,7 @@
                         maxlength="255"
                         autocomplete="email"
                         @error('email') aria-invalid="true" aria-describedby="profil-email-error" @enderror
-                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/30 @error('email') border-danger focus:border-danger focus:ring-danger/30 @enderror"
+                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15 @error('email') border-danger focus:border-danger focus:ring-danger/30 @enderror"
                     >
                     @error('email')
                         <p id="profil-email-error" role="alert" class="mt-2 text-xs font-semibold text-danger">{{ $message }}</p>
@@ -95,7 +95,7 @@
                         value="{{ old('no_telepon', $profil['no_telepon']) }}"
                         maxlength="20"
                         @error('no_telepon') aria-invalid="true" aria-describedby="profil-telepon-error" @enderror
-                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/30 @error('no_telepon') border-danger focus:border-danger focus:ring-danger/30 @enderror"
+                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15 @error('no_telepon') border-danger focus:border-danger focus:ring-danger/30 @enderror"
                     >
                     @error('no_telepon')
                         <p id="profil-telepon-error" role="alert" class="mt-2 text-xs font-semibold text-danger">{{ $message }}</p>
@@ -157,7 +157,7 @@
                         required
                         autocomplete="current-password"
                         @error('current_password') aria-invalid="true" aria-describedby="current-password-error" @enderror
-                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/30 @error('current_password') border-danger focus:border-danger focus:ring-danger/30 @enderror"
+                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15 @error('current_password') border-danger focus:border-danger focus:ring-danger/30 @enderror"
                     >
                     @error('current_password')
                         <p id="current-password-error" role="alert" class="mt-2 text-xs font-semibold text-danger">{{ $message }}</p>
@@ -174,7 +174,7 @@
                         minlength="8"
                         autocomplete="new-password"
                         @error('password') aria-invalid="true" aria-describedby="password-baru-error" @enderror
-                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/30 @error('password') border-danger focus:border-danger focus:ring-danger/30 @enderror"
+                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15 @error('password') border-danger focus:border-danger focus:ring-danger/30 @enderror"
                     >
                     @error('password')
                         <p id="password-baru-error" role="alert" class="mt-2 text-xs font-semibold text-danger">{{ $message }}</p>
@@ -190,7 +190,7 @@
                         required
                         minlength="8"
                         autocomplete="new-password"
-                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/30"
+                        class="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15"
                     >
                 </div>
             </div>

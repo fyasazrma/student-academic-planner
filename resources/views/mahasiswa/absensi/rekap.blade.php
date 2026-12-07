@@ -6,7 +6,7 @@
             description="Rekap per mata kuliah yang Anda ikuti. Hanya sesi yang sudah ditutup yang dihitung, dengan persentase hadir / sesi ditutup × 100%."
         >
             <x-slot:actions>
-                <a href="{{ route('mahasiswa.absensi.index') }}" class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">
+                <a href="{{ route('mahasiswa.absensi.index') }}" class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <x-icon name="chevron-left" class="h-4 w-4" />
                     Kembali ke absensi
                 </a>

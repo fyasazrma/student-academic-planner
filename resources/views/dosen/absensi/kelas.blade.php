@@ -89,11 +89,19 @@
                                             @else
                                                 <form method="POST" action="{{ $item['buka_url'] }}">
                                                     @csrf
-                                                    <button type="submit" class="rounded-lg border border-border bg-soft px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Buka</button>
+                                                    <button type="submit" class="rounded-control border border-border bg-soft px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Buka</button>
                                                 </form>
                                             @endif
                                             @if ($item['jumlah_absensi'] === 0)
-                                                <form method="POST" action="{{ route('dosen.absensi.sesi.destroy', [$kelas->getKey(), $item['id']]) }}" onsubmit="return confirm('Hapus sesi ini?');">
+                                                <form
+                                                    method="POST"
+                                                    action="{{ route('dosen.absensi.sesi.destroy', [$kelas->getKey(), $item['id']]) }}"
+                                                    data-confirm-dialog
+                                                    data-confirm-title="Hapus sesi absensi?"
+                                                    data-confirm-message="Sesi absensi yang dihapus tidak dapat dikembalikan."
+                                                    data-confirm-target="Pertemuan ke-{{ $item['pertemuan_ke'] }} · {{ $item['tanggal_label'] }}"
+                                                    data-confirm-submit="Hapus"
+                                                >
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Hapus</button>

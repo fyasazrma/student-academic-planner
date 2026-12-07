@@ -105,11 +105,19 @@
                                     {{ $item->kelas_mata_kuliah_id === null ? 'Seluruh mahasiswa' : ($item->kelasMataKuliah?->mataKuliah?->nama ?? 'Kelas tertentu') }}
                                 </td>
                                 <td class="py-3 pr-4"><x-status-badge :label="$status['label']" :tone="$status['tone']" /></td>
-                                <td class="py-3 pr-4 text-xs text-muted">{{ $item->tanggal_mulai?->translatedFormat('d M Y') }}</td>
+                                <td class="py-3 pr-4 text-xs tabular-nums text-muted">{{ $item->tanggal_mulai?->translatedFormat('d M Y') }}</td>
                                 <td class="py-3 text-right text-xs">
                                     <div class="flex flex-wrap justify-end gap-2">
                                         <a href="{{ route('admin.pengumuman.edit', $item) }}" class="rounded-lg border border-border px-2.5 py-1.5 font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-pengumuman">Ubah</a>
-                                        <form method="POST" action="{{ route('admin.pengumuman.destroy', $item) }}" onsubmit="return confirm('Hapus pengumuman ini?')">
+                                        <form
+                                            method="POST"
+                                            action="{{ route('admin.pengumuman.destroy', $item) }}"
+                                            data-confirm-dialog
+                                            data-confirm-title="Hapus pengumuman?"
+                                            data-confirm-message="Pengumuman yang dihapus akan hilang dari daftar dan tidak dapat dikembalikan."
+                                            data-confirm-target="{{ $item->judul }}"
+                                            data-confirm-submit="Hapus"
+                                        >
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="rounded-lg border border-danger/30 px-2.5 py-1.5 font-semibold text-agenda-terlambat transition hover:bg-danger/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">Hapus</button>

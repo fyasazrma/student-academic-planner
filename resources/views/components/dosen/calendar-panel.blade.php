@@ -25,41 +25,41 @@
 @endphp
 
 <section id="kalender-akademik" class="min-w-0">
-    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mb-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h2 class="text-lg font-bold text-text">Kalender akademik</h2>
-            <p class="mt-1 text-xs text-muted">Agenda institusi, jadwal, tugas, dan ujian pada kelas yang Anda ampu.</p>
+            <p class="mt-0.5 text-xs text-muted">Agenda institusi, jadwal, tugas, dan ujian pada kelas yang Anda ampu.</p>
         </div>
-        <div class="inline-flex w-fit rounded-full bg-soft p-1" role="tablist" aria-label="Mode tampilan agenda">
+        <div class="inline-flex w-fit shrink-0 rounded-full border border-border/80 bg-soft p-0.5 dark:border-white/12" role="tablist" aria-label="Mode tampilan agenda">
             <a
                 href="{{ $tabLink('calendar') }}"
                 role="tab"
                 @class([
-                    'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                    'bg-sidebar text-white' => $tab === 'calendar',
+                    'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                    'bg-sidebar text-white shadow-card dark:bg-primary dark:text-primary-text' => $tab === 'calendar',
                     'text-muted hover:text-text' => $tab !== 'calendar',
                 ])
                 @if ($tab === 'calendar') aria-selected="true" @endif
             >
-                <x-icon name="calendar" class="h-4 w-4" /> Kalender
+                <x-icon name="calendar" class="size-3.5" /> Kalender
             </a>
             <a
                 href="{{ $tabLink('timeline') }}"
                 role="tab"
                 @class([
-                    'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                    'bg-sidebar text-white' => $tab === 'timeline',
+                    'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                    'bg-sidebar text-white shadow-card dark:bg-primary dark:text-primary-text' => $tab === 'timeline',
                     'text-muted hover:text-text' => $tab !== 'timeline',
                 ])
                 @if ($tab === 'timeline') aria-selected="true" @endif
             >
-                <x-icon name="timeline" class="h-4 w-4" /> Timeline
+                <x-icon name="timeline" class="size-3.5" /> Timeline
             </a>
         </div>
     </div>
 
     @if ($tab === 'calendar')
-        <div class="min-h-[520px] rounded-card bg-card p-5 shadow-card">
+        <div class="min-h-[460px] rounded-card bg-card p-4 shadow-card ring-1 ring-border/70 dark:ring-white/10 sm:p-5">
             <x-calendar-toolbar
                 :calendar="$calendar"
                 :current-view="$currentView"
@@ -68,12 +68,15 @@
                 :route-name="$routeName"
             />
 
-            <div class="mt-5">
-                <x-calendar-grid :calendar="$calendar" :today="$today" />
+            <div class="mt-4">
+                <x-calendar-grid :calendar="$calendar" :today="$today" :compact="true" :route-name="$routeName" />
             </div>
 
-            <div class="mt-5 sm:hidden">
-                <p class="mb-3 text-xs font-bold uppercase tracking-wide text-muted">Agenda periode ini</p>
+            <div class="mt-4 sm:hidden">
+                <div class="mb-2.5 flex items-center justify-between">
+                    <p class="text-xs font-semibold text-muted">Agenda periode ini</p>
+                    <span class="rounded-full bg-soft px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-muted">{{ count($calendar['agendaList'] ?? []) }} agenda</span>
+                </div>
                 <x-calendar-list
                     :events="$calendar['agendaList']"
                     empty-description="Tidak ada agenda pada periode ini untuk kelas yang Anda ampu."
@@ -81,13 +84,13 @@
             </div>
         </div>
     @else
-        <div class="min-h-[520px] rounded-card bg-card p-5 shadow-card">
+        <div class="min-h-[520px] rounded-card bg-card p-4 shadow-card ring-1 ring-border/60 sm:p-5">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h3 class="text-sm font-bold text-text">Rentang pengerjaan tugas</h3>
                     <p class="mt-1 text-xs text-muted">{{ $timeline['start_label'] }} – {{ $timeline['end_label'] }}</p>
                 </div>
-                <p class="text-[11px] text-muted"><span class="font-bold text-agenda-tugas">●</span> Publikasi <span class="ml-2 font-bold text-agenda-terlambat">◆</span> Deadline</p>
+                <p class="text-xs text-muted"><span class="font-bold text-link">●</span> Publikasi <span class="ml-2 font-bold text-agenda-terlambat">◆</span> Deadline</p>
             </div>
 
             @if ($timeline['bars'] === [] && $timeline['markers'] === [])
@@ -128,53 +131,59 @@
                                         data-agenda-trigger="{{ $marker['event_id'] }}"
                                         aria-label="Lihat detail {{ $marker['label'] }} {{ $marker['judul'] }}"
                                     ></span>
-                                    <span class="absolute top-5 -translate-x-1/2 whitespace-nowrap text-[9px] font-semibold text-muted" style="left: {{ $marker['posisi'] }}%;">{{ $marker['tanggal_label'] }}</span>
+                                    <span class="absolute top-5 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold text-muted" style="left: {{ $marker['posisi'] }}%;">{{ $marker['tanggal_label'] }}</span>
                                 @endforeach
                             </div>
                             <div class="mt-3 space-y-1.5">
                                 @foreach ($timeline['markers'] as $marker)
-                                    <p class="text-[11px] text-text"><span class="font-bold {{ $markerTones[$marker['jenis']]['text'] ?? $markerTones['ujian']['text'] }}">◆ {{ $marker['label'] }}</span> — {{ $marker['judul'] }} · {{ $marker['mata_kuliah'] }}</p>
+                                    <p class="text-xs text-text"><span class="font-bold {{ $markerTones[$marker['jenis']]['text'] ?? $markerTones['ujian']['text'] }}">◆ {{ $marker['label'] }}</span> — {{ $marker['judul'] }} · {{ $marker['mata_kuliah'] }}</p>
                                 @endforeach
                             </div>
                         </div>
                     @endif
                 </div>
 
-                <div class="mt-5 space-y-2 sm:hidden">
+                <div class="mt-5 space-y-2.5 sm:hidden">
                     @foreach ($timeline['bars'] as $bar)
-                        <article class="rounded-control bg-soft p-3">
+                        <article
+                            class="cursor-pointer rounded-control border border-border/70 bg-soft/75 p-3.5 transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/10"
+                            role="button"
+                            tabindex="0"
+                            data-agenda-trigger="{{ $bar['event_id'] }}"
+                            aria-label="Lihat detail tugas {{ $bar['judul'] }}"
+                        >
                             <p class="text-sm font-bold text-text">{{ $bar['judul'] }}</p>
-                            <p class="mt-0.5 text-[11px] text-muted">{{ $bar['mata_kuliah'] }}</p>
-                            <div class="mt-2 grid grid-cols-2 gap-2 text-[11px]">
+                            <p class="mt-0.5 text-xs text-muted">{{ $bar['mata_kuliah'] }}</p>
+                            <div class="mt-2.5 grid grid-cols-2 gap-2 text-xs">
                                 <div class="rounded-tile bg-card p-2">
-                                    <p class="text-[10px] font-semibold uppercase text-muted">Dipublikasikan</p>
-                                    <p class="mt-0.5 font-semibold text-text">{{ $bar['dipublikasikan_label'] }}</p>
+                                    <p class="text-[11px] font-medium text-muted">Dipublikasikan</p>
+                                    <p class="mt-0.5 font-semibold tabular-nums text-text">{{ $bar['dipublikasikan_label'] }}</p>
                                 </div>
                                 <div class="rounded-tile bg-card p-2">
-                                    <p class="text-[10px] font-semibold uppercase text-muted">Deadline</p>
-                                    <p class="mt-0.5 font-semibold text-text">{{ $bar['deadline_label'] }}</p>
+                                    <p class="text-[11px] font-medium text-muted">Deadline</p>
+                                    <p class="mt-0.5 font-semibold tabular-nums text-text">{{ $bar['deadline_label'] }}</p>
                                 </div>
                             </div>
-                            <p class="mt-2 text-[11px] font-semibold text-agenda-tugas">Status: {{ $bar['status_label'] }}</p>
+                            <p class="mt-2 text-xs font-semibold text-link">Status: {{ $bar['status_label'] }}</p>
                         </article>
                     @endforeach
                     @foreach ($timeline['markers'] as $marker)
                         <article
-                            class="rounded-control bg-soft p-3"
+                            class="cursor-pointer rounded-control border border-border/70 bg-soft/75 p-3.5 transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/10"
                             role="button"
                             tabindex="0"
                             data-agenda-trigger="{{ $marker['event_id'] }}"
                             aria-label="Lihat detail {{ $marker['label'] }} {{ $marker['judul'] }}"
                         >
-                            <p class="text-[10px] font-bold uppercase tracking-wide {{ $markerTones[$marker['jenis']]['text'] ?? $markerTones['ujian']['text'] }}">{{ $marker['label'] }} · {{ $marker['tanggal_label'] }}</p>
+                            <p class="text-xs font-bold {{ $markerTones[$marker['jenis']]['text'] ?? $markerTones['ujian']['text'] }}">{{ $marker['label'] }} · <span class="tabular-nums">{{ $marker['tanggal_label'] }}</span></p>
                             <p class="mt-1 text-sm font-semibold text-text">{{ $marker['judul'] }}</p>
-                            <p class="mt-0.5 text-[11px] text-muted">{{ $marker['mata_kuliah'] }}</p>
+                            <p class="mt-0.5 text-xs text-muted">{{ $marker['mata_kuliah'] }}</p>
                         </article>
                     @endforeach
                 </div>
             @endif
 
-            <p class="mt-5 flex items-start gap-2 rounded-control bg-soft p-3 text-[11px] leading-5 text-muted">
+            <p class="mt-5 flex items-start gap-2 rounded-control bg-soft p-3 text-xs leading-5 text-muted">
                 <x-icon name="info" class="mt-0.5 h-4 w-4 shrink-0 text-agenda-uts" />
                 <span>Schema saat ini menyimpan ujian sebagai <strong class="font-semibold text-text">jenis = ujian</strong>. UTS dan UAS dibedakan dari penanda <strong class="font-semibold text-text">jenis ujian</strong> pada agenda, bukan dari judul. Agenda ujian lama tanpa penanda tetap tampil sebagai “Ujian”.</span>
             </p>
@@ -182,74 +191,4 @@
     @endif
 </section>
 
-@push('modals')
-    <script type="application/json" id="agenda-events-data">@json($calendar['detailEvents'])</script>
-
-    <dialog
-        id="agenda-detail"
-        class="ui-dialog max-w-lg"
-        aria-labelledby="agenda-detail-title"
-    >
-        <div class="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
-            <div class="min-w-0">
-                <p id="agenda-detail-label" class="text-[10px] font-bold uppercase tracking-[0.18em] text-agenda-tugas">Agenda</p>
-                <h3 id="agenda-detail-title" class="mt-1 text-lg font-bold">Detail agenda</h3>
-            </div>
-            <button
-                type="button"
-                data-agenda-close
-                class="rounded-lg border border-border p-1.5 text-muted transition hover:bg-soft hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                aria-label="Tutup detail agenda"
-            >
-                <x-icon name="close" class="h-4 w-4" />
-            </button>
-        </div>
-
-        <dl class="grid gap-3 px-5 py-5 text-sm sm:grid-cols-2">
-            <div class="sm:col-span-2">
-                <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Mata kuliah / konteks</dt>
-                <dd id="agenda-detail-course" class="mt-1 font-semibold text-text"></dd>
-            </div>
-            <div>
-                <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Tanggal agenda</dt>
-                <dd id="agenda-detail-date" class="mt-1 font-medium text-text"></dd>
-            </div>
-            <div>
-                <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Jam</dt>
-                <dd id="agenda-detail-time" class="mt-1 font-medium text-text">Tidak tersedia</dd>
-            </div>
-            <div>
-                <dt id="agenda-detail-start-label" class="text-[11px] font-semibold uppercase tracking-wide text-muted">Tanggal mulai</dt>
-                <dd id="agenda-detail-start" class="mt-1 font-medium text-text">Tidak tersedia</dd>
-            </div>
-            <div>
-                <dt id="agenda-detail-end-label" class="text-[11px] font-semibold uppercase tracking-wide text-muted">Tanggal selesai</dt>
-                <dd id="agenda-detail-end" class="mt-1 font-medium text-text">Tidak tersedia</dd>
-            </div>
-            <div class="sm:col-span-2">
-                <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Dipublikasikan pada</dt>
-                <dd id="agenda-detail-published" class="mt-1 font-medium text-text">Tidak tersedia</dd>
-            </div>
-            <div>
-                <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Lokasi</dt>
-                <dd id="agenda-detail-location" class="mt-1 font-medium text-text">Tidak tersedia</dd>
-            </div>
-            <div>
-                <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Status</dt>
-                <dd id="agenda-detail-status" class="mt-1 font-medium text-text">Tidak tersedia</dd>
-            </div>
-            <div class="sm:col-span-2">
-                <dt class="text-[11px] font-semibold uppercase tracking-wide text-muted">Deskripsi</dt>
-                <dd id="agenda-detail-description" class="mt-1 leading-6 text-text">Tidak tersedia</dd>
-            </div>
-        </dl>
-
-        <div class="flex justify-end border-t border-border bg-soft px-5 py-3">
-            <button
-                type="button"
-                data-agenda-close
-                class="rounded-xl bg-sidebar px-4 py-2 text-xs font-semibold text-white transition hover:bg-sidebar-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >Tutup</button>
-        </div>
-    </dialog>
-@endpush
+<x-calendar-detail-dialog :detail-events="$calendar['detailEvents']" />

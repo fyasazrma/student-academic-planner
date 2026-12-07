@@ -184,19 +184,19 @@
                                     data-materi-detail="{{ json_encode($item, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
                                     data-materi-download="{{ route('dosen.mata-kuliah.materi.download', [$kelas->getKey(), $item['id']]) }}"
                                     data-materi-edit="{{ route('dosen.mata-kuliah.materi.edit', [$kelas->getKey(), $item['id']]) }}"
-                                    class="flex-1 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                    class="flex-1 rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     Detail
                                 </button>
                                 <a
                                     href="{{ route('dosen.mata-kuliah.materi.edit', [$kelas->getKey(), $item['id']]) }}"
-                                    class="flex-1 rounded-xl border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                    class="flex-1 rounded-control border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     Ubah
                                 </a>
                                 <a
                                     href="{{ route('dosen.mata-kuliah.materi.download', [$kelas->getKey(), $item['id']]) }}"
-                                    class="flex-1 rounded-xl border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                    class="flex-1 rounded-control border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     Unduh
                                 </a>
@@ -230,13 +230,13 @@
             <div class="p-5 sm:p-6">
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-agenda-tugas">Detail materi</p>
+                        <p class="text-xs font-semibold text-link">Detail materi</p>
                         <h3 id="dialog-detail-materi-judul" data-materi-field="judul" class="mt-1 text-lg font-bold text-text">Judul materi</h3>
                     </div>
                     <button
                         type="button"
                         data-materi-detail-close
-                        class="rounded-lg border border-border p-1.5 text-muted transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="rounded-control border border-border p-1.5 text-muted transition hover:bg-soft hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         aria-label="Tutup detail materi"
                     >
                         <x-icon name="close" class="h-4 w-4" />
@@ -255,7 +255,7 @@
 
                 <p data-materi-field="deskripsi" class="mt-4 text-sm leading-6 text-text">Tidak ada deskripsi.</p>
 
-                <dl class="mt-5 grid gap-4 rounded-xl border border-border bg-soft p-4 text-xs sm:grid-cols-2">
+                <dl class="mt-5 grid gap-4 rounded-control border border-border bg-soft p-4 text-xs sm:grid-cols-2">
                     <div class="sm:col-span-2">
                         <dt class="font-semibold text-muted">Nama file</dt>
                         <dd data-materi-field="file_name" class="mt-1 break-all font-semibold text-text">-</dd>
@@ -278,14 +278,14 @@
                     <button
                         type="button"
                         data-materi-detail-close
-                        class="rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="rounded-control border border-border bg-card px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         Tutup
                     </button>
                     <a
                         data-materi-action="download"
                         href="{{ route('dosen.mata-kuliah.materi.index', $kelas->getKey()) }}"
-                        class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="inline-flex items-center gap-2 rounded-control border border-border bg-card px-4 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         <x-icon name="file" class="h-4 w-4" />
                         Unduh

@@ -13,7 +13,7 @@
         @endif
 
         @if (session('error'))
-            <div role="alert" class="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">
+            <div role="alert" class="rounded-control border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">
                 {{ session('error') }}
             </div>
         @endif
@@ -21,7 +21,7 @@
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Ringkasan penilaian">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">Ringkasan</p>
+                    <p class="text-xs font-semibold text-link">Ringkasan</p>
                     <p class="mt-2 text-sm text-muted">
                         <span class="font-bold text-text">{{ $kelas->count() }}</span> kelas terdaftar dengan rekap nilai.
                     </p>
@@ -109,7 +109,7 @@
                         </p>
                         <a
                             href="{{ $item['url'] }}"
-                            class="mt-4 block rounded-xl border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                            class="mt-4 block rounded-control border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             Kelola nilai
                         </a>

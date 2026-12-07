@@ -200,7 +200,7 @@
                             @if ($baris['detail_url'])
                                 <a
                                     href="{{ $baris['detail_url'] }}"
-                                    class="block rounded-xl border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                    class="block rounded-control border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     Lihat detail
                                 </a>

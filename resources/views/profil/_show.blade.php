@@ -21,28 +21,50 @@
         </x-page-header>
 
         @if (session('status'))
-            <div role="status" class="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
+            <div role="status" class="rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
         @endif
 
-        <section class="rounded-card bg-card p-5 shadow-card sm:p-6">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-agenda-tugas/15 text-2xl font-bold text-agenda-tugas">
-                    {{ strtoupper(mb_substr($profil['name'], 0, 1)) }}
-                </div>
-                <div class="min-w-0">
-                    <h3 class="truncate text-xl font-bold text-text">{{ $profil['name'] }}</h3>
-                    <p class="mt-1 text-sm text-muted">{{ $profil['email'] }}</p>
-                    <div class="mt-2 flex flex-wrap gap-2">
+        <section class="overflow-hidden rounded-card bg-card shadow-card ring-1 ring-border/60">
+            <div class="border-b border-border/70 bg-soft/60 px-5 py-5 sm:px-6">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-sidebar text-2xl font-bold text-primary ring-4 ring-card">
+                            {{ strtoupper(mb_substr($profil['name'], 0, 1)) }}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Profil akademik</p>
+                            <h2 class="mt-1 truncate text-xl font-bold text-text">{{ $profil['name'] }}</h2>
+                            <p class="mt-1 text-sm text-muted">{{ $profil['email'] }}</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
                         <x-status-badge :label="$peranLabel" tone="tugas" />
                         <x-status-badge label="Akun aktif" tone="selesai" />
                     </div>
                 </div>
             </div>
+            <div class="grid gap-4 px-5 py-4 sm:grid-cols-3 sm:px-6">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">Identitas</p>
+                    <p class="mt-1 text-sm font-semibold text-text">{{ $identitas }}</p>
+                </div>
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">Program studi</p>
+                    <p class="mt-1 text-sm font-medium text-text">{{ $profil['program_studi'] ?? '-' }}</p>
+                </div>
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">Terakhir terdaftar</p>
+                    <p class="mt-1 text-sm font-medium text-text">{{ $profil['created_at'] }}</p>
+                </div>
+            </div>
         </section>
 
-        <section class="rounded-card bg-card p-5 shadow-card sm:p-6">
-            <h3 class="text-base font-bold text-text">Informasi akun</h3>
-            <dl class="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+        <section class="rounded-card bg-card p-5 shadow-card ring-1 ring-border/60 sm:p-6">
+            <div class="border-b border-border/70 pb-4">
+                <h2 class="text-base font-bold text-text">Informasi akun</h2>
+                <p class="mt-1 text-xs text-muted">Data akun yang digunakan untuk masuk dan notifikasi.</p>
+            </div>
+            <dl class="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2">
                 <div>
                     <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Nama lengkap</dt>
                     <dd class="mt-1 text-sm font-semibold text-text">{{ $profil['name'] }}</dd>
@@ -62,9 +84,12 @@
             </dl>
         </section>
 
-        <section class="rounded-card bg-card p-5 shadow-card sm:p-6">
-            <h3 class="text-base font-bold text-text">Informasi akademik</h3>
-            <dl class="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+        <section class="rounded-card bg-card p-5 shadow-card ring-1 ring-border/60 sm:p-6">
+            <div class="border-b border-border/70 pb-4">
+                <h2 class="text-base font-bold text-text">Informasi akademik</h2>
+                <p class="mt-1 text-xs text-muted">Data akademik ini dikelola oleh admin.</p>
+            </div>
+            <dl class="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2">
                 <div>
                     <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Identitas</dt>
                     <dd class="mt-1 text-sm font-semibold text-text">{{ $identitas }}</dd>
@@ -87,7 +112,7 @@
         </section>
 
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6">
-            <h3 class="text-base font-bold text-text">Ringkasan akademik</h3>
+            <h2 class="text-base font-bold text-text">Ringkasan akademik</h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @if ($profil['nim'])
                     <x-stat-card label="Kelas diikuti" :value="$profil['jumlah_kelas_diikuti']" icon="book" tone="tugas" />

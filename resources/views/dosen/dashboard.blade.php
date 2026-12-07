@@ -1,44 +1,50 @@
 <x-app-layout title="Dashboard Dosen" :user="$user" :unread-count="$unreadCount" role="dosen">
-    <div class="space-y-5 ui-stagger">
-        <x-page-header
-            title="Selamat datang, {{ $user->name ?? 'Dosen' }} 👋"
-            eyebrow="Dashboard dosen"
-            :description="'Ringkasan kelas yang Anda ampu. '.$today->translatedFormat('l, d F Y').'.'"
-        >
-            <x-slot:actions>
-                <div class="flex flex-wrap items-center gap-2 text-xs">
-                    <span class="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-xs font-semibold text-text shadow-card">
-                        <x-icon name="calendar" class="size-4 text-agenda-tugas" />
-                        {{ $tahunAkademikAktif?->label() ?? 'Tahun akademik belum ditetapkan' }}
-                    </span>
-                    @if ($user->nidn)
-                        <span class="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-xs font-semibold text-text shadow-card">
-                            <x-icon name="user" class="size-4 text-agenda-tugas" />
-                            NIDN {{ $user->nidn }}
-                        </span>
-                    @endif
-                </div>
-            </x-slot:actions>
-        </x-page-header>
+    @php
+        $heroBadges = array_values(array_filter([
+            [
+                'icon' => 'calendar',
+                'label' => $tahunAkademikAktif?->label() ?? 'Tahun akademik belum ditetapkan',
+            ],
+            $user->nidn
+                ? ['icon' => 'user', 'label' => 'NIDN '.$user->nidn]
+                : null,
+        ]));
+    @endphp
 
-        <section aria-label="Ringkasan kelas" class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="space-y-5 ui-stagger">
+        <x-dashboard-hero
+            role="dosen"
+            :greeting="'Selamat datang, '.($user->name ?? 'Dosen').' 👋'"
+            :subtitle="'Ringkasan kelas yang Anda ampu · '.$today->translatedFormat('l, d F Y')"
+            :badges="$heroBadges"
+            cta-label="Kelola kelas"
+            :cta-href="route('dosen.mata-kuliah.index')"
+            cta-icon="book"
+        />
+
+        <section aria-label="Ringkasan kelas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <x-stat-card
+                variant="anchor"
                 label="Kelas diampu"
                 :value="$stats['kelas_diampu']"
-                :hint="$stats['kelas_diampu'] === 0 ? 'Belum ada kelas dibuat' : 'Total seluruh kelas milik Anda'"
+                :pill="$stats['kelas_diampu'] === 0 ? 'Belum ada kelas' : 'Kelas aktif'"
+                :hint="$stats['kelas_diampu'] === 0 ? 'Buat kelas pertama Anda' : 'Total seluruh kelas milik Anda'"
                 icon="book"
-                tone="kuliah"
             />
             <x-stat-card
                 label="Pendaftaran buka"
                 :value="$stats['pendaftaran_buka']"
-                :hint="$stats['pendaftaran_buka'] === 0 ? 'Tidak ada yang menerima pendaftaran' : 'Kelas siap diikuti mahasiswa'"
+                :pill="$stats['pendaftaran_buka'] === 0 ? 'Tertutup' : 'Terbuka'"
+                :pill-tone="$stats['pendaftaran_buka'] === 0 ? 'netral' : 'kuliah'"
+                :hint="$stats['pendaftaran_buka'] === 0 ? 'Belum menerima peserta' : 'Kelas siap diikuti mahasiswa'"
                 icon="check"
                 tone="kuliah"
             />
             <x-stat-card
                 label="Peserta aktif"
                 :value="$stats['peserta_aktif']"
+                pill="Terdaftar"
+                pill-tone="tugas"
                 hint="Dari seluruh kelas yang diampu"
                 icon="user"
                 tone="tugas"
@@ -46,6 +52,8 @@
             <x-stat-card
                 label="Jadwal kuliah"
                 :value="$stats['jadwal_kuliah']"
+                pill="Mingguan"
+                pill-tone="akademik"
                 hint="Jadwal berulang pada kelas Anda"
                 icon="calendar"
                 tone="akademik"
@@ -86,9 +94,9 @@
                     />
                 </div>
             @else
-                <div class="mt-5 overflow-x-auto rounded-control bg-card shadow-card">
-                    <table class="w-full min-w-[820px] border-collapse text-left text-sm">
-                        <thead class="bg-soft text-[11px] font-bold uppercase tracking-wide text-muted">
+                <div class="mt-5 overflow-x-auto rounded-control border border-border bg-card">
+                    <table class="w-full min-w-205 border-collapse text-left text-sm">
+                        <thead class="bg-soft text-xs font-semibold text-muted">
                             <tr>
                                 <th scope="col" class="px-4 py-3">Mata kuliah</th>
                                 <th scope="col" class="px-4 py-3">Kelas</th>
@@ -103,15 +111,15 @@
                                 <tr class="align-middle transition hover:bg-soft/60">
                                     <td class="px-4 py-3">
                                         <p class="font-bold text-text">{{ $item['nama_mata_kuliah'] }}</p>
-                                        <p class="mt-0.5 text-[11px] text-muted">{{ $item['kode_mata_kuliah'] }}</p>
+                                        <p class="mt-0.5 text-xs text-muted">{{ $item['kode_mata_kuliah'] }}</p>
                                     </td>
                                     <td class="px-4 py-3">
                                         <a
                                             href="{{ route('dosen.mata-kuliah.show', $item['id']) }}"
-                                            class="font-semibold text-agenda-tugas underline-offset-2 transition hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                            class="font-semibold text-link underline-offset-2 transition hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                         >{{ $item['kode_kelas'] }}</a>
                                         @if ($item['nama_kelas'])
-                                            <p class="mt-0.5 text-[11px] text-muted">{{ $item['nama_kelas'] }}</p>
+                                            <p class="mt-0.5 text-xs text-muted">{{ $item['nama_kelas'] }}</p>
                                         @endif
                                     </td>
                                     <td class="px-4 py-3">
@@ -128,7 +136,7 @@
                                             :tone="$item['status_pendaftaran'] === 'buka' ? 'selesai' : 'netral'"
                                         />
                                     </td>
-                                    <td class="px-4 py-3 text-xs font-semibold text-text">{{ $item['jumlah_peserta_aktif'] }}</td>
+                                    <td class="px-4 py-3 text-xs font-semibold tabular-nums text-text">{{ $item['jumlah_peserta_aktif'] }}</td>
                                     <td class="px-4 py-3 text-xs text-muted">{{ $item['jadwal_terdekat_label'] }}</td>
                                 </tr>
                             @endforeach

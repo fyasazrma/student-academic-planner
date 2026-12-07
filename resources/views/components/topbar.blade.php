@@ -30,15 +30,35 @@
 
     <div class="min-w-0 flex-1">
         @unless ($isDashboard)
-            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-muted">
+            <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-2 text-xs text-muted">
                 <span class="shrink-0">Akademik</span>
                 <span aria-hidden="true">/</span>
-                <a href="{{ route($dashboardRoute) }}" class="truncate transition hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">{{ $dashboardLabel }}</a>
+                <a href="{{ route($dashboardRoute) }}" class="shrink-0 transition hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">{{ $dashboardLabel }}</a>
+                @if ($title !== '' && $title !== $dashboardLabel)
+                    <span aria-hidden="true">/</span>
+                    <span class="truncate font-semibold text-text" aria-current="page">{{ $title }}</span>
+                @endif
             </nav>
         @endunless
     </div>
 
     <div class="flex shrink-0 items-center gap-2">
+        <button
+            type="button"
+            data-theme-toggle
+            class="grid size-10 place-items-center rounded-full bg-card text-text shadow-card transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label="Aktifkan mode gelap"
+            aria-pressed="false"
+            title="Ganti tema tampilan"
+        >
+            <span data-theme-icon="moon">
+                <x-icon name="moon" class="size-5" />
+            </span>
+            <span data-theme-icon="sun" class="hidden">
+                <x-icon name="sun" class="size-5" />
+            </span>
+        </button>
+
         <a
             href="{{ route($notifikasiRoute) }}"
             class="relative grid size-10 place-items-center rounded-full bg-card text-text shadow-card transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -61,7 +81,7 @@
                 class="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2 transition hover:bg-card hover:shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:pr-3"
                 aria-label="Buka profil saya"
             >
-                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-tile-lavender text-sm font-bold text-text">
+                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-tile-lavender text-sm font-bold text-tile-lavender-text">
                     {{ strtoupper(mb_substr($user?->name ?? 'M', 0, 1)) }}
                 </span>
                 <span class="hidden min-w-0 sm:block">
@@ -71,7 +91,7 @@
             </a>
         @else
             <div class="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2 sm:pr-3">
-                <div class="grid size-10 shrink-0 place-items-center rounded-full bg-tile-lavender text-sm font-bold text-text">
+                <div class="grid size-10 shrink-0 place-items-center rounded-full bg-tile-lavender text-sm font-bold text-tile-lavender-text">
                     {{ strtoupper(mb_substr($user?->name ?? 'M', 0, 1)) }}
                 </div>
                 <div class="hidden min-w-0 sm:block">

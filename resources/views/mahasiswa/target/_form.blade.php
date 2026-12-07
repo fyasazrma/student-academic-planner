@@ -26,7 +26,7 @@
             maxlength="200"
             required
             value="{{ $nilai('judul') }}"
-            class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition placeholder:text-muted focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+            class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition placeholder:text-muted focus:border-link/40 focus:ring-2 focus:ring-link/15"
             placeholder="Contoh: Menyelesaikan 10 latihan algoritma"
         >
         @error('judul') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
@@ -39,7 +39,7 @@
             name="deskripsi"
             rows="3"
             maxlength="5000"
-            class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition placeholder:text-muted focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+            class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition placeholder:text-muted focus:border-link/40 focus:ring-2 focus:ring-link/15"
             placeholder="Rincian target dan cara mengukur capaian"
         >{{ $nilai('deskripsi') }}</textarea>
         @error('deskripsi') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
@@ -51,7 +51,7 @@
             <select
                 id="mata_kuliah_id"
                 name="mata_kuliah_id"
-                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-link/40 focus:ring-2 focus:ring-link/15"
             >
                 <option value="">Umum / tidak terkait mata kuliah</option>
                 @foreach ($mataKuliah as $item)
@@ -72,7 +72,7 @@
                 maxlength="30"
                 required
                 value="{{ $nilai('satuan') }}"
-                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-link/40 focus:ring-2 focus:ring-link/15"
                 placeholder="jam, materi, latihan, atau poin"
             >
             @error('satuan') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
@@ -91,7 +91,7 @@
                 step="0.01"
                 required
                 value="{{ $nilai('target_nilai') }}"
-                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-link/40 focus:ring-2 focus:ring-link/15"
                 placeholder="10"
             >
             @error('target_nilai') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
@@ -107,7 +107,7 @@
                 max="9999999999"
                 step="0.01"
                 value="{{ $nilai('capaian', 0) }}"
-                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-link/40 focus:ring-2 focus:ring-link/15"
             >
             @error('capaian') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
         </div>
@@ -122,7 +122,7 @@
                 type="date"
                 required
                 value="{{ $tanggal('tanggal_mulai') }}"
-                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-link/40 focus:ring-2 focus:ring-link/15"
             >
             @error('tanggal_mulai') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
         </div>
@@ -135,7 +135,7 @@
                 type="date"
                 required
                 value="{{ $tanggal('deadline') }}"
-                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-link/40 focus:ring-2 focus:ring-link/15"
             >
             @error('deadline') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
         </div>
@@ -147,7 +147,7 @@
                 name="tanggal_target"
                 type="date"
                 value="{{ $tanggal('tanggal_target') }}"
-                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-agenda-tugas focus:ring-2 focus:ring-agenda-tugas/20"
+                class="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text outline-none transition focus:border-link/40 focus:ring-2 focus:ring-link/15"
             >
             @error('tanggal_target') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
         </div>
@@ -163,7 +163,7 @@
         </button>
         <a
             href="{{ route('mahasiswa.target.index') }}"
-            class="inline-flex items-center rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+            class="inline-flex items-center rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
             Batal
         </a>

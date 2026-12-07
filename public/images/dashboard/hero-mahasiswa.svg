@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" fill="none" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="sky-mhs" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#201F31"/>
+      <stop offset="42%" stop-color="#4B4670"/>
+      <stop offset="72%" stop-color="#B9A7EE"/>
+      <stop offset="100%" stop-color="#F7DDD6"/>
+    </linearGradient>
+    <linearGradient id="ray-mhs" x1="920" y1="-20" x2="760" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF1D5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FCF1D5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ground-mhs" x1="0" y1="220" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#201F31"/>
+      <stop offset="55%" stop-color="#28273E"/>
+      <stop offset="100%" stop-color="#1A1929"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Layer 1: Sky, light rays, clouds -->
+  <rect width="1200" height="320" fill="url(#sky-mhs)"/>
+  <circle cx="965" cy="58" r="34" fill="#FCF1D5" fill-opacity="0.85"/>
+  <polygon points="965,58 700,250 810,250" fill="url(#ray-mhs)"/>
+  <polygon points="965,58 880,250 1010,250" fill="url(#ray-mhs)"/>
+  <polygon points="965,58 1060,250 1200,250" fill="url(#ray-mhs)"/>
+
+  <path d="M560 92c18 0 32-12 36-28 8 4 17 6 27 6 26 0 47-18 49-41 10 3 22 4 33 2 18-3 31-17 31-31H520c0 51 18 92 40 92Z" fill="#EFEBF9" fill-opacity="0.45"/>
+  <path d="M1010 108c0-18 16-32 35-32 7 0 14 2 20 5 8-15 24-25 43-25 27 0 49 20 49 45 0 2 0 5-1 7h-146Z" fill="#FFE5DE" fill-opacity="0.55"/>
+  <path d="M770 116c0-11 10-20 22-20 5 0 10 2 14 4 6-10 17-16 30-16 19 0 34 14 34 32H770Z" fill="#FFFFFF" fill-opacity="0.32"/>
+
+  <!-- Layer 2: Campus hills, library building, and trees -->
+  <path d="M460 245 Q640 185 830 225 T1200 205 L1200 320 L460 320 Z" fill="#353452"/>
+  <path d="M520 250 Q700 205 900 238 T1200 226 L1200 320 L520 320 Z" fill="#446958"/>
+
+  <!-- Campus library facade -->
+  <g transform="translate(650,124)">
+    <rect x="0" y="28" width="215" height="92" rx="4" fill="#393757"/>
+    <rect x="-8" y="20" width="231" height="12" rx="3" fill="#514E78"/>
+    <polygon points="107,0 20,22 195,22" fill="#46436A"/>
+    <!-- Tall library glass windows -->
+    <rect x="20" y="40" width="22" height="58" rx="11" fill="#B5D0EA" fill-opacity="0.65"/>
+    <rect x="54" y="40" width="22" height="58" rx="11" fill="#B5D0EA" fill-opacity="0.65"/>
+    <rect x="88" y="40" width="38" height="72" rx="6" fill="#201F31"/>
+    <rect x="94" y="46" width="26" height="44" rx="4" fill="#DAF17C" fill-opacity="0.45"/>
+    <rect x="138" y="40" width="22" height="58" rx="11" fill="#B5D0EA" fill-opacity="0.65"/>
+    <rect x="172" y="40" width="22" height="58" rx="11" fill="#B5D0EA" fill-opacity="0.65"/>
+  </g>
+
+  <!-- Campus trees -->
+  <g>
+    <rect x="614" y="182" width="8" height="52" rx="3" fill="#3C2F3D"/>
+    <circle cx="618" cy="166" r="28" fill="#58856B"/>
+    <circle cx="602" cy="174" r="20" fill="#6E9C80"/>
+    <circle cx="634" cy="176" r="18" fill="#4A745C"/>
+
+    <rect x="1116" y="158" width="10" height="74" rx="4" fill="#3C2F3D"/>
+    <circle cx="1121" cy="134" r="38" fill="#58856B"/>
+    <circle cx="1098" cy="148" r="26" fill="#6E9C80"/>
+    <circle cx="1144" cy="150" r="24" fill="#4A745C"/>
+  </g>
+
+  <!-- Layer 3: Calm dark navy foreground terrace and student studying -->
+  <path d="M0 242 C240 242 410 226 575 232 C760 238 970 226 1200 236 L1200 320 L0 320 Z" fill="url(#ground-mhs)"/>
+
+  <!-- Study terrace bench & desk on right -->
+  <g transform="translate(770,126)">
+    <!-- Desk surface -->
+    <rect x="18" y="114" width="260" height="14" rx="7" fill="#4E4A72"/>
+    <rect x="38" y="128" width="10" height="58" rx="4" fill="#2E2C45"/>
+    <rect x="246" y="128" width="10" height="58" rx="4" fill="#2E2C45"/>
+
+    <!-- Stack of textbooks + lime bookmark -->
+    <rect x="36" y="96" width="54" height="18" rx="3" fill="#9A78E8"/>
+    <rect x="42" y="81" width="46" height="15" rx="3" fill="#FFE5DE"/>
+    <rect x="48" y="69" width="38" height="12" rx="3" fill="#DAF17C"/>
+    <rect x="74" y="65" width="6" height="10" rx="1" fill="#D96C75"/>
+
+    <!-- Student character -->
+    <!-- Chair back -->
+    <rect x="136" y="82" width="16" height="68" rx="8" fill="#34324D"/>
+    <!-- Torso -->
+    <path d="M138 66 C138 50 152 40 168 40 C186 40 202 52 204 72 L208 114 L132 114 Z" fill="#C2A5F9"/>
+    <!-- Collar / inner shirt -->
+    <path d="M158 41 L168 56 L178 41 Z" fill="#F8F8F8"/>
+    <!-- Head & hair -->
+    <circle cx="164" cy="24" r="17" fill="#F2BE9B"/>
+    <path d="M146 23 C146 10 156 3 168 4 C180 5 186 14 183 25 C177 18 164 16 146 23 Z" fill="#201F31"/>
+    <!-- Glasses -->
+    <circle cx="156" cy="25" r="4.5" stroke="#201F31" stroke-width="1.6" fill="none"/>
+    <circle cx="168" cy="25" r="4.5" stroke="#201F31" stroke-width="1.6" fill="none"/>
+    <line x1="160.5" y1="25" x2="163.5" y2="25" stroke="#201F31" stroke-width="1.6"/>
+    <!-- Arms typing on laptop -->
+    <path d="M142 66 L118 96 L146 105" stroke="#A688E6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M192 66 L174 96 L152 104" stroke="#B79AF2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="146" cy="105" r="6" fill="#F2BE9B"/>
+    <circle cx="152" cy="104" r="6" fill="#F2BE9B"/>
+
+    <!-- Open Laptop -->
+    <polygon points="94,114 150,114 162,74 106,74" fill="#201F31"/>
+    <polygon points="100,110 146,110 156,78 110,78" fill="#DFDDF3"/>
+    <rect x="115" y="84" width="26" height="5" rx="2" fill="#9A78E8"/>
+    <rect x="112" y="93" width="20" height="4" rx="2" fill="#DAF17C"/>
+    <rect x="88" y="110" width="70" height="5" rx="2.5" fill="#686980"/>
+
+    <!-- Open Notebook & Coffee Mug -->
+    <rect x="184" y="103" width="44" height="11" rx="3" fill="#F8F8F8"/>
+    <rect x="205" y="103" width="2" height="11" fill="#C2A5F9"/>
+    <rect x="242" y="96" width="16" height="18" rx="3" fill="#DAF17C"/>
+    <path d="M258 100 h4 a4 4 0 0 1 0 8 h-4" stroke="#DAF17C" stroke-width="2.5" fill="none"/>
+  </g>
+
+  <!-- Left smooth dark calm fade for guaranteed text contrast -->
+  <rect x="0" y="0" width="540" height="320" fill="#201F31" fill-opacity="0.55"/>
+</svg>

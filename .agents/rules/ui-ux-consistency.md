@@ -15,48 +15,61 @@ For every UI task in this repository:
 - Do not delete or weaken any existing dashboard rule below; this section only limits where those rules apply.
 
 ## Visual direction
-- The approved visual direction **for the dashboard** is **Lavender Floating Dashboard**, matching the reference image `docs/reference/eduplex-dashboard.png` (approved by the user on 21 Nov 2026). It replaces the earlier "Light Lavender" theme and must never revert to the old dark charcoal + indigo theme.
-- Core look: saturated lavender page background (`#C2A5F9`), floating off-white application frame (`#F8F8F8`, 32px radius, soft shadow), floating dark navy sidebar (`#201F31`, 24px radius), lime accent (`#DAF17C`, dark text `#1A2200`), borderless white cards (20px radius, very soft shadow), pastel icon tiles and status pills, `rounded-full` buttons/pills/tabs/avatars, Plus Jakarta Sans.
-- **Match the reference closely.** After any UI work, check the result against the fidelity checklist in `docs/DESIGN_SYSTEM.md` §9 at 1440px and 390px widths.
-- **Copy the style, not the content.** Never show the reference's fake content (star ratings, "Go Premium", "Download our mobile app", study-hour numbers, course names). Use the real-data mapping in `docs/DESIGN_SYSTEM.md` §7; if no real data exists, omit the widget.
-- All color, radius, and shadow values come from the centralized `@theme {}` tokens in `resources/css/app.css`. Do not scatter hardcoded hex values across files.
+- The approved visual direction **for the dashboard and in-app pages** preserves the **Student Academic Planner** identity (Navy `#201F31`, Lime `#DAF17C`, Off-white `#F8F8F8`, pastel accents, Plus Jakarta Sans) inspired by `docs/reference/eduplex-dashboard.png` and Tahap 2–3 Hero/Stat-Card refinements, with **Light Mode and Dark Mode as official supported modes**.
+- **Match the visual craft without copying reference content** (never copy names, ratings, prices, "Go Premium", "Download mobile app", course titles, or hour counts). Use real application data per the mapping in `docs/DESIGN_SYSTEM.md`.
+- The theme is **not** purple-neon / glassmorphism / gradient-heavy / flat admin gray. Light and Dark are both first-class modes that preserve the same SAP identity.
+- Core look (both modes, via semantic tokens in `resources/css/app.css`): clean page surface `--color-surface` (`#F8F8F8` light / `#12121C` dark) with page padding (no outer `--color-canvas` / `--color-frame` floating frame), floating navy sidebar `--color-sidebar` (`#201F31` / `#161622`, `rounded-panel`), lime `--color-primary` (`#DAF17C`) active/CTA, `--color-card` surfaces (`rounded-card`) with subtle shadow in Light Mode and subtle ring in Dark Mode, pill primary buttons/chips, consistent `rounded-control` inputs/secondary controls.
+- **Theme mode rules:** use semantic design tokens (CSS custom properties) for all UI colors/states. Do not hardcode hex colors or use `hover:bg-white` in components. Dark mode uses `data-theme="dark"` and Tailwind custom variant `dark:` only as needed; prefer semantic tokens. Respect system preference on first load, persist explicit choice in `localStorage` key `sap_theme`, and avoid FOUC (including on `auth/login.blade.php`).
+- Keep Plus Jakarta Sans. Do not add a second font family.
 
-## Shell and layout
-- One application shell for all three roles (mahasiswa, dosen, admin): floating navy sidebar, header row without a background (greeting/title left; search only if a real route exists, notifications and avatar right), main content, optional right panel (300px) on dashboards.
-- Reuse the existing application shell and Blade components. Inspect existing code before creating alternatives.
-- Mobile: full-screen frame (no outer margin, no frame radius), sidebar as drawer, single column, calendar as agenda/list.
+## Global layout (dashboard only)
+- One application shell for Mahasiswa, Dosen, and Admin: left floating navy sidebar + main area (no filled topbar) + right panel on the dashboard.
+- Do not rebuild the shell per page/role. Reuse `components.app-layout`, `components.sidebar`, `components.topbar`.
+- Do not apply this shell rule to the landing page.
 
-## Sidebar specifics
-- Background `#201F31`; inactive text `#C9C8DA`; hover `#2E2C45`.
-- Active item: full pill (`rounded-full`), background `#DAF17C`, text `#1A2200` (never white).
-- Notification count badge: peach `#F9D3BE` / `#7A3512`, only when the count is > 0 from a real query.
-- Bottom lime card only with a real per-role shortcut; otherwise omit it.
+## Calendar
+- The academic calendar is the most important component on the Mahasiswa, Dosen, and Admin dashboards.
+- It must occupy the largest visual area of the main content. It is not a small decorative widget.
+- Support month view, week view, and agenda/list view (agenda/list preferred on mobile).
+- Provide both a Calendar View and a Timeline View where the design calls for it.
+- Visually distinguish agenda types by color and icon/shape: Tugas, UTS, UAS, Jadwal Kuliah, Agenda Akademik, Pengumuman. Do not rely on color alone.
+- Task events must distinguish `dipublikasikan_pada` (publication) and `deadline` as two different markers. Never merge or confuse them. A published announcement date is not a deadline.
 
-## Calendar and agenda
-- The academic calendar is a primary dashboard feature and stays the largest card on the dashboard. The right-panel mini calendar is a navigator for it, not a second calendar.
-- Two views: Calendar View (month/week/agenda) and Timeline View (horizontal task bars).
-- **Always distinguish task publication date (`dipublikasikan_pada`) from task deadline (`deadline`).** Never collapse them into one date, never show only one of them.
-- UTS and UAS must be labeled explicitly as "UTS" and "UAS", never just "Ujian", with different colors (`#76A9E8` UTS, `#5B8FD0` UAS).
-- Agenda colors: Tugas `#9A78E8`, UTS `#76A9E8`, UAS `#5B8FD0`, Agenda akademik `#E78DB7`, Jadwal kuliah `#8DBE83`, Pengumuman `#E9B94F`, Terlambat `#D96C75`.
-- Do not rely only on color to distinguish agenda types or to highlight chart bars (lime on white is only 1.25:1); always add labels, icons, or tooltips.
+## Dashboard hierarchy
+- Greeting: `Selamat pagi/siang/sore/malam, [Nama Lengkap] 👋` (wave emoji only here) plus active period context.
+- Hero Banner per role is allowed and kept: it must show real greeting/identity/academic context, role-appropriate local illustration, and a real working CTA. It must remain readable in Light and Dark Mode.
+- Summary stat cards: exactly **4 cards** in the main summary row — **1 anchor card (navy)** + **3 secondary cards**. Use real numbers only; never invent statistics.
+- Large calendar in the main area; mini calendar in the right panel as a navigator of the main calendar (not a second calendar).
+- Right panel: notifications, nearest deadlines, upcoming exams, important agenda — all from real data.
 
-## Interaction and performance
-- Interactive but lightweight: CSS-first hover/tooltip/entrance animations, minimal JavaScript (Alpine.js only if already installed, otherwise one small vanilla module), server-render first.
-- Do not add animation, chart, or UI libraries without approval. Animate only `transform` and `opacity` (150-250ms; chart intro up to 450ms). Respect `prefers-reduced-motion`. No blur, glow, or infinite decorative animation.
-- Charts are built from server-rendered HTML/CSS/SVG, with keyboard-focusable bars and tooltips on hover and focus.
-- Report bundle size from `npm run build` after UI changes.
+## Components and consistency
+- Reuse existing Blade components before creating new ones.
+- Use one icon library consistently (no mixed icon sets, no decorative emoji except the greeting wave).
+- Keep naming and visual treatment consistent across roles: same component = same structure/radius/shadow/states.
+- **Hero Banner:** use `x-dashboard-hero` with local **WebP** role assets (`public/images/dashboard/hero-mahasiswa.webp`, `hero-dosen.webp`, `hero-admin.webp` — do not replace with SVG). Keep height compact (`min-h-[136px] sm:min-h-[172px]`), eager loading with `fetchpriority="high"`, accessible `alt`, and high-contrast scrim in Light and Dark Mode.
+- **Stat Card:** use `x-stat-card`. Anchor variant is the single navy emphasis card; secondary cards use clean card + pastel tile styling without decorative stripes or blur circles. Keep hover/focus/contrast consistent.
+- **Pagination, Loading, Dialog:** use `vendor/pagination/tailwind.blade.php` for pagination, `<x-loading-spinner>` for reduced-motion-safe loading indicators, and native `<dialog class="ui-dialog">` (centered, scrollable, dark-mode backdrop) for modals.
+- Do not create fake buttons, filters, or actions. If not connected, mark inactive or implement it properly.
+- No dummy data shown as real. Seed/demo data must be labeled.
 
-## Data integrity
-- Make layouts responsive and accessible; provide visible focus states and readable contrast (WCAG AA minimum). Muted text is `#686980` (the old `#77788A` fails AA on white).
-- Do not create fake controls, fake data, or decorative interactions. Every visible action must work or be clearly marked as unavailable (for example, hide the search field until a real search route exists, and hide "+" buttons that have no real action).
-- Do not display dummy/example data that looks like real production data.
-- Do not show statistics or counts without a real database query backing them. The reference's "hours" chart becomes an activity-count chart because the schema does not record study hours.
-- Do not display data belonging to another role without authorization.
+## Quality bar
+- Accessible: WCAG AA contrast, keyboard focus, form labels, non-color status cues. Theme toggle must have accessible name/state and keyboard support.
+- Responsive: desktop, tablet, mobile — calendar becomes agenda/list on small screens. Check 1440px and 390px at minimum.
+- Light/Dark: both modes must remain readable for text, badges, charts, calendar, forms, modals, and notifications.
+- **Performance:** CSS-first for visuals/hover/entrance; JS only for real state (calendar, dropdown, modal, theme toggle). No new animation/chart/UI libraries without approval. Respect `prefers-reduced-motion`. Do not lazy-load above-the-fold media; lazy-load below-the-fold media. Keep page weight lean (no heavy video backgrounds, no large unoptimized images, no blocking scripts).
+- Do not invent dates, agenda items, grades, or statuses. Use real data or explicit empty states.
 
-## Changes and approvals
-- Widgets that need new queries or services (for example the weekly activity chart) require a short plan and approval before implementation. Do not change the database schema for a visual widget.
-- Do not redesign approved components or change the theme beyond this reference-based direction without explaining why and obtaining user approval.
-- Do not alter backend/database behavior when the request is UI-only unless necessary and approved.
-- Verify the page at desktop and mobile widths and report what was actually tested.
-- Read `AGENTS.md`, `docs/UI_UX_GUIDELINES.md`, and `docs/DESIGN_SYSTEM.md` before starting dashboard/UI work, and look at `docs/reference/eduplex-dashboard.png`.
-- For landing page work, also read `docs/LANDING_PAGE.md` and look at `docs/reference/landing-reference.png`, as required by the Scope section above.
+## Design fidelity checklist (run before finishing a dashboard UI task)
+- [ ] Preserves SAP visual identity (color/radius/shadow/spacing/type) across dashboard and management views.
+- [ ] Works in both Light Mode and Dark Mode (tokens, contrast, focus, badges, tables, charts, calendar, dialogs, login).
+- [ ] Clean `bg-surface` shell + floating navy sidebar (`rounded-panel`), without outer `--color-canvas` / `--color-frame` floating frame.
+- [ ] No filled topbar; theme toggle, notifications, and real actions on the right.
+- [ ] Hero Banner uses real data/CTA, local WebP role illustration (`hero-*.webp`), compact height, and strong contrast.
+- [ ] Stat cards: exactly 1 anchor (navy) + 3 secondary, real data only.
+- [ ] Calendar is the dominant main-area element; mini calendar only navigates it.
+- [ ] Lime used for active nav/CTA/today/+ action; readable text (`text-primary-text`) on lime.
+- [ ] Cards use `bg-card`, `rounded-card`, `shadow-card`, no heavy borders.
+- [ ] Agenda colors/shapes match the legend; `dipublikasikan_pada` vs `deadline` distinguished.
+- [ ] No reference content copied; no dummy data shown as real.
+- [ ] No new animation/chart/UI library; no lazy-loaded above-the-fold media; `prefers-reduced-motion` respected.
+- [ ] Hover/tooltip/keyboard/focus states work; no console errors introduced.

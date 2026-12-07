@@ -52,27 +52,29 @@
     }
 @endphp
 
-<section id="mini-kalender" class="rounded-card bg-card p-5 shadow-card" aria-label="Navigator kalender">
+<section id="mini-kalender" class="rounded-card bg-card p-5 shadow-card ring-1 ring-border/70 dark:ring-white/10" aria-label="Navigator kalender">
     <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-            <x-icon name="calendar" class="size-5 text-agenda-tugas" />
-            <h3 class="text-sm font-bold text-text">Kalender</h3>
+        <div class="flex items-center gap-2.5">
+            <div class="grid size-8 shrink-0 place-items-center rounded-tile bg-tile-lavender text-tile-lavender-text">
+                <x-icon name="calendar" class="size-4" />
+            </div>
+            <h3 class="text-sm font-bold capitalize text-text">{{ $miniFocus->translatedFormat('F Y') }}</h3>
         </div>
         <div class="flex items-center gap-1">
             <a
                 href="{{ $miniLink($miniFocus->copy()->startOfMonth()->subMonth()->toDateString()) }}"
-                class="grid size-7 place-items-center rounded-full bg-soft text-muted transition hover:bg-card hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                class="grid size-7 place-items-center rounded-full border border-border bg-soft text-muted transition hover:bg-card hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/12"
                 aria-label="Bulan sebelumnya"
             >
                 <x-icon name="chevron-left" class="size-3.5" />
             </a>
             <a
                 href="{{ $miniLink($miniToday) }}"
-                class="inline-flex h-7 items-center rounded-full bg-soft px-2.5 text-[10px] font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                class="inline-flex h-7 items-center rounded-full border border-border bg-soft px-2.5 text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/12"
             >Hari ini</a>
             <a
                 href="{{ $miniLink($miniFocus->copy()->startOfMonth()->addMonth()->toDateString()) }}"
-                class="grid size-7 place-items-center rounded-full bg-soft text-muted transition hover:bg-card hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                class="grid size-7 place-items-center rounded-full border border-border bg-soft text-muted transition hover:bg-card hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/12"
                 aria-label="Bulan berikutnya"
             >
                 <x-icon name="chevron-right" class="size-3.5" />
@@ -80,15 +82,13 @@
         </div>
     </div>
 
-    <p class="mt-3 text-xs font-bold capitalize text-text">{{ $miniFocus->translatedFormat('F Y') }}</p>
-
-    <div class="mt-2 grid grid-cols-7 gap-0.5 text-center text-[9px] font-bold uppercase tracking-wide text-muted">
+    <div class="mt-3.5 grid grid-cols-7 gap-0.5 rounded-control bg-soft/75 py-1.5 text-center text-[11px] font-semibold text-muted">
         @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $weekday)
             <span>{{ $weekday }}</span>
         @endforeach
     </div>
 
-    <div class="mt-1 grid grid-cols-7 gap-0.5">
+    <div class="mt-1.5 grid grid-cols-7 gap-0.5">
         @for ($day = $miniStart->copy(); $day->lte($miniEnd); $day->addDay())
             @php
                 $dateKey = $day->toDateString();
@@ -99,13 +99,14 @@
             @endphp
             <a
                 href="{{ $miniLink($dateKey) }}"
-                class="flex min-h-8 flex-col items-center justify-center gap-0.5 rounded-control py-1 transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary {{ $outside ? 'text-muted/60' : 'text-text' }} {{ $isSelected && ! $isToday ? 'ring-2 ring-inset ring-sidebar' : '' }}"
+                class="flex min-h-8 flex-col items-center justify-center gap-0.5 rounded-control py-1 transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary {{ $outside ? 'text-muted/50' : 'text-text' }} {{ $isSelected && ! $isToday ? 'bg-link/10 ring-2 ring-inset ring-link/60 dark:ring-primary' : '' }}"
                 aria-label="{{ $day->translatedFormat('l, d F Y') }}{{ $marks !== [] ? ', '.count($marks).' agenda' : '' }}"
                 title="{{ $marks !== [] ? implode(' · ', array_column($marks, 'label')) : $day->translatedFormat('l, d F Y') }}"
             >
                 <span @class([
-                    'grid size-6 place-items-center rounded-full text-[11px] font-semibold',
-                    'bg-primary text-primary-text' => $isToday,
+                    'grid size-6 place-items-center rounded-full text-xs tabular-nums',
+                    'bg-primary font-bold text-primary-text shadow-card' => $isToday,
+                    'font-semibold' => ! $isToday,
                 ])>{{ $day->format('d') }}</span>
                 <span class="flex h-1.5 items-center gap-0.5" aria-hidden="true">
                     @foreach (array_slice($marks, 0, 3) as $mark)
@@ -116,7 +117,7 @@
         @endfor
     </div>
 
-    <p class="mt-3 text-[10px] leading-4 text-muted">
+    <p class="mt-3 text-xs leading-4 text-muted">
         Pilih tanggal untuk membuka kalender utama pada tanggal tersebut.
     </p>
 </section>

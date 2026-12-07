@@ -48,9 +48,9 @@
                             @endif
                         </div>
                         @if ($notifikasi->pesan)
-                            <p class="mt-1 text-[11px] leading-5 text-muted">{{ $notifikasi->pesan }}</p>
+                            <p class="mt-1 text-xs leading-5 text-muted">{{ $notifikasi->pesan }}</p>
                         @endif
-                        <p class="mt-2 text-[10px] font-semibold uppercase tracking-wide text-muted">
+                        <p class="mt-2 text-xs font-medium text-muted">
                             {{ $notifikasi->created_at?->translatedFormat('d M Y H:i') ?? '-' }}
                         </p>
                     </li>
@@ -66,21 +66,21 @@
                 <h3 class="text-sm font-bold text-text">Ringkasan absensi</h3>
             </div>
             @if ($absensiRingkasan['url'] !== null)
-                <a href="{{ $absensiRingkasan['url'] }}" class="text-[11px] font-semibold text-agenda-tugas transition hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Kelola</a>
+                <a href="{{ $absensiRingkasan['url'] }}" class="text-xs font-semibold text-link transition hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Kelola</a>
             @endif
         </div>
         <div class="mt-4 grid grid-cols-3 gap-2 text-center">
             <div class="rounded-control bg-soft px-2 py-3">
-                <p class="text-sm font-bold text-text">{{ $absensiRingkasan['sesi_dibuka'] }}</p>
-                <p class="mt-1 text-[10px] leading-4 text-muted">Sesi dibuka</p>
+                <p class="text-base font-bold tabular-nums text-text">{{ $absensiRingkasan['sesi_dibuka'] }}</p>
+                <p class="mt-1 text-xs leading-4 text-muted">Sesi dibuka</p>
             </div>
             <div class="rounded-control bg-soft px-2 py-3">
-                <p class="text-sm font-bold text-text">{{ $absensiRingkasan['sesi_hari_ini'] }}</p>
-                <p class="mt-1 text-[10px] leading-4 text-muted">Sesi hari ini</p>
+                <p class="text-base font-bold tabular-nums text-text">{{ $absensiRingkasan['sesi_hari_ini'] }}</p>
+                <p class="mt-1 text-xs leading-4 text-muted">Sesi hari ini</p>
             </div>
             <div class="rounded-control bg-soft px-2 py-3">
-                <p class="text-sm font-bold text-text">{{ $absensiRingkasan['belum_mengisi'] }}</p>
-                <p class="mt-1 text-[10px] leading-4 text-muted">Belum mengisi</p>
+                <p class="text-base font-bold tabular-nums text-text">{{ $absensiRingkasan['belum_mengisi'] }}</p>
+                <p class="mt-1 text-xs leading-4 text-muted">Belum mengisi</p>
             </div>
         </div>
     </section>
@@ -92,31 +92,31 @@
                 <h3 class="text-sm font-bold text-text">Ringkasan tugas</h3>
             </div>
             @if ($tugasRingkasan['url'] !== null)
-                <a href="{{ $tugasRingkasan['url'] }}" class="text-[11px] font-semibold text-agenda-tugas transition hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Kelola</a>
+                <a href="{{ $tugasRingkasan['url'] }}" class="text-xs font-semibold text-link transition hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Kelola</a>
             @endif
         </div>
         <div class="mt-4 grid grid-cols-3 gap-2 text-center">
             <div class="rounded-control bg-soft px-2 py-3">
-                <p class="text-sm font-bold text-text">{{ $tugasRingkasan['dibuat'] }}</p>
-                <p class="mt-1 text-[10px] leading-4 text-muted">Tugas terbit</p>
+                <p class="text-base font-bold tabular-nums text-text">{{ $tugasRingkasan['dibuat'] }}</p>
+                <p class="mt-1 text-xs leading-4 text-muted">Tugas terbit</p>
             </div>
             <div class="rounded-control bg-soft px-2 py-3">
-                <p class="text-sm font-bold text-text">{{ $tugasRingkasan['masuk'] }}</p>
-                <p class="mt-1 text-[10px] leading-4 text-muted">Pengumpulan masuk</p>
+                <p class="text-base font-bold tabular-nums text-text">{{ $tugasRingkasan['masuk'] }}</p>
+                <p class="mt-1 text-xs leading-4 text-muted">Pengumpulan masuk</p>
             </div>
             <div class="rounded-control bg-soft px-2 py-3">
-                <p class="text-sm font-bold text-text">{{ $tugasRingkasan['belum_dinilai'] }}</p>
-                <p class="mt-1 text-[10px] leading-4 text-muted">Belum dinilai</p>
+                <p class="text-base font-bold tabular-nums text-text">{{ $tugasRingkasan['belum_dinilai'] }}</p>
+                <p class="mt-1 text-xs leading-4 text-muted">Belum dinilai</p>
             </div>
         </div>
         <div class="mt-2 grid grid-cols-2 gap-2 text-center">
             <div class="rounded-control bg-agenda-tugas/10 px-2 py-3">
-                <p class="text-sm font-bold text-agenda-tugas">{{ $tugasRingkasan['belum_dikumpulkan'] }}</p>
-                <p class="mt-1 text-[10px] leading-4 text-muted">Belum dikumpulkan</p>
+                <p class="text-base font-bold tabular-nums text-link">{{ $tugasRingkasan['belum_dikumpulkan'] }}</p>
+                <p class="mt-1 text-xs leading-4 text-muted">Belum dikumpulkan</p>
             </div>
             <div class="rounded-control bg-agenda-terlambat/10 px-2 py-3">
-                <p class="text-sm font-bold text-agenda-terlambat">{{ $tugasRingkasan['terlambat'] }}</p>
-                <p class="mt-1 text-[10px] leading-4 text-muted">Terlambat</p>
+                <p class="text-base font-bold tabular-nums text-agenda-terlambat">{{ $tugasRingkasan['terlambat'] }}</p>
+                <p class="mt-1 text-xs leading-4 text-muted">Terlambat</p>
             </div>
         </div>
     </section>
@@ -136,8 +136,8 @@
                 @foreach ($deadlines as $deadline)
                     <li class="rounded-control bg-soft p-3">
                         <p class="text-xs font-bold text-text">{{ $deadline['judul'] }}</p>
-                        <p class="mt-1 text-[11px] text-muted">{{ $deadline['mata_kuliah'] }} · {{ $deadline['kode_kelas'] }}</p>
-                        <p class="mt-2 text-[11px] font-semibold text-agenda-terlambat">{{ $deadline['deadline_label'] }}</p>
+                        <p class="mt-1 text-xs text-muted">{{ $deadline['mata_kuliah'] }} · {{ $deadline['kode_kelas'] }}</p>
+                        <p class="mt-2 text-xs font-semibold text-agenda-terlambat">{{ $deadline['deadline_label'] }}</p>
                     </li>
                 @endforeach
             </ul>
@@ -159,15 +159,15 @@
                 @foreach ($nextSchedules as $jadwal)
                     <li class="rounded-control bg-soft p-3">
                         <div class="flex items-center justify-between gap-2">
-                            <p class="text-[10px] font-bold uppercase tracking-wide text-muted">{{ $jadwal['label'] }}</p>
-                            <p class="text-[10px] font-semibold text-muted">{{ $jadwal['tanggal_label'] }}</p>
+                            <p class="text-xs font-semibold text-muted">{{ $jadwal['label'] }}</p>
+                            <p class="text-xs font-medium text-muted">{{ $jadwal['tanggal_label'] }}</p>
                         </div>
                         <p class="mt-1 text-xs font-bold text-text">{{ $jadwal['judul'] }}</p>
                         @if ($jadwal['waktu_label'])
-                            <p class="mt-1 text-[11px] text-muted">{{ $jadwal['waktu_label'] }}</p>
+                            <p class="mt-1 text-xs text-muted">{{ $jadwal['waktu_label'] }}</p>
                         @endif
                         @if ($jadwal['lokasi'])
-                            <p class="mt-1 flex items-center gap-1 text-[11px] text-muted">
+                            <p class="mt-1 flex items-center gap-1 text-xs text-muted">
                                 <x-icon name="map-pin" class="h-3.5 w-3.5" />
                                 {{ $jadwal['lokasi'] }}
                             </p>

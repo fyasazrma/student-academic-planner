@@ -5,7 +5,7 @@
         description="Akses dan unduh berkas materi perkuliahan dari kelas yang Anda ikuti."
     >
         <x-slot:actions>
-            <span class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text shadow-card">
+            <span class="inline-flex items-center gap-2 inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text shadow-card">
                 <x-icon name="file" class="h-4 w-4 text-agenda-tugas" />
                 {{ $stats['total'] }} materi tersedia
             </span>
@@ -52,7 +52,7 @@
                         id="kelas-filter"
                         name="kelas"
                         onchange="this.form.submit()"
-                        class="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-text focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/30"
+                        class="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-text focus:border-link/40 focus:outline-none focus:ring-2 focus:ring-link/15"
                     >
                         <option value="">Semua Kelas ({{ count($kelasAktif) }} kelas)</option>
                         @foreach ($kelasAktif as $k)
@@ -73,7 +73,7 @@
                 @if ($selectedKelasId !== null)
                     <a
                         href="{{ route('mahasiswa.materi.index') }}"
-                        class="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-muted transition hover:bg-soft hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                        class="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-muted transition hover:bg-soft hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         <x-icon name="close" class="h-3.5 w-3.5" />
                         <span>Reset</span>
@@ -129,7 +129,7 @@
                     @if ($selectedKelasId !== null)
                         <a
                             href="{{ route('mahasiswa.materi.index') }}"
-                            class="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                            class="inline-flex items-center gap-1.5 rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             Tampilkan semua kelas
                         </a>
@@ -200,7 +200,7 @@
                             <div class="mt-5 border-t border-border pt-4">
                                 <a
                                     href="{{ route('mahasiswa.materi.show', [$item['kelas_id'], $item['id']]) }}"
-                                    class="mb-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas focus-visible:ring-offset-2"
+                                    class="mb-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                                     aria-label="Lihat detail {{ $item['judul'] }}"
                                 >
                                     <x-icon name="info" class="h-4 w-4" />

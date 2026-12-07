@@ -32,14 +32,14 @@
                 cy="20"
                 r="{{ $radius }}"
                 fill="none"
-                class="chart-ring stroke-chart-lime"
+                class="chart-ring stroke-progress"
                 stroke-width="{{ (int) $stroke }}"
                 stroke-linecap="round"
                 stroke-dasharray="{{ $keliling }}"
                 stroke-dashoffset="{{ $offset }}"
             />
         </svg>
-        <span class="absolute text-[10px] font-bold text-chart-navy">{{ (int) round($persen) }}%</span>
+        <span class="absolute text-[10px] font-bold tabular-nums text-text">{{ (int) round($persen) }}%</span>
     </span>
     @if ($caption !== '')
         <figcaption class="text-xs font-semibold text-text">{{ $caption }}</figcaption>

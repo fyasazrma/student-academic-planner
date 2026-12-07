@@ -90,9 +90,9 @@
                     Menampilkan {{ $kelas->firstItem() }}–{{ $kelas->lastItem() }} dari {{ $kelas->total() }} kelas
                 </p>
 
-                <div class="mt-3 overflow-x-auto rounded-xl border border-border">
+                <div class="mt-3 overflow-x-auto rounded-control border border-border/80">
                     <table class="w-full min-w-[900px] border-collapse text-left text-sm">
-                        <thead class="bg-soft text-[11px] font-bold uppercase tracking-wide text-muted">
+                        <thead class="bg-soft text-xs font-semibold text-muted">
                             <tr>
                                 <th scope="col" class="px-4 py-3">Mata kuliah</th>
                                 <th scope="col" class="px-4 py-3">Kelas</th>
@@ -108,7 +108,7 @@
                                 <tr class="align-middle transition hover:bg-soft/60">
                                     <td class="px-4 py-3">
                                         <p class="font-bold text-text">{{ $item['nama_mata_kuliah'] }}</p>
-                                        <p class="mt-0.5 text-[11px] text-muted">{{ $item['kode_mata_kuliah'] }}</p>
+                                        <p class="mt-0.5 text-xs text-muted">{{ $item['kode_mata_kuliah'] }}</p>
                                         @if (! $item['mata_kuliah_aktif'])
                                             <x-status-badge class="mt-1" label="MK historis" tone="netral" />
                                         @endif
@@ -116,10 +116,10 @@
                                     <td class="px-4 py-3">
                                         <a
                                             href="{{ route('dosen.mata-kuliah.show', $item['id']) }}"
-                                            class="font-bold text-agenda-tugas underline-offset-2 transition hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                            class="font-bold text-link underline-offset-2 transition hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                         >{{ $item['kode_kelas'] }}</a>
                                         @if ($item['nama_kelas'])
-                                            <p class="mt-0.5 text-[11px] text-muted">{{ $item['nama_kelas'] }}</p>
+                                            <p class="mt-0.5 text-xs text-muted">{{ $item['nama_kelas'] }}</p>
                                         @endif
                                     </td>
                                     <td class="px-4 py-3">
@@ -134,7 +134,7 @@
                                             :tone="$item['status_pendaftaran'] === 'buka' ? 'selesai' : 'netral'"
                                         />
                                     </td>
-                                    <td class="px-4 py-3 text-xs font-semibold text-text">{{ $item['kapasitas_label'] }}</td>
+                                    <td class="px-4 py-3 text-xs font-semibold tabular-nums text-text">{{ $item['kapasitas_label'] }}</td>
                                     <td class="px-4 py-3">
                                         <x-status-badge
                                             :label="$item['memiliki_kode_gabung'] ? 'Sudah dibuat' : 'Belum dibuat'"
@@ -145,13 +145,13 @@
                                         <div class="flex flex-wrap justify-end gap-2">
                                             <a
                                                 href="{{ route('dosen.mata-kuliah.show', $item['id']) }}"
-                                                class="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                                class="rounded-control border border-border bg-card px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                             >
                                                 Detail
                                             </a>
                                             <a
                                                 href="{{ route('dosen.mata-kuliah.edit', $item['id']) }}"
-                                                class="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                                class="rounded-control border border-border bg-card px-3 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                             >
                                                 Edit
                                             </a>

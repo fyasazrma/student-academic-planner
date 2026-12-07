@@ -1,7 +1,7 @@
 <x-app-layout title="Detail Materi" :user="$user" :unread-count="$unreadCount" role="mahasiswa">
     <div class="space-y-6">
         @if (session('status'))
-            <div role="status" class="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
+            <div role="status" class="rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
         @endif
 
         <x-page-header
@@ -10,7 +10,7 @@
             :description="'Materi '.$materi['kode_mata_kuliah'].' — '.$materi['nama_mata_kuliah'].' ('.$materi['kode_kelas'].')'"
         >
             <x-slot:actions>
-                <a href="{{ route('mahasiswa.materi.index') }}" class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">
+                <a href="{{ route('mahasiswa.materi.index') }}" class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <x-icon name="chevron-left" class="h-4 w-4" /> Daftar Materi
                 </a>
             </x-slot:actions>
@@ -64,7 +64,7 @@
                 @if ($progres['selesai'])
                     <form method="POST" action="{{ route('mahasiswa.materi.progres.batalkan', [$materi['kelas_id'], $materi['id']]) }}">
                         @csrf
-                        <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-border bg-soft px-4 py-2.5 text-xs font-semibold text-text transition hover:bg-border/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">
+                        <button type="submit" class="inline-flex items-center gap-2 rounded-control border border-border bg-soft px-4 py-2.5 text-xs font-semibold text-text transition hover:bg-border/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                             <x-icon name="close" class="h-4 w-4" /> Batalkan Status Selesai
                         </button>
                     </form>

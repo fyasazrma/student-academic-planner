@@ -17,17 +17,17 @@
         >
             <x-slot:actions>
                 <div class="flex flex-wrap items-center gap-2">
-                    <a href="{{ route('mahasiswa.absensi.riwayat') }}" class="rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Riwayat absensi</a>
-                    <a href="{{ route('mahasiswa.absensi.rekap') }}" class="rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Rekap kehadiran</a>
+                    <a href="{{ route('mahasiswa.absensi.riwayat') }}" class="rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Riwayat absensi</a>
+                    <a href="{{ route('mahasiswa.absensi.rekap') }}" class="rounded-control border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Rekap kehadiran</a>
                 </div>
             </x-slot:actions>
         </x-page-header>
 
         @if (session('status'))
-            <div role="status" class="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
+            <div role="status" class="rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
         @endif
         @if (session('error'))
-            <div role="alert" class="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">{{ session('error') }}</div>
+            <div role="alert" class="rounded-control border border-danger/30 bg-danger/10 px-4 py-3 text-sm font-semibold text-text">{{ session('error') }}</div>
         @endif
 
         @if ($rekap->isNotEmpty())

@@ -124,20 +124,20 @@
                                         <div class="flex flex-wrap justify-end gap-1.5">
                                             <a
                                                 href="{{ route('dosen.mata-kuliah.tugas.edit', [$kelas->getKey(), $item['id']]) }}"
-                                                class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                                class="rounded-control border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                             >
                                                 Ubah
                                             </a>
                                             <a
                                                 href="{{ route('dosen.mata-kuliah.tugas.pengumpulan.index', [$kelas->getKey(), $item['id']]) }}"
-                                                class="rounded-lg border border-agenda-tugas/30 bg-agenda-tugas/10 px-2.5 py-1.5 text-xs font-semibold text-agenda-tugas transition hover:bg-agenda-tugas/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                                class="rounded-control border border-agenda-tugas/30 bg-agenda-tugas/10 px-2.5 py-1.5 text-xs font-semibold text-link transition hover:bg-agenda-tugas/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                             >
                                                 Lihat pengumpulan @if ($item['jumlah_pengumpulan'] > 0) ({{ $item['jumlah_pengumpulan'] }}) @endif
                                             </a>
                                             @if ($item['lampiran_nama'])
                                                 <a
                                                     href="{{ route('dosen.mata-kuliah.tugas.download', [$kelas->getKey(), $item['id']]) }}"
-                                                    class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                                    class="rounded-control border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                                 >
                                                     Unduh
                                                 </a>
@@ -189,20 +189,20 @@
                             <div class="mt-4 flex flex-wrap gap-2">
                                 <a
                                     href="{{ route('dosen.mata-kuliah.tugas.edit', [$kelas->getKey(), $item['id']]) }}"
-                                    class="flex-1 rounded-xl border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                    class="flex-1 rounded-control border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     Ubah
                                 </a>
                                 <a
                                     href="{{ route('dosen.mata-kuliah.tugas.pengumpulan.index', [$kelas->getKey(), $item['id']]) }}"
-                                    class="flex-1 rounded-xl border border-agenda-tugas/30 bg-agenda-tugas/10 px-3 py-2 text-center text-xs font-semibold text-agenda-tugas transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                    class="flex-1 rounded-control border border-agenda-tugas/30 bg-agenda-tugas/10 px-3 py-2 text-center text-xs font-semibold text-link transition hover:bg-agenda-tugas/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
                                     Lihat pengumpulan @if ($item['jumlah_pengumpulan'] > 0) ({{ $item['jumlah_pengumpulan'] }}) @endif
                                 </a>
                                 @if ($item['lampiran_nama'])
                                     <a
                                         href="{{ route('dosen.mata-kuliah.tugas.download', [$kelas->getKey(), $item['id']]) }}"
-                                        class="flex-1 rounded-xl border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                        class="flex-1 rounded-control border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                     >
                                         Unduh
                                     </a>

@@ -125,7 +125,7 @@
         type="file"
         accept="{{ $formatDiizinkan }}"
         @required(! $sedangMengubah)
-        class="mt-2 w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-text transition file:mr-3 file:rounded-lg file:border-0 file:bg-sidebar file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white focus:border-agenda-tugas focus:outline-none focus:ring-2 focus:ring-agenda-tugas/25"
+        class="mt-2 w-full rounded-control border border-border bg-card px-3 py-2.5 text-sm text-text transition file:mr-3 file:rounded-control file:border-0 file:bg-sidebar file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white dark:file:bg-primary dark:file:text-primary-text focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20"
     >
     @error('file')
         <p role="alert" aria-live="assertive" class="mt-1.5 text-xs text-danger">{{ $message }}</p>

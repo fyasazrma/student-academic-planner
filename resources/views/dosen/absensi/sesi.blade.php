@@ -78,7 +78,7 @@
                                     <td class="px-4 py-3 text-xs text-muted">{{ $item['metode_label'] }}</td>
                                     <td class="px-4 py-3 text-right">
                                         @if ($item['boleh_dikoreksi'])
-                                            <a href="{{ $item['koreksi_url'] }}" class="rounded-lg border border-border bg-soft px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">Koreksi</a>
+                                            <a href="{{ $item['koreksi_url'] }}" class="rounded-control border border-border bg-soft px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Koreksi</a>
                                         @else
                                             <span class="text-xs text-muted">Sesi belum ditutup</span>
                                         @endif

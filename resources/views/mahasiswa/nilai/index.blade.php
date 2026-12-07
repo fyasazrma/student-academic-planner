@@ -8,7 +8,7 @@
             <x-slot:actions>
                 <a
                     href="{{ route('mahasiswa.nilai.export-pdf', $dipilih ? ['tahun_akademik_id' => $dipilih->getKey()] : []) }}"
-                    class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                    class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                     <x-icon name="file" class="h-4 w-4" />
                     Unduh PDF
@@ -30,21 +30,51 @@
                 @endif
             </div>
 
-            <div class="mt-5 grid gap-4 sm:grid-cols-2">
-                <x-stat-card
-                    label="IP semester ini"
-                    :value="$ip ?? '-'"
-                    :hint="$dipilih !== null ? 'Semester '.$dipilih->label().' · '.$total_sks.' SKS' : 'Belum ada data'"
-                    icon="chart"
-                    tone="tugas"
-                />
-                <x-stat-card
-                    label="IPK"
-                    :value="$ipk ?? '-'"
-                    hint="Rata-rata tertimbang nilai terbaik per mata kuliah"
-                    icon="repeat"
-                    tone="akademik"
-                />
+            <div class="mt-5">
+                <article
+                    class="card-surface-ip rounded-card px-6 py-6 text-white sm:px-8 sm:py-7"
+                    aria-label="Ringkasan IP Semester dan IPK"
+                >
+                    <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="grid flex-1 grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold tracking-tight text-white/90">IP semester ini</p>
+                                <p class="card-surface-ip-num mt-2 text-4xl font-extrabold leading-none tracking-tight tabular-nums text-white sm:text-[2.75rem]">
+                                    {{ $ip ?? '-' }}
+                                </p>
+                                <p class="mt-2.5 text-xs font-medium text-white/80">
+                                    {{ $dipilih !== null ? 'Semester '.$dipilih->label().' · '.$total_sks.' SKS' : 'Belum ada data' }}
+                                </p>
+                            </div>
+
+                            <div class="min-w-0 border-t border-white/15 pt-5 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+                                <p class="text-sm font-semibold tracking-tight text-white/90">IPK</p>
+                                <p class="card-surface-ip-num mt-2 text-4xl font-extrabold leading-none tracking-tight tabular-nums text-white sm:text-[2.75rem]">
+                                    {{ $ipk ?? '-' }}
+                                </p>
+                                <p class="mt-2.5 text-xs font-medium text-white/80">
+                                    Rata-rata tertimbang nilai terbaik per mata kuliah
+                                </p>
+                            </div>
+                        </div>
+
+                        {{-- Elemen visual batang dekoratif (non-historis, menyatu dengan permukaan kartu) --}}
+                        <div
+                            class="flex shrink-0 items-end gap-2 self-end sm:gap-2.5 sm:self-center"
+                            aria-hidden="true"
+                        >
+                            <span class="card-ip-pillar flex h-8 w-3 items-end rounded-full sm:h-10 sm:w-3.5">
+                                <span class="card-ip-pillar-fill h-5 w-full rounded-full sm:h-6"></span>
+                            </span>
+                            <span class="card-ip-pillar flex h-12 w-3 items-end rounded-full sm:h-14 sm:w-3.5">
+                                <span class="card-ip-pillar-fill h-7 w-full rounded-full sm:h-9"></span>
+                            </span>
+                            <span class="card-ip-pillar flex h-16 w-3 items-end rounded-full sm:h-19 sm:w-3.5">
+                                <span class="card-ip-pillar-fill h-11 w-full rounded-full sm:h-13"></span>
+                            </span>
+                        </div>
+                    </div>
+                </article>
             </div>
 
             @if ($dipilih !== null)
@@ -62,7 +92,7 @@
                         <select
                             id="tahun_akademik_id"
                             name="tahun_akademik_id"
-                            class="mt-1.5 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                            class="mt-1.5 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             @foreach ($periode as $item)
                                 <option
@@ -112,11 +142,11 @@
                                         <p class="mt-1 text-xs text-muted">{{ $item['kode'] }} · {{ $item['sks'] }} SKS</p>
                                     </td>
                                     <td class="px-4 py-3 text-xs text-text">{{ $item['periode'] }}</td>
-                                    <td class="px-4 py-3 text-xs text-text">{{ $item['uts_label'] }}</td>
-                                    <td class="px-4 py-3 text-xs text-text">{{ $item['uas_label'] }}</td>
-                                    <td class="px-4 py-3 text-xs text-text">{{ $item['tugas_label'] }}</td>
-                                    <td class="px-4 py-3 text-sm font-bold text-text">{{ $item['akhir_label'] }}</td>
-                                    <td class="px-4 py-3 text-xs text-text">
+                                    <td class="px-4 py-3 text-xs tabular-nums text-text">{{ $item['uts_label'] }}</td>
+                                    <td class="px-4 py-3 text-xs tabular-nums text-text">{{ $item['uas_label'] }}</td>
+                                    <td class="px-4 py-3 text-xs tabular-nums text-text">{{ $item['tugas_label'] }}</td>
+                                    <td class="px-4 py-3 text-sm font-bold tabular-nums text-text">{{ $item['akhir_label'] }}</td>
+                                    <td class="px-4 py-3 text-xs tabular-nums text-text">
                                         {{ $item['huruf'] ?? '-' }}
                                         @if ($item['bobot_mutu_label'] !== '-')
                                             <span class="text-muted">({{ $item['bobot_mutu_label'] }})</span>
@@ -127,7 +157,7 @@
                                         <div class="flex justify-end">
                                             <a
                                                 href="{{ $item['detail_url'] }}"
-                                                class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                                class="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                             >
                                                 Riwayat
                                             </a>
@@ -151,7 +181,7 @@
                             </div>
                             <x-status-badge :label="$item['status_label']" :tone="$item['status'] === 'lengkap' ? 'selesai' : 'peringatan'" />
                         </div>
-                        <div class="mt-4 grid grid-cols-2 gap-3 text-[11px] text-muted">
+                        <div class="mt-4 grid grid-cols-2 gap-3 text-[11px] tabular-nums text-muted">
                             <p>UTS: <span class="font-semibold text-text">{{ $item['uts_label'] }}</span></p>
                             <p>UAS: <span class="font-semibold text-text">{{ $item['uas_label'] }}</span></p>
                             <p>Tugas: <span class="font-semibold text-text">{{ $item['tugas_label'] }}</span></p>
@@ -164,7 +194,7 @@
                         @endif
                         <a
                             href="{{ $item['detail_url'] }}"
-                            class="mt-4 block rounded-xl border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                            class="mt-4 block rounded-control border border-border bg-soft px-3 py-2 text-center text-xs font-semibold text-text transition hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             Lihat riwayat pengambilan
                         </a>
@@ -179,8 +209,8 @@
                 @foreach ([['A', '80–100', '4.00'], ['B', '70–<80', '3.00'], ['C', '60–<70', '2.00'], ['D', '50–<60', '1.00'], ['E', '0–<50', '0.00']] as $skala)
                     <div class="rounded-xl border border-border bg-soft px-3 py-2 text-center">
                         <p class="text-sm font-bold text-text">{{ $skala[0] }}</p>
-                        <p class="mt-1 text-[10px] text-muted">{{ $skala[1] }}</p>
-                        <p class="mt-1 text-xs font-semibold text-text">{{ $skala[2] }}</p>
+                        <p class="mt-1 text-[10px] tabular-nums text-muted">{{ $skala[1] }}</p>
+                        <p class="mt-1 text-xs font-semibold tabular-nums text-text">{{ $skala[2] }}</p>
                     </div>
                 @endforeach
             </div>

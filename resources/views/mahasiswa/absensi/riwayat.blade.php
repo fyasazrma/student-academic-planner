@@ -16,7 +16,7 @@
             description="Seluruh catatan absensi Anda, termasuk yang dibuat otomatis saat sesi ditutup atau dikoreksi dosen."
         >
             <x-slot:actions>
-                <a href="{{ route('mahasiswa.absensi.index') }}" class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas">
+                <a href="{{ route('mahasiswa.absensi.index') }}" class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <x-icon name="chevron-left" class="h-4 w-4" />
                     Kembali ke absensi
                 </a>

@@ -6,7 +6,7 @@
     />
 
     @if (session('status'))
-        <div role="status" class="mt-5 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
+        <div role="status" class="mt-5 rounded-control border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-text">{{ session('status') }}</div>
     @endif
 
     <section class="mt-6 rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Daftar pengumuman mahasiswa">
@@ -34,7 +34,7 @@
                 @foreach ($pengumuman as $item)
                     <a
                         href="{{ route('mahasiswa.pengumuman.show', $item) }}"
-                        class="block rounded-xl border border-border bg-surface p-4 transition hover:border-agenda-pengumuman/60 hover:bg-agenda-pengumuman/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-pengumuman"
+                        class="block rounded-card border border-border/70 bg-surface p-4 transition hover:border-agenda-pengumuman/60 hover:bg-agenda-pengumuman/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-pengumuman"
                     >
                         <div class="flex flex-wrap items-center gap-2">
                             <x-status-badge label="Pengumuman" tone="pengumuman" />

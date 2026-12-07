@@ -390,11 +390,15 @@ class MahasiswaPengumpulanTugasTest extends TestCase
         $tugas = $this->createTask($data['class'], now()->subDay(), now()->addDay());
         $pengumpulan = $this->buatPengumpulan($tugas, $data['enrollment'], 'regresi.pdf');
 
+        $tugasAktif = $this->createTask($data['class'], now()->subDay(), now()->addDays(2));
+        $tugasAktif->forceFill(['judul' => 'Tugas A2'])->save();
+
         $tasksPage = $this->actingAs($data['user'])->get(route('mahasiswa.tugas'));
 
         $tasksPage->assertOk()
             ->assertSee('Kirim ulang')
             ->assertSee($tugas->judul)
+            ->assertSee($tugasAktif->judul)
             ->assertSee('Unduh lampiran saya');
 
         $taskData = collect($tasksPage->viewData('tasks'))->firstWhere('id', $tugas->id);
@@ -409,7 +413,9 @@ class MahasiswaPengumpulanTugasTest extends TestCase
 
         $dashboard = $this->actingAs($data['user'])->get(route('mahasiswa.dashboard'));
 
-        $dashboard->assertOk()->assertSee($tugas->judul);
+        $dashboard->assertOk()
+            ->assertDontSee($tugas->judul)
+            ->assertSee($tugasAktif->judul);
         $this->assertNotEmpty($dashboard->viewData('timeline')['bars']);
     }
 
