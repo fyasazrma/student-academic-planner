@@ -10,7 +10,7 @@
     >
         <x-slot:actions>
             <span class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs font-semibold text-text">
-                <x-icon name="bell" class="h-4 w-4 text-link" />
+                <x-icon name="bell" class="h-4 w-4 text-success-text" />
                 {{ $unreadCount }} belum dibaca
             </span>
             @if ($unreadCount > 0)
@@ -61,18 +61,18 @@
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="mt-1 h-2 w-2 shrink-0 rounded-full {{ $notification->sudahDibaca() ? 'bg-border' : 'bg-agenda-tugas' }}"></span>
+                                <span class="mt-1 h-2 w-2 shrink-0 rounded-full {{ $notification->sudahDibaca() ? 'bg-border' : 'bg-progress' }}"></span>
                                 @if ($link !== null)
                                     <a
                                         href="{{ $link }}"
-                                        class="text-sm font-bold text-text transition hover:text-agenda-tugas hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-agenda-tugas"
+                                        class="text-sm font-bold text-text transition hover:text-success-text hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                     >{{ $notification->judul }}</a>
                                 @else
                                     <h3 class="text-sm font-bold text-text">{{ $notification->judul }}</h3>
                                 @endif
                                 <x-status-badge
                                     :label="$notification->sudahDibaca() ? 'Sudah dibaca' : 'Belum dibaca'"
-                                    :tone="$notification->sudahDibaca() ? 'netral' : 'tugas'"
+                                    :tone="$notification->sudahDibaca() ? 'netral' : 'kuliah'"
                                 />
                                 <x-status-badge :label="\App\Enums\JenisNotifikasi::tryFrom((string) $notification->tipe)?->label() ?? $notification->tipe" tone="akademik" />
                             </div>

@@ -31,19 +31,19 @@
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Informasi tugas">
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div class="min-w-0">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">Tugas</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-success-text">Tugas</p>
                     <h3 class="mt-2 text-xl font-bold text-text">{{ $infoTugas['judul'] }}</h3>
                     @if ($infoTugas['deskripsi_ringkas'] !== '')
                         <p class="mt-2 max-w-3xl text-sm leading-6 text-muted">{{ $infoTugas['deskripsi_ringkas'] }}</p>
                     @endif
                 </div>
-                <x-status-badge label="Nilai maks. {{ $infoTugas['nilai_maksimal'] }}" tone="tugas" />
+                <x-status-badge label="Nilai maks. {{ $infoTugas['nilai_maksimal'] }}" tone="kuliah" />
             </div>
 
             <div class="mt-5 grid gap-3 sm:grid-cols-2">
                 <div class="rounded-xl border border-border bg-soft p-4">
                     <p class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wide text-muted">
-                        <x-icon name="file" class="h-3.5 w-3.5 text-agenda-tugas" />
+                        <x-icon name="file" class="h-3.5 w-3.5 text-success-text" />
                         Dipublikasikan
                     </p>
                     <p class="mt-1.5 text-sm font-semibold text-text">{{ $infoTugas['publikasi_label'] }}</p>
@@ -64,14 +64,14 @@
                 :value="$statistik['jumlah_peserta']"
                 hint="Peserta aktif dan arsip pengumpulan"
                 icon="user"
-                tone="kuliah"
+                tone="ujian"
             />
             <x-stat-card
                 label="Sudah mengumpulkan"
                 :value="$statistik['sudah_mengumpulkan']"
                 hint="Pengumpulan tercatat"
                 icon="check"
-                tone="tugas"
+                tone="lime"
             />
             <x-stat-card
                 label="Belum mengumpulkan"
@@ -92,7 +92,7 @@
                 :value="$statistik['sudah_dinilai']"
                 hint="Nilai tersimpan"
                 icon="check"
-                tone="kuliah"
+                tone="hijau"
             />
             <x-stat-card
                 label="Terlambat"

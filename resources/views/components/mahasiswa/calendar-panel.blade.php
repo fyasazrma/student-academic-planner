@@ -155,7 +155,7 @@
     </div>
 
     @if ($tab === 'calendar')
-        <div class="{{ $isCompact ? 'min-h-[460px]' : 'min-h-[540px]' }} rounded-card bg-card p-4 shadow-card ring-1 ring-border/70 dark:ring-white/10 sm:p-5">
+        <div class="{{ $isCompact ? 'min-h-115' : 'min-h-135' }} rounded-card bg-card p-4 shadow-card ring-1 ring-border/70 dark:ring-white/10 sm:p-5">
             <x-calendar-toolbar
                 :calendar="$calendar"
                 :current-view="$currentView"
@@ -177,7 +177,7 @@
             </div>
         </div>
     @else
-        <div class="min-h-[520px] rounded-card bg-card p-4 shadow-card ring-1 ring-border/60 sm:p-5">
+        <div class="min-h-130 rounded-card bg-card p-4 shadow-card ring-1 ring-border/60 sm:p-5">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h3 class="text-sm font-bold text-text">Rentang pengerjaan tugas</h3>

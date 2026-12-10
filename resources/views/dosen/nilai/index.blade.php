@@ -21,7 +21,7 @@
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Ringkasan penilaian">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <p class="text-xs font-semibold text-link">Ringkasan</p>
+                    <p class="text-xs font-semibold text-success-text">Ringkasan</p>
                     <p class="mt-2 text-sm text-muted">
                         <span class="font-bold text-text">{{ $kelas->count() }}</span> kelas terdaftar dengan rekap nilai.
                     </p>

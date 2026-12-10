@@ -17,9 +17,9 @@
         </x-page-header>
 
         <section aria-label="Ringkasan progres materi" class="grid gap-3 sm:grid-cols-3">
-            <x-stat-card label="Materi tersedia" :value="$ringkasan['total']" hint="Materi terpublikasi pada kelas aktif" icon="file" tone="tugas" />
-            <x-stat-card label="Materi selesai" :value="$ringkasan['selesai']" hint="Ditandai sudah dipelajari" icon="check" tone="kuliah" />
-            <x-stat-card label="Persentase progres" :value="number_format($ringkasan['persentase'], 2, ',', '.').'%'" hint="Rata-rata seluruh kelas aktif" icon="chart" tone="akademik" />
+            <x-stat-card label="Materi tersedia" :value="$ringkasan['total']" hint="Materi terpublikasi pada kelas aktif" icon="file" tone="ujian" />
+            <x-stat-card label="Materi selesai" :value="$ringkasan['selesai']" hint="Ditandai sudah dipelajari" icon="check" tone="hijau" />
+            <x-stat-card label="Persentase progres" :value="number_format($ringkasan['persentase'], 2, ',', '.').'%'" hint="Rata-rata seluruh kelas aktif" icon="chart" tone="lime" />
         </section>
 
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Progres per mata kuliah">
@@ -31,7 +31,7 @@
                     <article class="rounded-card border border-border/70 bg-surface p-4">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <p class="text-xs font-semibold text-link">{{ $item['kode_mata_kuliah'] }} · {{ $item['kode_kelas'] }}</p>
+                                <p class="text-xs font-semibold text-success-text">{{ $item['kode_mata_kuliah'] }} · {{ $item['kode_kelas'] }}</p>
                                 <h3 class="mt-1 text-sm font-bold text-text">{{ $item['nama_mata_kuliah'] }} — {{ $item['nama_kelas'] }}</h3>
                             </div>
                             <x-status-badge
@@ -45,7 +45,7 @@
                             <span>{{ $item['belum_selesai'] }} materi belum diselesaikan</span>
                         </div>
                         <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-border" role="progressbar" aria-valuenow="{{ $item['persentase'] }}" aria-valuemin="0" aria-valuemax="100">
-                            <div class="h-full rounded-full bg-agenda-tugas" style="width: {{ min(100, $item['persentase']) }}%"></div>
+                            <div class="h-full rounded-full bg-progress" style="width: {{ min(100, $item['persentase']) }}%"></div>
                         </div>
 
                         @if ($item['total'] === 0)
@@ -90,7 +90,7 @@
                                 href="{{ route('mahasiswa.materi.show', [$materi['kelas_id'], $materi['id']]) }}"
                                 class="flex items-center gap-2 rounded-control border border-border bg-surface px-3 py-2.5 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
-                                <x-icon name="file" class="h-4 w-4 shrink-0 text-agenda-tugas" />
+                                <x-icon name="file" class="h-4 w-4 shrink-0 text-success-text" />
                                 <span class="min-w-0 truncate">{{ $materi['judul'] }} — {{ $materi['nama_mata_kuliah'] }}</span>
                             </a>
                         </li>

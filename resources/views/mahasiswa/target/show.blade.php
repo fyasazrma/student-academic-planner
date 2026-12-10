@@ -25,7 +25,7 @@
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Detail target">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-agenda-tugas">Status</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-success-text">Status</p>
                     <div class="mt-2"><x-status-badge :label="$target['status_label']" :tone="$target['status_tone']" /></div>
                 </div>
                 <div class="text-right">
@@ -35,7 +35,7 @@
             </div>
 
             <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-border" role="progressbar" aria-valuenow="{{ $target['persentase'] }}" aria-valuemin="0" aria-valuemax="100">
-                <div class="h-full rounded-full bg-agenda-tugas" style="width: {{ $target['persentase'] }}%"></div>
+                <div class="h-full rounded-full bg-progress" style="width: {{ $target['persentase'] }}%"></div>
             </div>
 
             <dl class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -54,7 +54,7 @@
         aria-hidden="true"
     ></div>
 
-    <div class="relative z-10 flex min-h-[136px] flex-col justify-between gap-4 p-5 sm:min-h-[172px] sm:flex-row sm:items-end sm:gap-6 sm:p-6">
+    <div class="relative z-10 flex min-h-34 flex-col justify-between gap-4 p-5 sm:min-h-43 sm:flex-row sm:items-end sm:gap-6 sm:p-6">
         <div class="min-w-0 max-w-2xl">
             <p class="inline-flex items-center gap-2 text-xs font-semibold text-primary/90">
                 <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>

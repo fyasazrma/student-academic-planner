@@ -85,10 +85,10 @@
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6">
             <h2 class="text-base font-bold text-text">Ringkasan keterkaitan akademik</h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <x-stat-card label="Kelas diajar" :value="$detail['jumlah_kelas_diajar']" icon="book" tone="kuliah" />
-                <x-stat-card label="Kelas diikuti" :value="$detail['jumlah_pendaftaran']" icon="book" tone="tugas" />
+                <x-stat-card label="Kelas diajar" :value="$detail['jumlah_kelas_diajar']" icon="book" tone="hijau" />
+                <x-stat-card label="Kelas diikuti" :value="$detail['jumlah_pendaftaran']" icon="book" tone="lime" />
                 <x-stat-card label="Materi dibuat" :value="$detail['jumlah_materi']" icon="file" tone="pengumuman" />
-                <x-stat-card label="Tugas dibuat" :value="$detail['jumlah_tugas']" icon="clipboard" tone="deadline" />
+                <x-stat-card label="Tugas dibuat" :value="$detail['jumlah_tugas']" icon="clipboard" tone="ujian" />
             </div>
             <p class="mt-4 text-xs leading-5 text-muted">
                 Penonaktifan akun tidak menghapus data akademik yang tercatat pada akun ini.

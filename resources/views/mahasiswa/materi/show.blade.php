@@ -20,7 +20,7 @@
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-agenda-tugas">{{ $materi['kode_mata_kuliah'] }}</span>
+                        <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-success-text">{{ $materi['kode_mata_kuliah'] }}</span>
                         @if ($materi['pertemuan_ke'])
                             <span class="rounded-md bg-agenda-kuliah/15 px-1.5 py-0.5 text-[10px] font-bold text-agenda-kuliah">P{{ $materi['pertemuan_ke'] }}</span>
                         @endif

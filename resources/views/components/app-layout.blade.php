@@ -49,7 +49,7 @@
     <body class="min-h-dvh bg-surface font-sans text-text antialiased">
         <a
             href="#main-content"
-            class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-primary-text focus:shadow-card focus:outline-none"
+            class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-primary-text focus:shadow-card focus:outline-none"
         >Lewati ke konten utama</a>
         <div class="min-h-dvh p-4 sm:p-5">
             <div @class([

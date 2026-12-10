@@ -115,11 +115,11 @@
             <h2 class="text-base font-bold text-text">Ringkasan akademik</h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @if ($profil['nim'])
-                    <x-stat-card label="Kelas diikuti" :value="$profil['jumlah_kelas_diikuti']" icon="book" tone="tugas" />
+                    <x-stat-card label="Kelas diikuti" :value="$profil['jumlah_kelas_diikuti']" icon="book" tone="lime" />
                 @else
-                    <x-stat-card label="Kelas diajar" :value="$profil['jumlah_kelas_diajar']" icon="book" tone="kuliah" />
+                    <x-stat-card label="Kelas diajar" :value="$profil['jumlah_kelas_diajar']" icon="book" tone="hijau" />
                     <x-stat-card label="Materi dibuat" :value="$profil['jumlah_materi']" icon="file" tone="pengumuman" />
-                    <x-stat-card label="Tugas dibuat" :value="$profil['jumlah_tugas']" icon="clipboard" tone="deadline" />
+                    <x-stat-card label="Tugas dibuat" :value="$profil['jumlah_tugas']" icon="clipboard" tone="ujian" />
                 @endif
             </div>
         </section>

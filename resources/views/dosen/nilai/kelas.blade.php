@@ -61,7 +61,7 @@
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Konfigurasi komponen tugas">
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold text-link">Komponen nilai</p>
+                    <p class="text-xs font-semibold text-success-text">Komponen nilai</p>
                     <h2 class="mt-2 text-lg font-bold text-text">Penggunaan tugas</h2>
                     <p class="mt-2 max-w-2xl text-xs leading-5 text-muted">
                         UTS bobot 35%, UAS bobot 55%. Jika tugas digunakan, tugas bobot 10% dan diambil sebagai rata-rata
@@ -116,8 +116,8 @@
         </section>
 
         <div class="grid gap-4 sm:grid-cols-3">
-            <x-stat-card label="Mahasiswa ditampilkan" :value="$total" hint="Peserta aktif dan arsip yang masih punya nilai" icon="user" tone="kuliah" />
-            <x-stat-card label="Nilai lengkap" :value="$lengkap" hint="UTS, UAS, dan tugas (jika dipakai) tersedia" icon="check" tone="tugas" />
+            <x-stat-card label="Mahasiswa ditampilkan" :value="$total" hint="Peserta aktif dan arsip yang masih punya nilai" icon="user" tone="ujian" />
+            <x-stat-card label="Nilai lengkap" :value="$lengkap" hint="UTS, UAS, dan tugas (jika dipakai) tersedia" icon="check" tone="hijau" />
             <x-stat-card label="Belum lengkap" :value="$belum_lengkap" hint="Nilai akhir belum dihitung" icon="info" tone="pengumuman" />
         </div>
 

@@ -49,7 +49,7 @@
                 :value="$totalTugas"
                 hint="Tugas pada kelas ini"
                 icon="clipboard"
-                tone="tugas"
+                tone="lime"
             />
             <x-stat-card
                 label="Draft"
@@ -63,7 +63,7 @@
                 :value="$totalPublik"
                 hint="Terlihat oleh mahasiswa"
                 icon="check"
-                tone="kuliah"
+                tone="hijau"
             />
         </div>
 

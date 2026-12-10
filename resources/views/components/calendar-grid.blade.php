@@ -245,7 +245,7 @@
                         <button
                             type="button"
                             data-agenda-trigger="{{ $segment['event_id'] }}"
-                            class="mx-0.5 flex h-[24px] min-w-0 items-center gap-1.5 rounded-md px-2.5 text-left text-[11px] font-bold leading-none {{ $barBase }} {{ $span >= 2 ? 'cal-event-bar-span' : '' }} {{ $barStyleByJenis[$segment['jenis']] ?? 'bg-soft text-text' }}"
+                            class="mx-0.5 flex h-6 min-w-0 items-center gap-1.5 rounded-md px-2.5 text-left text-[11px] font-bold leading-none {{ $barBase }} {{ $span >= 2 ? 'cal-event-bar-span' : '' }} {{ $barStyleByJenis[$segment['jenis']] ?? 'bg-soft text-text' }}"
                             style="grid-column: {{ (int) $segment['start_col'] }} / span {{ $span }}; grid-row: {{ (int) $segment['row'] + 1 }};"
                             title="{{ $segment['label'] }}: {{ $segment['judul'] }} — {{ $segment['tanggal_label'] }}"
                         >
@@ -259,7 +259,7 @@
                                         <span class="size-2 rounded-full border-[1.5px] border-current bg-card" title="Tanggal dipublikasikan" aria-label="Tanggal dipublikasikan"></span>
                                     @endif
                                     @if (! $segment['continues_right'])
-                                        <span class="size-2 rotate-45 rounded-[2px] bg-current" title="Deadline" aria-label="Deadline"></span>
+                                        <span class="size-2 rotate-45 rounded-xs bg-current" title="Deadline" aria-label="Deadline"></span>
                                     @endif
                                 </span>
                             @endif
@@ -269,7 +269,7 @@
             </div>
         @endif
 
-        <div class="cal-week-row grid grid-cols-7 {{ $compact ? 'min-h-[280px]' : 'min-h-[380px]' }}">
+        <div class="cal-week-row grid grid-cols-7 {{ $compact ? 'min-h-70' : 'min-h-95' }}">
             @foreach ($week['days'] as $dayIndex => $day)
                 @php
                     $col = $dayIndex + 1;
@@ -461,7 +461,7 @@
                                             <span class="size-2 rounded-full border-[1.5px] border-current bg-card" title="Tanggal dipublikasikan" aria-label="Tanggal dipublikasikan"></span>
                                         @endif
                                         @if (! $segment['continues_right'])
-                                            <span class="size-2 rotate-45 rounded-[2px] bg-current" title="Deadline" aria-label="Deadline"></span>
+                                            <span class="size-2 rotate-45 rounded-xs bg-current" title="Deadline" aria-label="Deadline"></span>
                                         @endif
                                     </span>
                                 @endif

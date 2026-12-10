@@ -19,7 +19,7 @@
         @endif
 
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Ringkasan sesi absensi">
-            <p class="text-xs font-semibold text-link">Ringkasan</p>
+            <p class="text-xs font-semibold text-success-text">Ringkasan</p>
             <p class="mt-2 text-sm text-muted">
                 <span class="font-bold text-text">{{ $kelas->count() }}</span> kelas yang Anda ampu.
                 <span class="font-bold text-text">{{ $kelas->sum('sesi_dibuka') }}</span> sesi dibuka,

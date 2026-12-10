@@ -28,7 +28,7 @@
 
         <p
             data-confirm-dialog-target
-            class="mt-3 hidden break-words rounded-control bg-soft px-3 py-2 text-xs font-semibold text-text"
+            class="mt-3 hidden wrap-break-words rounded-control bg-soft px-3 py-2 text-xs font-semibold text-text"
         ></p>
 
         <div class="mt-6 flex flex-wrap justify-end gap-2">

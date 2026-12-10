@@ -49,7 +49,7 @@
                 :value="$totalMateri"
                 hint="Materi pada kelas ini"
                 icon="file"
-                tone="tugas"
+                tone="lime"
             />
             <x-stat-card
                 label="Draft"
@@ -63,7 +63,7 @@
                 :value="$totalPublik"
                 hint="Sudah tersedia untuk dilihat"
                 icon="check"
-                tone="kuliah"
+                tone="hijau"
             />
         </div>
 

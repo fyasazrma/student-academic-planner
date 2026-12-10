@@ -24,10 +24,10 @@
         </x-page-header>
 
         <section aria-label="Ringkasan target" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <x-stat-card label="Target aktif" :value="$ringkasan['aktif']" hint="Belum selesai dan tidak dibatalkan" icon="target" tone="tugas" />
-            <x-stat-card label="Selesai" :value="$ringkasan['selesai']" hint="Capaian tercapai atau ditandai selesai" icon="check" tone="kuliah" />
+            <x-stat-card label="Target aktif" :value="$ringkasan['aktif']" hint="Belum selesai dan tidak dibatalkan" icon="target" tone="lime" />
+            <x-stat-card label="Selesai" :value="$ringkasan['selesai']" hint="Capaian tercapai atau ditandai selesai" icon="check" tone="hijau" />
             <x-stat-card label="Terlambat" :value="$ringkasan['terlambat']" hint="Melewati deadline dan belum selesai" icon="clock" tone="deadline" />
-            <x-stat-card label="Dibatalkan" :value="$ringkasan['dibatalkan']" hint="Tidak dihitung sebagai target aktif" icon="info" tone="akademik" />
+            <x-stat-card label="Dibatalkan" :value="$ringkasan['dibatalkan']" hint="Tidak dihitung sebagai target aktif" icon="info" tone="netral" />
         </section>
 
         <section class="rounded-card bg-card p-4 shadow-card sm:p-5" aria-label="Daftar target belajar">
@@ -76,7 +76,7 @@
                             <span>{{ $item['persentase'] }}%</span>
                         </div>
                         <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-border" role="progressbar" aria-valuenow="{{ $item['persentase'] }}" aria-valuemin="0" aria-valuemax="100">
-                            <div class="h-full rounded-full bg-agenda-tugas" style="width: {{ $item['persentase'] }}%"></div>
+                            <div class="h-full rounded-full bg-progress" style="width: {{ $item['persentase'] }}%"></div>
                         </div>
 
                         <div class="mt-3 flex flex-wrap gap-2">

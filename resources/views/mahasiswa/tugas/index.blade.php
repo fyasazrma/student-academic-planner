@@ -15,7 +15,7 @@
     >
         <x-slot:actions>
             <span class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text">
-                <x-icon name="clipboard" class="h-4 w-4 text-agenda-tugas" />
+                <x-icon name="clipboard" class="h-4 w-4 text-success-text" />
                 {{ $statusCounts['semua'] }} tugas terdaftar
             </span>
         </x-slot:actions>

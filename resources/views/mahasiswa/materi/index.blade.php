@@ -6,7 +6,7 @@
     >
         <x-slot:actions>
             <span class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text shadow-card">
-                <x-icon name="file" class="h-4 w-4 text-agenda-tugas" />
+                <x-icon name="file" class="h-4 w-4 text-success-text" />
                 {{ $stats['total'] }} materi tersedia
             </span>
         </x-slot:actions>
@@ -19,21 +19,21 @@
             :value="$stats['total']"
             hint="Dari seluruh kelas aktif yang Anda ikuti"
             icon="file"
-            tone="tugas"
+            tone="lime"
         />
         <x-stat-card
             label="Materi Selesai"
             :value="$stats['selesai']"
             :hint="$stats['persentase'] . '% materi telah dipelajari'"
             icon="check"
-            tone="kuliah"
+            tone="hijau"
         />
         <x-stat-card
             label="Belum Selesai"
             :value="$stats['belum_selesai']"
             hint="Materi perkuliahan yang perlu dipelajari"
             icon="clock"
-            tone="akademik"
+            tone="kuning"
         />
     </div>
 
@@ -143,7 +143,7 @@
                                 <div class="flex items-start justify-between gap-3">
                                     <div class="min-w-0">
                                         <div class="flex flex-wrap items-center gap-1.5">
-                                            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-agenda-tugas">
+                                            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-success-text">
                                                 {{ $item['kode_mata_kuliah'] }}
                                             </span>
                                             @if ($item['pertemuan_ke'])
@@ -177,7 +177,7 @@
 
                                 <div class="mt-4 rounded-xl border border-border bg-surface p-3">
                                     <div class="flex items-center gap-2 text-xs font-semibold text-text">
-                                        <x-icon name="file" class="h-4 w-4 shrink-0 text-agenda-tugas" />
+                                        <x-icon name="file" class="h-4 w-4 shrink-0 text-success-text" />
                                         <span class="truncate" title="{{ $item['file_name'] }}">{{ $item['file_name'] }}</span>
                                     </div>
                                     <dl class="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5 text-[11px]">

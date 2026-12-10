@@ -15,7 +15,7 @@
     >
         <x-slot:actions>
             <span class="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-text">
-                <x-icon name="book" class="h-4 w-4 text-agenda-tugas" />
+                <x-icon name="book" class="h-4 w-4 text-success-text" />
                 {{ count($kelasSaya) }} kelas diikuti
             </span>
         </x-slot:actions>
@@ -49,7 +49,7 @@
                         <article class="rounded-card bg-card p-5 shadow-card">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
-                                    <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-agenda-tugas">
+                                    <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-success-text">
                                         {{ $pendaftaran['kode_mata_kuliah'] ?? '-' }}
                                     </p>
                                     <h4 class="mt-1 truncate text-base font-bold text-text">
@@ -95,7 +95,7 @@
                                     href="{{ route('mahasiswa.materi.index', ['kelas' => $pendaftaran['kelas_id']]) }}"
                                     class="inline-flex w-full items-center justify-center gap-2 rounded-control border border-border bg-surface px-3 py-2 text-xs font-semibold text-text transition hover:bg-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
-                                    <x-icon name="file" class="h-3.5 w-3.5 text-agenda-tugas" />
+                                    <x-icon name="file" class="h-3.5 w-3.5 text-success-text" />
                                     Lihat Materi
                                 </a>
                             </div>

@@ -22,40 +22,40 @@
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Ringkasan indeks prestasi">
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                    <p class="text-xs font-semibold text-link">Indeks prestasi</p>
+                    <p class="text-xs font-semibold text-success-text">Indeks prestasi</p>
                     <p class="mt-2 text-xs leading-5 text-muted">
                         IP dihitung dari nilai pengambilan pada semester dipilih. IPK memakai nilai terbaik per mata kuliah
                         dari seluruh riwayat, sehingga SKS tidak dihitung dua kali.
                     </p>
                 </div>
                 @if ($dipilih !== null)
-                    <x-status-badge :label="$dipilih->label()" tone="akademik" />
+                    <x-status-badge :label="$dipilih->label()" tone="kuliah" />
                 @endif
             </div>
 
             <div class="mt-5">
                 <article
-                    class="card-surface-ip rounded-card px-6 py-6 text-white sm:px-8 sm:py-7"
+                    class="card-surface-ip rounded-card px-6 py-6 sm:px-8 sm:py-7"
                     aria-label="Ringkasan IP Semester dan IPK"
                 >
                     <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                         <div class="grid flex-1 grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
                             <div class="min-w-0">
-                                <p class="text-sm font-semibold tracking-tight text-white/90">IP semester ini</p>
-                                <p class="card-surface-ip-num mt-2 text-4xl font-extrabold leading-none tracking-tight tabular-nums text-white sm:text-[2.75rem]">
+                                <p class="card-surface-ip-label text-sm font-semibold tracking-tight">IP semester ini</p>
+                                <p class="card-surface-ip-num mt-2 text-4xl font-extrabold leading-none tracking-tight tabular-nums sm:text-[2.75rem]">
                                     {{ $ip ?? '-' }}
                                 </p>
-                                <p class="mt-2.5 text-xs font-medium text-white/80">
+                                <p class="card-surface-ip-meta mt-2.5 text-xs font-medium">
                                     {{ $dipilih !== null ? 'Semester '.$dipilih->label().' · '.$total_sks.' SKS' : 'Belum ada data' }}
                                 </p>
                             </div>
 
-                            <div class="min-w-0 border-t border-white/15 pt-5 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
-                                <p class="text-sm font-semibold tracking-tight text-white/90">IPK</p>
-                                <p class="card-surface-ip-num mt-2 text-4xl font-extrabold leading-none tracking-tight tabular-nums text-white sm:text-[2.75rem]">
+                            <div class="card-surface-ip-divider min-w-0 border-t pt-5 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+                                <p class="card-surface-ip-label text-sm font-semibold tracking-tight">IPK</p>
+                                <p class="card-surface-ip-num mt-2 text-4xl font-extrabold leading-none tracking-tight tabular-nums sm:text-[2.75rem]">
                                     {{ $ipk ?? '-' }}
                                 </p>
-                                <p class="mt-2.5 text-xs font-medium text-white/80">
+                                <p class="card-surface-ip-meta mt-2.5 text-xs font-medium">
                                     Rata-rata tertimbang nilai terbaik per mata kuliah
                                 </p>
                             </div>
@@ -207,7 +207,7 @@
         @endif
 
         <section class="rounded-card bg-card p-5 shadow-card sm:p-6" aria-label="Konversi nilai">
-            <p class="text-xs font-semibold text-link">Konversi nilai</p>
+            <p class="text-xs font-semibold text-success-text">Konversi nilai</p>
             <div class="mt-4 grid gap-2 sm:grid-cols-5">
                 @foreach ([['A', '80–100', '4.00'], ['B', '70–<80', '3.00'], ['C', '60–<70', '2.00'], ['D', '50–<60', '1.00'], ['E', '0–<50', '0.00']] as $skala)
                     <div class="rounded-control border border-border bg-soft px-3 py-2 text-center">

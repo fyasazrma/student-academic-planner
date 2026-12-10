@@ -6,10 +6,10 @@
 @php
     $warna = [
         'bg-chart-navy',
-        'bg-chart-violet',
+        'bg-progress',
         'bg-chart-sky',
-        'bg-chart-coral',
-        'bg-chart-rose',
+        'bg-warning',
+        'bg-success',
     ];
 @endphp
 
