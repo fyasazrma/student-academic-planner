@@ -1,0 +1,48 @@
+# Git & metadata editor
+.git
+.gitignore
+.gitattributes
+.editorconfig
+.agents
+.vscode
+.idea
+
+# Environment & kredensial lokal (wajib jangan pernah masuk image)
+.env
+.env.*
+!.env.example
+auth.json
+
+# Dependency & build lokal (dibangun ulang di dalam Docker)
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+public/fonts-manifest.dev.json
+
+# Data runtime, log, & file upload lokal
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/app/private/*
+storage/app/public/*
+storage/*.key
+storage/pail
+*.log
+*.sqlite
+*.sqlite3
+
+# Pengujian & dokumentasi pengembangan
+tests
+docs
+phpunit.xml
+.phpunit.cache
+.phpunit.result.cache
+AGENTS.md
+CLAUDE.md
+README.md
+_ide_helper.php
+Thumbs.db
+.DS_Store
