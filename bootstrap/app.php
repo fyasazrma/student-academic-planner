@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Middleware\EnsureRole;
@@ -14,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Percayai reverse proxy Vercel agar HTTPS dikenali Laravel.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'active' => EnsureUserIsActive::class,
             'role' => EnsureRole::class,
