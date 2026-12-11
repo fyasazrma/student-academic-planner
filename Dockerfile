@@ -72,6 +72,9 @@ RUN composer install \
 COPY . .
 COPY --from=assets /app/public/build ./public/build
 
+# Salin CA Certificate TiDB Cloud untuk koneksi SSL
+COPY docker/certs/ca.pem /etc/ssl/certs/tidb-ca.pem
+
 # Optimasi autoloader & package discovery setelah seluruh source tersedia
 RUN composer dump-autoload --optimize --no-dev --no-interaction \
     && php artisan package:discover --ansi --no-interaction
